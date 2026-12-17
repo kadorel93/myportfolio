@@ -174,8 +174,8 @@ const policies = [
   {
     heading: t('Mesure d’audience', 'Analytics'),
     text: t(
-      'Ce site n’utilise aucun outil de mesure d’audience ni aucun traceur publicitaire.',
-      'This site doesn’t use analytics tools or advertising trackers.',
+      'ChatGPT Sites héberge ce portfolio et comptabilise automatiquement les visiteurs uniques et les pages vues. Je peux consulter ces statistiques dans mon tableau de bord. Je n’ai ajouté aucun traceur publicitaire.',
+      'ChatGPT Sites hosts this portfolio and automatically counts unique visitors and page views. I can see these statistics in my dashboard. I have not added any advertising trackers.',
     ),
   },
 ]
