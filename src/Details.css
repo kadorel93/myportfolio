@@ -1,0 +1,237 @@
+.details-page {
+  --body-size: 17px;
+  --meta-size: 14px;
+  --label-size: 12px;
+  --title-size: 72px;
+  --lead-size: 26px;
+  --metric-size: 56px;
+  --small-size: 15px;
+  --h2-size: 26px;
+  --h3-size: 20px;
+  --more-gap: 24px;
+  --privacy-bottom: 128px;
+  padding: 56px 48px 112px;
+  color: var(--ink);
+  font: 400 var(--body-size) / 1.6em var(--sans);
+  font-feature-settings: 'blwf', 'cv03', 'cv04', 'cv09', 'cv11';
+  overflow-wrap: anywhere;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-top: 24px;
+  box-shadow: inset 0 1px var(--line);
+}
+
+.details-meta,
+.details-label {
+  font: 400 var(--meta-size) / 1.45em var(--mono);
+  color: var(--muted);
+}
+
+.details-page aside,
+.details-outcome,
+.details-article,
+.details-policy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.details-label {
+  font-size: var(--label-size);
+  line-height: 1.3em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.details-article {
+  gap: 32px;
+}
+.details-article > * {
+  will-change: transform;
+}
+.details-article :is(h1, h2, h3, .details-metric, .details-back) {
+  font-feature-settings: inherit;
+}
+
+.details-page h1 {
+  font: 700 var(--title-size) / 0.98em var(--sans);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.details-page h2:not(.details-label) {
+  font: 600 var(--h2-size) / 1.2em var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.details-page h3 {
+  font: 600 var(--h3-size) / 1.3em var(--sans);
+  letter-spacing: -0.01em;
+}
+
+.details-text.details-lead {
+  max-width: 760px;
+  text-wrap: pretty;
+  font-size: var(--lead-size);
+  line-height: 1.38em;
+  letter-spacing: -0.01em;
+}
+
+.details-outcome {
+  padding-block: 24px;
+  box-shadow:
+    inset 0 1px var(--line),
+    inset 0 -1px var(--line);
+  color: var(--secondary);
+}
+
+.details-metric {
+  font: 600 var(--metric-size) / 1 var(--sans);
+  color: var(--ink);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+
+.details-small {
+  font-size: var(--small-size);
+  line-height: 1.5;
+}
+
+.details-image {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.details-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.details-text,
+.details-policy,
+.details-notice {
+  max-width: 720px;
+}
+.details-text p,
+.details-text ul {
+  margin-top: 12px;
+}
+.details-text ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.details-text li + li {
+  margin-top: 4px;
+}
+
+.details-more {
+  box-shadow: inset 0 1px var(--line);
+}
+
+.details-more a {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: var(--more-gap);
+  padding-block: 18px;
+  box-shadow: inset 0 -1px var(--line);
+}
+
+.details-more a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.details-more svg {
+  width: 18px;
+}
+.details-back svg {
+  width: 16px;
+}
+
+.details-back {
+  display: flex;
+  align-self: flex-start;
+  gap: 8px;
+  align-items: center;
+  padding-block: 4px;
+  font: 600 15px/1 var(--sans);
+  transition: color 0.2s;
+}
+
+.details-back:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.details-page[data-privacy] {
+  padding-bottom: var(--privacy-bottom);
+}
+.details-page[data-privacy] .details-article {
+  gap: 28px;
+}
+.details-notice {
+  padding: 12px 16px;
+  background: var(--paper);
+  box-shadow: inset 2px 0 var(--accent);
+}
+.details-policy {
+  gap: 32px;
+}
+.details-policy p {
+  margin-top: 12px;
+}
+.details-notice a {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.details-notice a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+@media (width < 1200px) {
+  .details-page {
+    --title-size: 56px;
+    --metric-size: 48px;
+    --lead-size: 23px;
+    --h2-size: 24px;
+    --privacy-bottom: 96px;
+    padding: 48px 32px 88px;
+  }
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (width < 810px) {
+  .details-more a {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 6px 16px;
+  }
+  .details-more svg {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .details-page {
+    --body-size: 16px;
+    --meta-size: 13px;
+    --label-size: 11px;
+    --title-size: 40px;
+    --lead-size: 20px;
+    --metric-size: 40px;
+    --small-size: 14px;
+    --h2-size: 22px;
+    --h3-size: 18px;
+    --privacy-bottom: 72px;
+    padding: 40px 20px 64px;
+  }
+}

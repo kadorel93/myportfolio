@@ -1,0 +1,324 @@
+.present-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 -1px var(--line);
+  font: 400 15px/1.5 var(--sans);
+}
+.nav-bar,
+.nav-links,
+.nav-badge,
+.nav-theme,
+.nav-toggle {
+  display: flex;
+  align-items: center;
+}
+.nav-bar {
+  max-width: 1376px;
+  height: 72px;
+  margin-inline: auto;
+  padding-inline: 48px;
+  gap: 28px;
+}
+.present-header a {
+  color: inherit;
+  text-decoration: none;
+}
+.present-header a:hover,
+.present-header a[aria-current] {
+  color: var(--accent);
+}
+.nav-brand,
+.message-head h3 {
+  font: 600 20px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.nav-links {
+  gap: 24px;
+}
+.nav-badge {
+  white-space: nowrap;
+  gap: 8px;
+  font: 400 14px/1.4 var(--sans);
+  letter-spacing: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.availability-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .availability-dot {
+    animation: nav-pulse 2.1s ease-out infinite;
+  }
+  .nav-theme svg {
+    transition: transform 0.3s ease;
+  }
+}
+@keyframes nav-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 32%, transparent);
+  }
+  72%,
+  to {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.nav-theme,
+.nav-toggle {
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+[data-theme='dark'] .nav-theme svg {
+  transform: rotate(180deg);
+}
+.nav-toggle,
+.nav-drawer {
+  display: none;
+}
+.present-header :focus-visible,
+.message-panel :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.present-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0a0a0999;
+  color: var(--ink);
+  font: 400 15px/1.5 var(--sans);
+}
+.present-dialog::backdrop {
+  background: transparent;
+}
+.message-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 92vw);
+  max-height: 82vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 32px;
+}
+.message-head {
+  display: flex;
+  align-items: center;
+}
+.message-head button {
+  padding: 8px 0 8px 8px;
+  font: 400 14px/1.45 var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+}
+.message-panel .message-intro {
+  margin-block: 20px;
+  font: 400 17px/1.6 var(--sans);
+  text-wrap: pretty;
+}
+.message-panel form,
+.message-row,
+.message-panel label {
+  display: flex;
+  gap: 16px;
+}
+.message-panel form,
+.message-panel label {
+  flex-direction: column;
+}
+.message-panel label {
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.message-panel :is(input, textarea) {
+  width: 100%;
+  padding: 14px 16px;
+  font: 400 16px/1.2 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  outline: none;
+}
+.message-panel :is(input, textarea):focus {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.message-panel :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+.message-panel textarea {
+  height: 160px;
+  resize: none;
+}
+.message-panel .message-privacy {
+  margin-top: 20px;
+  color: var(--muted);
+}
+.message-privacy a,
+.nav-meta a {
+  color: var(--ink);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.17em;
+}
+.message-privacy a:hover {
+  color: var(--accent);
+}
+.message-notice {
+  padding: 12px 16px;
+  box-shadow: inset 2px 0 var(--accent);
+}
+.message-send {
+  cursor: pointer;
+  align-self: start;
+  background: var(--ink);
+  border-radius: 999px;
+  color: var(--bg);
+  padding: 14px 22px;
+  font: 600 15px/1 var(--sans);
+  transition: background-color 0.2s;
+}
+.message-send:hover {
+  background: var(--accent);
+}
+@media (width < 1200px) {
+  .nav-bar {
+    height: 64px;
+    padding-inline: 20px;
+    gap: 12px;
+  }
+  .nav-toggle {
+    display: flex;
+    width: 40px;
+    height: 40px;
+  }
+  .nav-bar > .nav-badge,
+  .nav-links {
+    display: none;
+  }
+  .nav-drawer,
+  .nav-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-drawer {
+    padding: 16px 20px 32px;
+    gap: 8px;
+    font: 600 28px/1.1 var(--sans);
+    letter-spacing: -0.02em;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+  }
+  .nav-meta {
+    padding-top: 16px;
+    gap: 12px;
+    font: 400 17px/1.6 var(--sans);
+    letter-spacing: 0;
+  }
+  .present-header .nav-meta a {
+    text-decoration: underline 1px;
+  }
+}
+@media (width < 810px) {
+  .nav-brand,
+  .message-head h3 {
+    font-size: 18px;
+  }
+  .nav-drawer {
+    font-size: 24px;
+  }
+  .nav-meta,
+  .message-panel .message-intro {
+    font-size: 16px;
+  }
+  .message-panel .message-intro {
+    will-change: transform;
+  }
+  .present-dialog {
+    font-size: 14px;
+  }
+  .message-head button {
+    font-size: 13px;
+  }
+  .message-row {
+    flex-direction: column;
+  }
+}
+@media print {
+  .present-header,
+  .present-dialog[open],
+  .present-dialog::backdrop {
+    display: none !important;
+  }
+  .availability-dot {
+    animation: none;
+  }
+}
+
+.nav-language {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  font: 400 13px/1 var(--mono);
+  color: var(--muted);
+}
+.nav-language a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 6px;
+}
+.nav-language [aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nav-language a:hover {
+  color: var(--accent);
+}
+@media (width < 380px) {
+  .nav-bar {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .nav-language {
+    font-size: 12px;
+  }
+  .nav-language a {
+    padding-inline: 4px;
+  }
+  .nav-brand {
+    font-size: 16px;
+  }
+  .nav-bar .nav-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}

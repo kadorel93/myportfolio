@@ -1,0 +1,306 @@
+import { t, en, localize, languageHref } from './locale'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { profile } from './data'
+import './nav.css'
+
+const links = [
+  ['Expertise', '/#expertise'],
+  [t('Réalisations', 'Work'), '/#work'],
+  [t('Expérience', 'Experience'), '/#experience'],
+  [t('Outils', 'Tools'), '/#outils'],
+  [t('CV', 'Résumé'), '/cv'],
+  ['Contact', '/#contact'],
+]
+
+function initialTheme() {
+  try {
+    const saved = localStorage.getItem('present-theme')
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    /* Storage may be disabled. */
+  }
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function ThemeButton() {
+  const [theme, setTheme] = useState(initialTheme)
+  const next = theme === 'light' ? 'dark' : 'light'
+  const title =
+    next === 'dark'
+      ? t('Passer au thème sombre', 'Switch to dark mode')
+      : t('Passer au thème clair', 'Switch to light mode')
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
+  function toggle() {
+    setTheme(next)
+    try {
+      localStorage.setItem('present-theme', next)
+    } catch {
+      /* Still change the theme in the current tab. */
+    }
+  }
+
+  return (
+    <button className="nav-theme" type="button" onClick={toggle} title={title} aria-label={title}>
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor" />
+      </svg>
+    </button>
+  )
+}
+
+export function AvailabilityDot() {
+  return <span className="availability-dot" aria-hidden="true" />
+}
+
+function Badge() {
+  return (
+    <span className="nav-badge">
+      <AvailabilityDot />
+      {profile.availability}
+    </span>
+  )
+}
+
+export function Header() {
+  const [expanded, setExpanded] = useState(false)
+  const [hash, setHash] = useState(location.hash)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    const onHashChange = () => setHash(location.hash)
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (expanded && event.key === 'Escape') {
+        setExpanded(false)
+        menuButton.current?.focus()
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [expanded])
+
+  const items = links.map(([name, href]) => (
+    <a
+      key={href}
+      href={localize(href)}
+      onClick={() => setExpanded(false)}
+      aria-current={
+        location.pathname.replace(/\/$/, '') + hash === localize(href).replace(/\/(?=#|$)/, '')
+          ? 'location'
+          : undefined
+      }
+    >
+      {name}
+    </a>
+  ))
+
+  return (
+    <header className="present-header">
+      <div className="nav-bar">
+        <a className="nav-brand" href={localize('/')}>
+          {profile.name}
+        </a>
+        <nav className="nav-links" aria-label={t('Navigation principale', 'Main navigation')}>
+          {items}
+        </nav>
+        <Badge />
+        <nav className="nav-language" aria-label={t('Langue', 'Language')}>
+          <a
+            hrefLang="fr"
+            lang="fr"
+            aria-label="Français"
+            aria-current={!en ? 'true' : undefined}
+            href={languageHref(false, hash)}
+          >
+            FR
+          </a>
+          <span aria-hidden="true">/</span>
+          <a
+            hrefLang="en"
+            lang="en"
+            aria-label="English"
+            aria-current={en ? 'true' : undefined}
+            href={languageHref(true, hash)}
+          >
+            EN
+          </a>
+        </nav>
+        <ThemeButton />
+        <button
+          ref={menuButton}
+          className="nav-toggle"
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          aria-label={expanded ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            stroke="currentColor"
+            fill="none"
+            strokeLinecap="round"
+            strokeWidth="1.5"
+          >
+            <path
+              d={
+                expanded
+                  ? 'M18.75 5.25 5.25 18.75 M18.75 18.75 5.25 5.25'
+                  : 'M3.75 6h16.5 M3.75 12h16.5 M3.75 18h16.5'
+              }
+            />
+          </svg>
+        </button>
+      </div>
+      {expanded && (
+        <motion.nav
+          className="nav-drawer"
+          aria-label={t('Navigation principale', 'Main navigation')}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {items}
+          <div className="nav-meta">
+            <Badge />
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </div>
+        </motion.nav>
+      )}
+    </header>
+  )
+}
+
+export function openContact() {
+  window.dispatchEvent(new Event('present:contact'))
+}
+
+function draftMessage(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault()
+  const data = new FormData(event.currentTarget)
+  const sender = [data.get('name'), data.get('company'), data.get('email')].filter(Boolean).join('\r\n')
+  const body = `${data.get('message')}\r\n\r\n${sender}`
+  window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(t('Message de ', 'Message from ') + data.get('name'))}&body=${encodeURIComponent(body)}`
+}
+
+function ContactDialog({ close }: { close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const reduceMotion = useReducedMotion()
+  useLayoutEffect(() => {
+    const node = dialog.current!
+    const root = document.documentElement
+    const overflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    node.showModal()
+    return () => {
+      root.style.overflow = overflow
+      node.close()
+    }
+  }, [])
+
+  return (
+    <motion.dialog
+      className="present-dialog"
+      ref={dialog}
+      aria-labelledby="message-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+      onCancel={(event) => {
+        event.preventDefault()
+        close()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close()
+      }}
+    >
+      <div className="message-panel">
+        <div className="message-head">
+          <h3 id="message-title">{t('Écrire un message', 'Write a message')}</h3>
+          <button type="button" onClick={close}>
+            {t('Fermer', 'Close')}
+          </button>
+        </div>
+        <motion.p
+          className="message-intro"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {t(
+            'Votre messagerie s’ouvrira avec un brouillon. Vous pourrez le relire avant de l’envoyer.',
+            'Your email app will open a draft. You can review it before sending.',
+          )}
+        </motion.p>
+        <form onSubmit={draftMessage}>
+          <div className="message-row">
+            <label>
+              {t('Nom', 'Name')}
+              <input type="text" name="name" autoComplete="name" required />
+            </label>
+            <label>
+              {t('Adresse e-mail', 'Email address')}
+              <input type="email" name="email" autoComplete="email" required />
+            </label>
+          </div>
+          <label>
+            {t('Entreprise', 'Company')}
+            <input
+              type="text"
+              name="company"
+              autoComplete="organization"
+              placeholder={t('Facultatif', 'Optional')}
+            />
+          </label>
+          <label>
+            Message
+            <textarea
+              name="message"
+              placeholder={t('De quoi souhaitez-vous discuter ?', 'What would you like to discuss?')}
+              required
+            />
+          </label>
+          <p className="message-privacy">
+            {t('Consultez la', 'Read the')}{' '}
+            <a href={localize('/privacy')}>{t('politique de confidentialité', 'privacy policy')}</a>.
+          </p>
+          <p className="message-notice">
+            {t(
+              'Merci de ne pas inclure d’informations confidentielles.',
+              'Please leave out any confidential information.',
+            )}
+          </p>
+          <motion.button type="submit" whileTap={{ scale: 0.98 }} className="message-send">
+            {t('Ouvrir ma messagerie', 'Open my email app')}
+          </motion.button>
+        </form>
+      </div>
+    </motion.dialog>
+  )
+}
+
+export function Modals() {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const show = () => setVisible(true)
+    window.addEventListener('present:contact', show)
+    return () => window.removeEventListener('present:contact', show)
+  }, [])
+  return <AnimatePresence>{visible && <ContactDialog close={() => setVisible(false)} />}</AnimatePresence>
+}

@@ -1,0 +1,81 @@
+@import 'tailwindcss' source(none);
+@import './fonts.css';
+@source "./";
+
+:root {
+  --bg: #f6f6f3;
+  --ink: #111110;
+  --secondary: #45453f;
+  --muted: #68685f;
+  --line: #dadad3;
+  --paper: #fff;
+  --accent: #2b3bf5;
+  --green: #1a7f45;
+  --amber: #a86200;
+  --mono: 'Fragment Mono', monospace;
+  --sans: 'Schibsted Grotesk', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font: 400 15px/1.5 var(--sans);
+  font-feature-settings: 'blwf', 'cv03', 'cv04', 'cv09', 'cv11';
+}
+:root[data-theme='dark'] {
+  --bg: #0f0f0e;
+  --ink: #ecece6;
+  --secondary: #b9b9b1;
+  --muted: #8f8f87;
+  --line: #2e2e2b;
+  --paper: #181817;
+  --accent: #8e98ff;
+  --green: #4cc77e;
+  --amber: #e7a33a;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  overflow-x: clip;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}
+
+/* One portrait, with the same treatment on screen and on paper. */
+.portrait img,
+.resume-photo {
+  filter: grayscale(1);
+}
+
+.tool-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+.skill .tool-names {
+  font-size: var(--text);
+  line-height: 1.6em;
+}
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+.tool-list li {
+  width: 22px;
+  height: 22px;
+  background: var(--muted);
+  mask: center/contain no-repeat;
+}

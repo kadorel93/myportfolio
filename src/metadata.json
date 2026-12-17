@@ -1,0 +1,82 @@
+{
+  "/": {
+    "fr": [
+      "Adonis Kpatindé — Product Operations · Paiements · Expérience client",
+      "J’aide les fintechs à améliorer les parcours de paiement. Découvrez cinq études de cas chez Julaya, du routage Mobile Money à l’adoption de PI-SPI."
+    ],
+    "en": [
+      "Adonis Kpatindé — Product Operations · Payments · Customer Experience",
+      "I help fintechs improve the payment experience. Explore five case studies from Julaya, from mobile money routing to PI-SPI adoption."
+    ]
+  },
+  "/cv": {
+    "fr": [
+      "Adonis Kpatindé — CV · Product Operations",
+      "CV d’Adonis Kpatindé. Expérience en paiements B2B, analyse d’incidents et accompagnement client. Ouvert au télétravail et à la mobilité internationale."
+    ],
+    "en": [
+      "Adonis Kpatindé — Résumé · Product Operations",
+      "Adonis Kpatindé’s résumé. Experience in B2B payments, incident analysis and customer onboarding. Open to remote work and international relocation."
+    ]
+  },
+  "/privacy": {
+    "fr": [
+      "Confidentialité — Adonis Kpatindé",
+      "Comment le portfolio traite vos messages et vos préférences d’affichage."
+    ],
+    "en": [
+      "Privacy — Adonis Kpatindé",
+      "How this portfolio handles your messages and display preferences."
+    ]
+  },
+  "/work/routage-mobile-money": {
+    "fr": [
+      "Fiabiliser le routage Mobile Money — Adonis Kpatindé",
+      "Comment j’ai recensé 54 préfixes sur cinq réseaux Mobile Money pour vérifier le routage des paiements chez Julaya."
+    ],
+    "en": [
+      "Improving mobile money routing — Adonis Kpatindé",
+      "How I mapped 54 phone prefixes across five mobile money networks to check payment routing at Julaya."
+    ]
+  },
+  "/work/alias-pi-spi": {
+    "fr": [
+      "Guider les entreprises sur PI-SPI — Adonis Kpatindé",
+      "Deux tutoriels pour aider les entreprises à créer et à supprimer un alias de paiement PI-SPI."
+    ],
+    "en": [
+      "Helping businesses use PI-SPI — Adonis Kpatindé",
+      "Two tutorials to help businesses create and delete PI-SPI payment aliases."
+    ]
+  },
+  "/work/tarifs-virements": {
+    "fr": [
+      "Revoir les frais de virement — Adonis Kpatindé",
+      "De la comparaison des frais de virement et du Mobile Money à la mise en œuvre des tarifs convenus avec chaque entreprise."
+    ],
+    "en": [
+      "Reviewing transfer fees — Adonis Kpatindé",
+      "Comparing bank transfer and mobile money fees, proposing new rates and adjusting charges from the agreed date."
+    ]
+  },
+  "/work/processus-support": {
+    "fr": [
+      "Préparer la migration du support — Adonis Kpatindé",
+      "Comment j’ai cartographié le traitement des demandes clients pour préparer le passage de HubSpot à Intercom."
+    ],
+    "en": [
+      "Preparing to switch support platforms — Adonis Kpatindé",
+      "How I mapped support workflows to prepare for the move from HubSpot to Intercom."
+    ]
+  },
+  "/work/couts-appels": {
+    "fr": [
+      "Comparer les coûts des appels du support — Adonis Kpatindé",
+      "Une méthode de collecte commune et une synthèse trimestrielle pour comparer les coûts des appels du support entre marchés."
+    ],
+    "en": [
+      "Comparing support call costs — Adonis Kpatindé",
+      "A common way to collect call data and a quarterly report to compare customer support costs across markets."
+    ]
+  }
+}
