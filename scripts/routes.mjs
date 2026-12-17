@@ -4,6 +4,13 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 const routes = JSON.parse(await readFile('src/routes.json', 'utf8'))
 const metadata = JSON.parse(await readFile('src/metadata.json', 'utf8'))
 const template = await readFile('dist/index.html', 'utf8')
+const origin = new URL(process.env.SITE_URL || 'https://adonis-kpatinde-product.kadorel93.chatgpt.site')
+  .origin
+const pageUrl = (path) => origin + path.replace(/\/$/, '') + '/'
+const portrait = {
+  fr: 'Portrait en noir et blanc',
+  en: 'Black and white portrait',
+}
 const encode = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
 for (const [fr, en] of Object.entries(routes)) {
@@ -13,10 +20,29 @@ for (const [fr, en] of Object.entries(routes)) {
   ]) {
     const folder = 'dist' + path.replace(/\/$/, '')
     const [title, description] = metadata[fr][lang].map(encode)
-    const head = `<link rel="alternate" hreflang="fr" href="${fr}" />
-    <link rel="alternate" hreflang="en" href="${en}" />
+    // Link preview crawlers read the original HTML without running React.
+    const url = pageUrl(path)
+    const image = `${origin}/share/adonis-kpatinde-${lang}.jpg`
+    const alt = encode(`${portrait[lang]} · ${metadata['/'][lang][0]}`)
+    const head = `<link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="fr" href="${pageUrl(fr)}" />
+    <link rel="alternate" hreflang="en" href="${pageUrl(en)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adonis Kpatindé" />
+    <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />`
+    <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:secure_url" content="${image}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${alt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${image}" />
+    <meta name="twitter:image:alt" content="${alt}" />`
     const html = template
       .replace('lang="fr"', `lang="${lang}"`)
       .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
