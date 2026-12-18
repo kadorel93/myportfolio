@@ -38,7 +38,7 @@ export function PricingLab() {
     <section id="simulation" className="pricing-lab evidence" aria-labelledby="pricing-title">
       <p className="details-label">{t('Démonstration · Exemple fictif', 'Demo · Fictional example')}</p>
       <h2 id="pricing-title">
-        {t('Quel tarif appliquer au virement ?', 'Which rate applies to the transfer?')}
+        {t('Quel tarif appliquer au virement\u202f?', 'Which rate applies to the transfer?')}
       </h2>
       <p>
         {t(
@@ -125,7 +125,7 @@ export function SigmaChecks() {
         {t('Exercice fictif · Microcrédit', 'Illustrative exercise · Microloans')}
       </p>
       <h2 id="sigma-title">
-        {t('Quand clôturer une échéance ?', 'When should an instalment be closed?')}
+        {t('Quand clôturer une échéance\u202f?', 'When should an instalment be closed?')}
       </h2>
       <p>
         {t(

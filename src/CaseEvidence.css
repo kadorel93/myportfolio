@@ -9,6 +9,7 @@
 }
 .evidence h2 {
   margin-top: 12px;
+  text-wrap: balance;
 }
 .evidence h3 {
   margin-top: 24px;
