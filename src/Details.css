@@ -61,7 +61,8 @@
 }
 
 .details-page h1 {
-  font: 700 var(--title-size) / 0.98em var(--sans);
+  font: 700 var(--title-size) / 1.08 var(--sans);
+  padding-block-end: 0.08em;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
@@ -93,7 +94,8 @@
 }
 
 .details-metric {
-  font: 600 var(--metric-size) / 1 var(--sans);
+  font: 600 var(--metric-size) / 1.08 var(--sans);
+  padding-block-end: 0.08em;
   color: var(--ink);
   text-wrap: balance;
   letter-spacing: -0.03em;

@@ -103,7 +103,7 @@
 <rect x="228" y="85" width="128" height="34" rx="18" fill="#090d12" />
 <circle cx="338" cy="102" r="7" fill="#151b27" />
 <circle cx="339" cy="101" r="3" fill="#21324b" />
-<text x="141" y="111" fill="#141822" font-size="19" font-weight="700" text-anchor="start" letter-spacing="-0.24" >9:41</text>
+<text x="141" y="112" fill="#141822" font-size="26" font-weight="700" text-anchor="start" letter-spacing="-0.24" >9:41</text>
 <rect x="390" y="105" width="3.7" height="3" rx="1" fill="#192333" />
 <rect x="395" y="102" width="3.7" height="6" rx="1" fill="#192333" />
 <rect x="400" y="99" width="3.7" height="9" rx="1" fill="#192333" />

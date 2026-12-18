@@ -75,7 +75,17 @@ function CaseNote({ index }: { index: number }) {
         <p>{item.year}</p>
       </aside>
       <article className="details-article">
-        <motion.h1 {...reveal}>{item.title}</motion.h1>
+        <motion.h1 {...reveal}>
+          {item.title.split(/(PI-SPI)/).map((part, i) =>
+            part === 'PI-SPI' ? (
+              <span key={i} className="whitespace-nowrap">
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
+        </motion.h1>
         <motion.div {...reveal} className="details-text details-lead">
           <h2 className="details-label">{t('Le problème', 'The problem')}</h2>
           <p>{item.problem}</p>
