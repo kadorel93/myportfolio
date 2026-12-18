@@ -1,6 +1,6 @@
 import { t, localize, illustration } from './locale'
 import { Tools } from './Tools'
-import { featured, otherProjects, flagship, productMetrics } from './projects'
+import { featured, otherProjects, flagship, pricingCase, sigmaCase, productMetrics } from './projects'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
@@ -235,7 +235,13 @@ function Outcome({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-x-[6px] gap-y-[4px]">
       <span className="font-semibold">{project.metric}</span>
-      <span className="secondary">{project.outcome}</span>
+      <span className="secondary">
+        {project.image === 'fees'
+          ? t('Écart signalé avant la campagne', 'Discrepancy flagged before launch')
+          : project.image === 'receipt'
+            ? t('de chaque validation', 'of each approval')
+            : project.outcome}
+      </span>
     </div>
   )
 }
@@ -285,7 +291,7 @@ function Expertise() {
         </motion.p>
         <div className="flex flex-col gap-[28px]">
           <motion.h2 {...appear}>
-            {t('Mon travail sur les paiements B2B', 'My work on B2B payments')}
+            {t('Paiements et analyse fonctionnelle', 'Payments and functional analysis')}
           </motion.h2>
           <motion.div {...appear} className="flex flex-col gap-[16px]">
             <ul className="figures" aria-label={t('Repères clés chez Julaya', 'Key figures at Julaya')}>
@@ -327,7 +333,7 @@ function SelectedWork() {
           {t('Réalisations', 'Selected work')}
         </motion.p>
         <div className="flex flex-col gap-[28px]">
-          <motion.h2 {...appear}>{t('Études de cas chez Julaya', 'Case studies at Julaya')}</motion.h2>
+          <motion.h2 {...appear}>{t('Paiements et microcrédit', 'Payments and microloans')}</motion.h2>
           <div className="projects grid grid-cols-2 gap-x-[24px] gap-y-[48px]">
             {featured.map((project) => (
               <Card key={project.href} project={project} />
@@ -435,18 +441,33 @@ function Entry({ item }: { item: Role }) {
               </ul>
             )
           : item.description && <p className="secondary">{item.description}</p>}
+        {item === experience[2] && (
+          <a className="role-case" href={localize(sigmaCase.href)}>
+            {t('Voir le cas SIGMA', 'Explore the SIGMA case study')} <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {item === experience[0] && (
-          <div className="support-record">
-            <p className="meta">{supportPeriod}</p>
-            <dl>
-              {metrics.map(({ value, label }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <>
+            <div className="flex flex-wrap gap-x-[24px] gap-y-[10px]">
+              <a className="role-case" href={localize(flagship.href)}>
+                {t('Routage Mobile Money', 'Mobile money routing')} <span aria-hidden="true">↗</span>
+              </a>
+              <a className="role-case" href={localize(pricingCase.href)}>
+                {t('Tarifs de virement', 'Transfer fees')} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="support-record">
+              <p className="meta">{supportPeriod}</p>
+              <dl>
+                {metrics.map(({ value, label }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </>
         )}
       </div>
     </motion.div>

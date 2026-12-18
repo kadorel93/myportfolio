@@ -852,3 +852,14 @@
     font-size: 30px;
   }
 }
+
+.role-case {
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.role-case:is(:hover, :focus-visible) {
+  color: var(--accent);
+}

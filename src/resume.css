@@ -149,6 +149,12 @@
   flex-wrap: wrap;
 }
 
+.resume-cases {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
 .resume-contact a {
   color: var(--ink);
   text-decoration: underline 1px;

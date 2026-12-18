@@ -7,12 +7,12 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    'Je transforme les incidents de paiement et les retours clients en améliorations produit. Chez Julaya, je travaille avec les équipes techniques et financières pour fiabiliser les paiements des entreprises.',
-    'I turn payment incidents and customer feedback into product improvements. At Julaya, I work with engineering and finance teams to make business payments more reliable.',
+    'Chez Julaya, j’ai contribué à corriger le routage Mobile Money et lancé la révision des tarifs de virement. Sur SIGMA, une plateforme de suivi des microcrédits, j’ai rédigé les spécifications et testé les évolutions.',
+    'At Julaya, I helped fix mobile money routing and initiated a review of bank transfer fees. For SIGMA, a microloan tracking platform, I wrote functional specifications and tested changes with developers.',
   ),
   summary: t(
-    'Je pilote le support B2B de Julaya sur deux marchés. J’analyse les incidents de paiement avec les développeurs, je teste les parcours clients et je vérifie les remboursements avec la Finance.',
-    'I lead B2B support at Julaya across two markets. I investigate payment issues with engineers, test customer workflows and verify refunds with Finance.',
+    'Je pilote le support B2B de Julaya sur deux marchés. Mon expérience couvre le routage des paiements, la tarification des virements et l’analyse fonctionnelle de SIGMA, une plateforme de suivi des microcrédits.',
+    'I lead B2B support at Julaya across two markets. My work spans payment routing, bank transfer pricing and functional analysis for SIGMA, a microloan tracking platform.',
   ),
   signature: t(
     'Derrière chaque ticket de support se cache une opportunité d’améliorer le produit.',
@@ -42,10 +42,17 @@ export const positioning = [
     ),
   },
   {
-    title: t('Documenter les anomalies', 'Reporting product issues'),
+    title: t('Revoir les tarifs de virement', 'Revising transfer fees'),
     text: t(
-      'J’ai signalé dans Jira un écart de signature sur les reçus de paiement. Après correction, les entreprises peuvent vérifier la date et l’heure de chaque validation.',
-      'I reported a signature mismatch on payment receipts in Jira. After the fix, businesses could check when each approval took place.',
+      'Chez Julaya, j’ai pris l’initiative de revoir les tarifs des virements sortants après avoir comparé leurs frais à ceux du Mobile Money. J’ai proposé de nouveaux taux et régularisé les frais à la date d’effet de l’avenant.',
+      'At Julaya, I initiated a review of outgoing transfer fees after comparing them with mobile money fees. I proposed new rates and adjusted charges from the effective date of the amendment.',
+    ),
+  },
+  {
+    title: t('Spécifier et tester les évolutions', 'Writing and testing requirements'),
+    text: t(
+      'Chez Advanced Digital Services, j’ai rédigé les spécifications fonctionnelles de SIGMA pour le suivi des microcrédits. J’ai ensuite testé les évolutions avec les développeurs avant leur mise en production.',
+      'At Advanced Digital Services, I wrote functional specifications for SIGMA, a microloan tracking platform. I then tested changes with developers before release.',
     ),
   },
   {
@@ -60,13 +67,6 @@ export const positioning = [
     text: t(
       'Je suis les dossiers auprès des opérateurs et vérifie les crédits avec la Finance. Sur un marché, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
       'I follow up with providers and verify account credits with Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
-    ),
-  },
-  {
-    title: t('Faire évoluer les tarifs', 'Revising transfer fees'),
-    text: t(
-      'Après avoir comparé les frais de virement aux frais Mobile Money, j’ai proposé de nouveaux taux par avenant. J’ai ensuite régularisé les frais à sa date d’effet.',
-      'I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted the charges from its effective date.',
     ),
   },
   {
@@ -104,8 +104,12 @@ export const experience = [
         'I mapped 54 prefixes across 5 mobile money networks. Engineering rolled out routing fixes in two markets.',
       ),
       t(
-        'J’ai documenté 13 tickets Jira en 2026, dont un écart de signature sur les reçus. Le correctif permet de vérifier la date et l’heure de chaque validation.',
-        'I documented 13 Jira tickets in 2026, including a signature mismatch on receipts. The fix lets users verify the date and time of each approval.',
+        'J’ai lancé la révision des tarifs des virements sortants après comparaison avec le Mobile Money. J’ai proposé de nouveaux taux par avenant, puis régularisé les frais à sa date d’effet.',
+        'I initiated a review of outgoing bank transfer fees after comparing them with mobile money fees. I proposed new rates in a contract amendment and adjusted charges from its effective date.',
+      ),
+      t(
+        'J’ai documenté 13 tickets Jira en 2026, dont une anomalie de signature sur les reçus de paiement.',
+        'I documented 13 Jira tickets in 2026, including a signature mismatch on payment receipts.',
       ),
       t(
         'J’ai testé le simulateur de frais PI-SPI sur 3 marchés et signalé un écart de calcul annuel avant la campagne.',
@@ -116,12 +120,8 @@ export const experience = [
         'I tracked refunds with providers and Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
       ),
       t(
-        'J’ai comparé les frais de virement et de Mobile Money, puis proposé de nouveaux taux par avenant.',
-        'I compared bank transfer and mobile money fees, then proposed new rates in a contract amendment.',
-      ),
-      t(
-        'Je représente Julaya sur le volet technique de PI-SPI. Je gère les réclamations dans PI-RECLAM et j’ai créé deux tutoriels sur les alias de paiement.',
-        'I represent Julaya on technical matters for PI-SPI. I handle complaints in PI-RECLAM and created two guides to payment aliases.',
+        'Je représente Julaya sur le volet technique de PI-SPI. Je gère PI-RECLAM et j’ai créé deux tutoriels.',
+        'I represent Julaya on PI-SPI technical matters, handle complaints in PI-RECLAM and wrote two guides.',
       ),
       t(
         'En 2026, j’ai aidé les équipes commerciales et opérationnelles à activer 11 comptes d’entreprise.',
@@ -162,11 +162,15 @@ export const experience = [
     company: 'Advanced Digital Services (ex-ASMA)',
     logo: null,
     dates: '',
-    impact: '',
+    impact: t('SIGMA · Microcrédit', 'SIGMA · Microloans'),
     bullets: [
       t(
-        'J’ai rédigé les spécifications de SIGMA, outil de suivi des microcrédits, et testé les évolutions.',
-        'Wrote specifications for SIGMA, a microloan tracking platform, and tested updates with developers.',
+        'J’ai rédigé les spécifications fonctionnelles de SIGMA, plateforme de suivi des microcrédits.',
+        'Wrote functional specifications for SIGMA, a microloan tracking platform.',
+      ),
+      t(
+        'J’ai testé les évolutions avec les développeurs avant leur mise en production.',
+        'Tested changes with developers before release.',
       ),
     ],
   },
@@ -250,8 +254,8 @@ export const skills = [
   {
     title: t('Compétences', 'Skills'),
     text: t(
-      'Analyse d’incidents · Tests fonctionnels · Cartographie BPMN · Paiements B2B · Onboarding',
-      'Incident analysis · Functional testing · BPMN process mapping · B2B payments · Onboarding',
+      'Analyse fonctionnelle · Tests · Paiements B2B · Tarification · Gestion des incidents · BPMN',
+      'Functional analysis · Testing · B2B payments · Pricing · Incident management · BPMN',
     ),
   },
   { title: t('Outils', 'Tools') },

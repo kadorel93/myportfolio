@@ -2,21 +2,21 @@
   "/": {
     "fr": [
       "Adonis Kpatindé — Product Operations | Paiements & Expérience client",
-      "Chez Julaya, j’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Découvrez mon travail sur le routage, les remboursements et les tests de paiement."
+      "Routage Mobile Money, révision des tarifs de virement chez Julaya et analyse fonctionnelle de SIGMA, une plateforme de suivi des microcrédits."
     ],
     "en": [
       "Adonis Kpatindé — Product Operations | Payments & Customer Experience",
-      "At Julaya, I mapped 54 phone prefixes across 5 mobile money networks. Explore my work on routing, refunds and payment testing."
+      "Mobile money routing and transfer pricing at Julaya, plus functional specifications and pre-release testing for SIGMA, a microloan tracking platform."
     ]
   },
   "/cv": {
     "fr": [
       "Adonis Kpatindé — CV · Product Operations | Paiements & Expérience client",
-      "Mon parcours en fintech chez Julaya, de l’activation des comptes aux incidents de paiement, aux tests fonctionnels et au suivi des remboursements. CV sur une page A4."
+      "Mon CV sur une page A4 avec mes études de cas sur le routage Mobile Money, la tarification des virements et les tests fonctionnels de SIGMA."
     ],
     "en": [
       "Adonis Kpatindé — Résumé · Product Operations | Payments & Customer Experience",
-      "My fintech experience at Julaya spans account activation, payment incident analysis, functional testing and refund tracking. One-page résumé."
+      "One-page résumé with my case studies on mobile money routing, bank transfer pricing and functional testing for SIGMA."
     ]
   },
   "/privacy": {
@@ -51,12 +51,12 @@
   },
   "/work/tarifs-virements": {
     "fr": [
-      "Revoir les frais de virement — Adonis Kpatindé",
-      "De la comparaison des frais de virement et du Mobile Money à la mise en œuvre des tarifs convenus avec chaque entreprise."
+      "Revoir les tarifs des virements sortants — Adonis Kpatindé",
+      "J’ai comparé les frais de virement à ceux du Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à la date convenue."
     ],
     "en": [
-      "Reviewing transfer fees — Adonis Kpatindé",
-      "Comparing bank transfer and mobile money fees, proposing new rates and adjusting charges from the agreed date."
+      "Revising outgoing transfer fees — Adonis Kpatindé",
+      "I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted charges from the agreed date."
     ]
   },
   "/work/processus-support": {
@@ -107,6 +107,16 @@
     "en": [
       "Tracing payment approvals — Adonis Kpatindé",
       "I documented a signature mismatch in Jira. The fix lets users verify the date and time of each approval."
+    ]
+  },
+  "/work/sigma": {
+    "fr": [
+      "Spécifier et tester les évolutions de SIGMA — Adonis Kpatindé",
+      "Chez Advanced Digital Services, j’ai rédigé les spécifications de SIGMA et testé avec les développeurs les évolutions de la plateforme de suivi des microcrédits."
+    ],
+    "en": [
+      "Writing specifications and testing SIGMA — Adonis Kpatindé",
+      "At Advanced Digital Services, I wrote specifications for SIGMA, a microloan tracking platform, and tested changes with developers before release."
     ]
   }
 }

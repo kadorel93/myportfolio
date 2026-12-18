@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
+import { PricingLab, SigmaChecks } from './PricingAndSigma'
 import { ReceiptTicket, RoutingDecision, RoutingLab, SupportMap } from './CaseEvidence'
-import { work, flagship } from './projects'
+import { work, flagship, pricingCase, sigmaCase } from './projects'
 import { illustration, localize, t } from './locale'
 import './Details.css'
 
@@ -66,17 +67,31 @@ function Arrow({ back = false }) {
 function CaseNote({ index }: { index: number }) {
   const item = work[index]
   const routing = item === flagship
+  const pricing = item === pricingCase
+  const sigma = item === sigmaCase
   const moreLabel = t('Autres réalisations', 'More projects')
   const reveal = useReveal()
   return (
     <>
       <aside className="details-meta">
         <p className="details-label">
-          {routing ? t('Étude de cas phare', 'Featured case study') : t('Étude de cas', 'Case study')}
+          {routing || pricing
+            ? t('Étude de cas phare', 'Featured case study') + (pricing ? ' 02' : ' 01')
+            : t('Étude de cas', 'Case study')}
         </p>
         <p>{item.role}</p>
         <p>{item.company}</p>
-        <p>{item.year}</p>
+        {item.year && <p>{item.year}</p>}
+        {pricing && (
+          <a className="try-case" href="#simulation">
+            {t('Tester la date d’effet', 'Test the effective date')} <span aria-hidden="true">↓</span>
+          </a>
+        )}
+        {sigma && (
+          <a className="try-case" href="#tests">
+            {t('Voir les cas de test', 'Explore test cases')} <span aria-hidden="true">↓</span>
+          </a>
+        )}
         {routing && (
           <a className="try-case" href="#simulation">
             {t('Tester les trois scénarios', 'Try all three scenarios')} <span aria-hidden="true">↓</span>
@@ -120,18 +135,34 @@ function CaseNote({ index }: { index: number }) {
           <h2>
             {routing
               ? t('Comment isoler une erreur de routage ?', 'How do you isolate a routing error?')
-              : t('Analyse', 'Analysis')}
+              : 'analysisTitle' in item && item.analysisTitle
+                ? item.analysisTitle
+                : t('Analyse', 'Analysis')}
           </h2>
           <p>{item.analysis}</p>
         </motion.div>
         <motion.div {...reveal} className="details-text">
-          <h2>{t('Ma contribution', 'My contribution')}</h2>
+          <h2>
+            {'contributionTitle' in item && item.contributionTitle
+              ? item.contributionTitle
+              : t('Ma contribution', 'My contribution')}
+          </h2>
           <p>{item.contribution}</p>
         </motion.div>
         <motion.div {...reveal} className="details-text">
           <h2>{'resultTitle' in item ? item.resultTitle : t('Livrable', 'What I delivered')}</h2>
           <p>{item.deliverable}</p>
         </motion.div>
+        {pricing && (
+          <motion.div {...reveal}>
+            <PricingLab />
+          </motion.div>
+        )}
+        {sigma && (
+          <motion.div {...reveal}>
+            <SigmaChecks />
+          </motion.div>
+        )}
         {item.image === 'receipt' && (
           <motion.div {...reveal}>
             <ReceiptTicket />
@@ -167,7 +198,7 @@ function CaseNote({ index }: { index: number }) {
         <motion.nav {...reveal} aria-label={moreLabel} className="details-more">
           {[...work.slice(index + 1), ...work.slice(0, index)].slice(0, 3).map((entry) => (
             <a key={entry.href} href={localize(entry.href)}>
-              <span className="details-meta">{entry.year}</span>
+              <span className="details-meta">{entry.year || entry.role}</span>
               <h3>{entry.title}</h3>
               <Arrow />
             </a>

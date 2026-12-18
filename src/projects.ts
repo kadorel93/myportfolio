@@ -12,7 +12,7 @@ export const featured = [
     ...lead,
     image: 'routing',
     href: '/work/routage-mobile-money',
-    topic: t('Étude de cas phare · Routage', 'Featured case · Routing'),
+    topic: t('Cas phare 01 · Routage', 'Featured case 01 · Routing'),
     title: t('Corriger le routage Mobile Money', 'Fixing mobile money routing'),
     teaser: t(
       'J’ai recensé 54 préfixes sur 5 réseaux pour aider les développeurs à corriger le routage sur deux marchés. Testez trois scénarios de paiement.',
@@ -47,6 +47,62 @@ export const featured = [
     indicators: [
       t('Taux d’erreur de routage par réseau', 'Routing error rate by network'),
       t('Réclamations pour 1 000 tentatives', 'Complaints per 1,000 attempts'),
+    ],
+  },
+  {
+    ...lead,
+    image: 'pricing',
+    href: '/work/tarifs-virements',
+    topic: t('Cas phare 02 · Tarification', 'Featured case 02 · Pricing'),
+    title: t('Revoir les tarifs des virements sortants', 'Revising outgoing transfer fees'),
+    teaser: t(
+      'J’ai comparé les frais de virement à ceux du Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à la date convenue.',
+      'I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted charges from the agreed date.',
+    ),
+    metric: t('2 modes de paiement', '2 payment methods'),
+    outcome: t(
+      'Virements sortants et Mobile Money, les deux options dont j’ai comparé les frais chez Julaya.',
+      'At Julaya, I compared the fees for outgoing bank transfers and mobile money payments.',
+    ),
+    problem: t(
+      'Une entreprise et son prestataire conviennent d’un nouveau taux de virement. Comment garantir que les frais facturés correspondent à ce taux dès la date d’effet de l’avenant ?',
+      'A business agrees to a new bank transfer rate. How do you make sure it pays the right fees from the day the new rate takes effect?',
+    ),
+    alt: t(
+      'Illustration de la comparaison entre les frais de virement et les frais Mobile Money, avec la date d’effet de l’avenant.',
+      'Illustration comparing bank transfer and mobile money fees alongside the effective date of the amendment.',
+    ),
+    analysisTitle: t(
+      'Pourquoi comparer les deux modes de paiement ?',
+      'Why compare the two payment methods?',
+    ),
+    analysis: t(
+      'Pour une entreprise qui peut payer par virement ou par Mobile Money, combien coûte chaque option ? J’ai comparé les frais des deux modes de paiement pour déterminer s’il fallait revoir les tarifs des virements sortants.',
+      'When a business can pay by bank transfer or mobile money, how much does each option cost? I compared the two fees to assess whether our outgoing transfer rates needed to change.',
+    ),
+    contributionTitle: t('De la comparaison à la proposition', 'From comparison to proposal'),
+    contribution: t(
+      'J’ai lancé la révision des tarifs et proposé de nouveaux taux par avenant. Pour facturer correctement un virement, il fallait tenir compte à la fois du taux convenu et de sa date d’effet.',
+      'I initiated the review and proposed new rates in a contract amendment. Applying the change meant checking both the agreed rate and the date it took effect.',
+    ),
+    resultTitle: t('La régularisation des frais', 'Adjusting the charges'),
+    deliverable: t(
+      'J’ai régularisé les frais de virement à compter de la date d’effet de l’avenant. Les virements antérieurs restent soumis à l’ancien tarif. Pour les suivants, c’est le taux de l’avenant qui s’applique.',
+      'I adjusted transfer fees from the effective date of the amendment. That date determines which transfers still fall under the previous rate and which qualify for the new one.',
+    ),
+    indicators: [
+      t(
+        'Part des virements facturés au bon taux sans régularisation, avant et après la date d’effet.',
+        'Share of transfers billed correctly without an adjustment, before and after the effective date.',
+      ),
+      t(
+        'Délai médian entre la détection d’un écart et sa régularisation.',
+        'Median time from detecting a billing discrepancy to correcting it.',
+      ),
+      t(
+        'Réclamations tarifaires pour 1 000 virements, afin de comparer des périodes de volumes différents.',
+        'Pricing complaints per 1,000 transfers, to compare periods with different transaction volumes.',
+      ),
     ],
   },
   {
@@ -96,6 +152,60 @@ export const featured = [
       ),
     ],
   },
+  {
+    role: experience[2].title,
+    company: experience[2].company,
+    year: '',
+    image: 'sigma',
+    href: '/work/sigma',
+    topic: t('Analyse fonctionnelle · Microcrédit', 'Functional analysis · Microloans'),
+    title: t('Spécifier et tester les évolutions de SIGMA', 'Writing specifications and testing SIGMA'),
+    teaser: t(
+      'Pour cette plateforme de suivi des microcrédits, j’ai rédigé les spécifications et testé les évolutions avec les développeurs avant leur mise en production.',
+      'I wrote functional specifications for this microloan tracking platform and tested changes with developers before release.',
+    ),
+    metric: t('Spécifications et tests', 'Specifications and testing'),
+    outcome: t(
+      'Plateforme de suivi des microcrédits · Advanced Digital Services (ex-ASMA)',
+      'Microloan tracking platform · Advanced Digital Services (formerly ASMA)',
+    ),
+    problem: t(
+      'Comment décrire le comportement attendu d’une plateforme de suivi des microcrédits et vérifier avec les développeurs que chaque évolution le respecte ?',
+      'How do you describe what a microloan tracking platform should do and check with developers that each change meets those requirements?',
+    ),
+    alt: t(
+      'Maquette fictive d’un écran de suivi des microcrédits et d’un contrôle fonctionnel sur SIGMA.',
+      'Illustrative mockup of a microloan tracking screen and a functional check for SIGMA.',
+    ),
+    analysisTitle: t('Rendre une règle vérifiable', 'Making a requirement testable'),
+    analysis: t(
+      'Dans le suivi d’un microcrédit, une règle doit être assez précise pour qu’une équipe puisse en vérifier le résultat. Par exemple, quel statut afficher lorsqu’une échéance n’est réglée qu’en partie ?',
+      'A microloan tracking rule needs to be specific enough for a team to verify the outcome. For example, what status should an instalment show after a partial payment?',
+    ),
+    contributionTitle: t('Les spécifications fonctionnelles', 'Functional specifications'),
+    contribution: t(
+      'Chez Advanced Digital Services, j’ai rédigé les spécifications fonctionnelles de SIGMA. Mon rôle d’analyste consistait à décrire ce que la plateforme devait faire pour permettre le suivi des microcrédits.',
+      'As a functional analyst at Advanced Digital Services, I wrote the specifications for SIGMA, describing what the platform needed to do to support microloan tracking.',
+    ),
+    resultTitle: t('Les tests avant mise en production', 'Testing before release'),
+    deliverable: t(
+      'J’ai testé les évolutions avec les développeurs avant leur mise en production. L’objectif était de comparer le comportement de la plateforme à celui décrit dans les spécifications.',
+      'I tested changes with developers before release to check the platform’s behaviour against the specifications.',
+    ),
+    indicators: [
+      t(
+        'Part des règles fonctionnelles couvertes par au moins un cas de test.',
+        'Share of functional requirements covered by at least one test case.',
+      ),
+      t(
+        'Nombre d’anomalies détectées avant la mise en production et nombre d’anomalies signalées après, par type de règle.',
+        'Defects found before release and those reported after release, grouped by requirement type.',
+      ),
+    ],
+  },
+]
+
+export const otherProjects = [
   {
     ...lead,
     image: 'fees',
@@ -191,9 +301,6 @@ export const featured = [
       ),
     ],
   },
-]
-
-export const otherProjects = [
   {
     image: '1',
     year: t('Depuis nov. 2025', 'Since Nov 2025'),
@@ -229,43 +336,6 @@ export const otherProjects = [
         'Completion rate without help from support for each task',
       ),
       t('Taux d’abandon à chaque étape', 'Drop-off rate at each step'),
-    ],
-  },
-  {
-    image: '2',
-    year: t('Depuis nov. 2025', 'Since Nov 2025'),
-    company: 'Julaya',
-    title: t('Revoir les frais de virement', 'Reviewing transfer fees'),
-    metric: t('2 modes de paiement', '2 payment methods'),
-    outcome: t('comparés pour ajuster les tarifs', 'compared to inform pricing'),
-    href: '/work/tarifs-virements',
-    role: experience[0].title,
-    problem: t(
-      'Lors d’un changement de tarif, les frais de virement doivent correspondre au taux convenu dès la date d’effet de l’avenant.',
-      'When transfer fees change, customers should be charged the agreed rate starting on the effective date of the contract amendment.',
-    ),
-    alt: t(
-      'Comparaison des frais de virement sortant et des frais Mobile Money.',
-      'Fee comparison for outgoing transfers and mobile money payments.',
-    ),
-    analysis: t(
-      'J’ai comparé les frais des virements sortants à ceux du Mobile Money pour proposer de nouveaux taux aux entreprises.',
-      'I compared outgoing transfer fees with mobile money fees to propose new rates for business customers.',
-    ),
-    contribution: t(
-      'J’ai lancé la révision des tarifs des virements sortants et proposé de nouveaux taux par avenant.',
-      'I initiated a review of outgoing transfer fees and proposed new rates in a contract amendment.',
-    ),
-    deliverable: t(
-      'J’ai régularisé les frais de virement à compter de la date d’effet de l’avenant.',
-      'I adjusted the transfer fees retroactively to the effective date of the amendment.',
-    ),
-    indicators: [
-      t(
-        'Part des virements facturés au taux convenu dès la date d’effet',
-        'Share of transfers billed at the agreed rate from the effective date',
-      ),
-      t('Délai de correction des écarts de facturation', 'Time to correct billing discrepancies'),
     ],
   },
   {
@@ -347,7 +417,7 @@ export const otherProjects = [
 type CaseStudy = (typeof featured)[number] | (typeof otherProjects)[number]
 export const work: CaseStudy[] = [...featured, ...otherProjects]
 
-export const flagship = featured[0]
+export const [flagship, pricingCase, , sigmaCase] = featured
 export const productMetrics = [
   {
     value: '54',

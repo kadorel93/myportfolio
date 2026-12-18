@@ -3,14 +3,15 @@ import { Tools } from './Tools'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { education, experience, interest, metrics, supportPeriod, profile, skills, tools } from './data'
-import { flagship } from './projects'
+import { flagship, pricingCase, sigmaCase } from './projects'
 import './resume.css'
 
 // Make the case link work when the PDF is opened outside the browser.
-const caseURL = new URL(
-  localize(flagship.href) + '/',
-  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin,
-).href
+const caseURL = (href: string) =>
+  new URL(
+    localize(href) + '/',
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin,
+  ).href
 
 type Role = {
   title: string
@@ -73,7 +74,12 @@ export function Paper({ preview = true }: { preview?: boolean }) {
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 {profile.linkedin.replace('https://www.', '')}
               </a>
-              <a href={caseURL}>{t('Étude de cas Mobile Money', 'Mobile money case study')}</a>
+              <span className="resume-cases">
+                {t('Cas', 'Cases')}
+                <a href={caseURL(flagship.href)}>{t('Routage', 'Routing')}</a>
+                <a href={caseURL(pricingCase.href)}>{t('Tarifs', 'Pricing')}</a>
+                <a href={caseURL(sigmaCase.href)}>SIGMA</a>
+              </span>
             </div>
             <p className="resume-mobility">{profile.mobility}</p>
           </div>
@@ -159,8 +165,8 @@ export function ResumePage() {
           <div>
             <motion.p {...reveal} className="resume-description">
               {t(
-                'Mon parcours dans les paiements, de l’analyse des incidents aux tests fonctionnels. Mon CV tient sur une page A4.',
-                'My experience in payment operations, incident analysis and functional testing, on one A4 page.',
+                'Mon CV tient sur une page A4. Les liens du PDF ouvrent les études de cas sur le routage Mobile Money, les tarifs de virement et SIGMA.',
+                'My one-page résumé includes links to case studies on mobile money routing, bank transfer pricing and SIGMA.',
               )}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">

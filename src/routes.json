@@ -9,5 +9,6 @@
   "/work/couts-appels": "/en/work/support-call-costs",
   "/work/remboursements": "/en/work/refunds",
   "/work/simulateur-pi-spi": "/en/work/pi-spi-fee-simulator",
-  "/work/validation-recus": "/en/work/receipt-approvals"
+  "/work/validation-recus": "/en/work/receipt-approvals",
+  "/work/sigma": "/en/work/sigma"
 }

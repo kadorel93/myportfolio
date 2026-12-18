@@ -115,7 +115,9 @@
   max-width: 480px;
   margin-inline: auto;
 }
-.routing-lab {
+.routing-lab,
+.pricing-lab,
+#tests {
   scroll-margin-top: 100px;
 }
 .case-download {
