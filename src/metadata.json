@@ -2,11 +2,11 @@
   "/": {
     "fr": [
       "Adonis Kpatindé — Responsable support et expérience client en fintech",
-      "Je pilote le support B2B de Julaya sur deux marchés. Découvrez cinq études de cas sur les paiements, les réclamations et l’expérience client."
+      "Je pilote le support B2B de Julaya sur deux marchés. Découvrez mes interventions sur les remboursements, le routage Mobile Money, les frais PI-SPI et les reçus."
     ],
     "en": [
       "Adonis Kpatindé — Customer Support & Experience Lead in Fintech",
-      "I lead B2B support at Julaya across two markets. Explore five case studies on payments, support operations and customer experience."
+      "I lead B2B support at Julaya across two markets. Explore my work on refunds, mobile money routing, PI-SPI fees and payment receipts."
     ]
   },
   "/cv": {
@@ -31,12 +31,12 @@
   },
   "/work/routage-mobile-money": {
     "fr": [
-      "Fiabiliser le routage Mobile Money — Adonis Kpatindé",
-      "J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. L’équipe technique de Julaya a déployé les corrections de routage sur deux marchés."
+      "Corriger le routage Mobile Money — Adonis Kpatindé",
+      "J’ai recensé 54 préfixes sur 5 réseaux. L’équipe technique a déployé les corrections sur deux marchés."
     ],
     "en": [
-      "Improving mobile money routing — Adonis Kpatindé",
-      "I mapped 54 phone prefixes across 5 mobile money networks. Julaya’s engineering team rolled out routing updates in two markets."
+      "Fixing mobile money routing — Adonis Kpatindé",
+      "I mapped 54 phone prefixes across 5 networks. Engineering rolled out the fixes in two markets."
     ]
   },
   "/work/alias-pi-spi": {
@@ -77,6 +77,36 @@
     "en": [
       "Comparing support call costs — Adonis Kpatindé",
       "A common way to collect call data and a quarterly report to compare customer support costs across markets."
+    ]
+  },
+  "/work/remboursements": {
+    "fr": [
+      "Suivre les remboursements en attente — Adonis Kpatindé",
+      "J’ai suivi les dossiers auprès des opérateurs et vérifié avec l’équipe Finance que les clients avaient bien été remboursés."
+    ],
+    "en": [
+      "Tracking pending refunds — Adonis Kpatindé",
+      "I followed up with payment providers and checked with Finance that customers had received their refunds."
+    ]
+  },
+  "/work/simulateur-pi-spi": {
+    "fr": [
+      "Tester le simulateur de frais PI-SPI — Adonis Kpatindé",
+      "En testant le simulateur sur trois marchés, j’ai repéré un écart dans une projection annuelle et l’ai signalé avant la campagne."
+    ],
+    "en": [
+      "Testing the PI-SPI fee simulator — Adonis Kpatindé",
+      "While testing the simulator across three markets, I spotted a discrepancy in one annual estimate and flagged it before the campaign."
+    ]
+  },
+  "/work/validation-recus": {
+    "fr": [
+      "Retracer les validations d’un paiement — Adonis Kpatindé",
+      "J’ai documenté un écart de signature dans Jira. Le correctif permet de vérifier la date et l’heure de chaque validation."
+    ],
+    "en": [
+      "Tracing payment approvals — Adonis Kpatindé",
+      "I documented a signature mismatch in Jira. The fix lets users verify the date and time of each approval."
     ]
   }
 }

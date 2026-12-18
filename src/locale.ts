@@ -13,7 +13,7 @@ function untranslate(map: Record<string, string>, value: string) {
 export const canonicalPath = en
   ? untranslate(pagePaths, pathname === '/en' ? '/en/' : pathname)
   : pathname
-export const illustration = (index: number) => '/details/' + (en ? 'en/' : '') + index + '.svg'
+export const illustration = (name: string) => '/details/' + (en ? 'en/' : '') + name + '.svg'
 
 export function localize(href: string, english = en) {
   const [path, id] = href.split('#')

@@ -6,5 +6,8 @@
   "/work/alias-pi-spi": "/en/work/pi-spi-aliases",
   "/work/tarifs-virements": "/en/work/transfer-fees",
   "/work/processus-support": "/en/work/support-migration",
-  "/work/couts-appels": "/en/work/support-call-costs"
+  "/work/couts-appels": "/en/work/support-call-costs",
+  "/work/remboursements": "/en/work/refunds",
+  "/work/simulateur-pi-spi": "/en/work/pi-spi-fee-simulator",
+  "/work/validation-recus": "/en/work/receipt-approvals"
 }

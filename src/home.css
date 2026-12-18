@@ -223,7 +223,7 @@
 }
 .more-row {
   display: grid;
-  grid-template-columns: max-content 1fr 1fr 18px;
+  grid-template-columns: 16ch 1fr 1fr 18px;
   align-items: center;
   gap: 24px;
   padding: 18px 12px;
@@ -668,9 +668,50 @@
 .expertise-grid p {
   text-wrap: pretty;
 }
-.signature {
-  color: var(--secondary);
-  text-wrap: balance;
+.project-caption {
+  display: grid;
+  grid-template-columns: 1fr 22px;
+  gap: 8px 12px;
+  align-items: center;
+}
+.project-caption p {
+  grid-column: 1 / -1;
+}
+.home .project-caption .body-copy {
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.project-caption .glyph {
+  color: var(--ink);
+  transform: rotate(-45deg);
+}
+.card:is(:hover, :focus-visible) :is(h3, .glyph),
+.more-row:is(:hover, :focus-visible) :is(h3, .glyph) {
+  color: var(--accent);
+}
+.other-projects {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  margin-top: 18px;
+}
+.other-projects > .eyebrow {
+  padding-bottom: 18px;
+}
+.other-projects .more-row + .more-row {
+  margin-top: -1px;
+}
+@media (max-width: 809px) {
+  .other-projects .more-row {
+    position: relative;
+    padding-inline: 0 30px;
+  }
+  .other-projects .more-row .glyph {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 19px;
+  }
 }
 .role-list {
   row-gap: 8px;

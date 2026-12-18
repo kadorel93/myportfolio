@@ -87,7 +87,10 @@ export const supportPeriod = t(
 export const metrics = [
   { value: '400', label: t('Conversations clôturées', 'Conversations closed') },
   { value: t('1 h 25', '1h 25m'), label: t('Délai moyen de clôture', 'Average time to close') },
-  { value: t('100 %', '100%'), label: t('CSAT (40 avis positifs sur 40)', 'CSAT (40 of 40 positive ratings)') },
+  {
+    value: t('100 %', '100%'),
+    label: t('CSAT (40 avis positifs sur 40)', 'CSAT (40 of 40 positive ratings)'),
+  },
 ]
 
 export const experience = [
@@ -266,45 +269,3 @@ export const interest = t(
   'J’élève et je vends des lapins depuis plus de deux ans. J’ai appris en autodidacte.',
   'I taught myself to raise rabbits. I’ve raised and sold them for over two years.',
 )
-export const work = [
-  {
-    year: t('Depuis nov. 2025', 'Since Nov 2025'),
-    company: 'Julaya',
-    title: t('Fiabiliser le routage Mobile Money', 'Improving mobile money routing'),
-    metric: t('54 préfixes', '54 prefixes'),
-    outcome: t('recensés sur cinq réseaux', 'mapped across five networks'),
-    href: '/work/routage-mobile-money',
-  },
-  {
-    year: t('Depuis nov. 2025', 'Since Nov 2025'),
-    company: 'Julaya',
-    title: t('Guider les entreprises sur PI-SPI', 'Helping businesses use PI-SPI'),
-    metric: t('2 tutoriels', '2 tutorials'),
-    outcome: t('pour créer et supprimer un alias', 'on creating and deleting an alias'),
-    href: '/work/alias-pi-spi',
-  },
-  {
-    year: t('Depuis nov. 2025', 'Since Nov 2025'),
-    company: 'Julaya',
-    title: t('Revoir les frais de virement', 'Reviewing transfer fees'),
-    metric: t('2 modes de paiement', '2 payment methods'),
-    outcome: t('comparés pour ajuster les tarifs', 'compared to inform pricing'),
-    href: '/work/tarifs-virements',
-  },
-  {
-    year: '2023 – 2025',
-    company: 'Julaya',
-    title: t('Préparer la migration du support', 'Preparing to switch support platforms'),
-    metric: 'HubSpot → Intercom',
-    outcome: t('cartographie du traitement des demandes', 'support workflow mapping'),
-    href: '/work/processus-support',
-  },
-  {
-    year: '2023 – 2025',
-    company: 'Julaya',
-    title: t('Comparer les coûts des appels du support', 'Comparing support call costs'),
-    metric: t('Synthèse trimestrielle', 'Quarterly breakdown'),
-    outcome: t('des coûts par marché', 'of costs by market'),
-    href: '/work/couts-appels',
-  },
-]

@@ -1,11 +1,10 @@
 import { t, localize, illustration } from './locale'
 import { Tools } from './Tools'
-import { notes } from './Details'
+import { featured, otherProjects } from './projects'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   profile,
-  work,
   experience,
   education,
   interest,
@@ -231,7 +230,7 @@ function Sheet() {
   )
 }
 
-type Project = (typeof work)[number]
+type Project = (typeof otherProjects)[number]
 function Outcome({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-x-[6px] gap-y-[4px]">
@@ -241,10 +240,10 @@ function Outcome({ project }: { project: Project }) {
   )
 }
 
-function Card({ project, index }: { project: Project; index: number }) {
+function Card({ project }: { project: (typeof featured)[number] }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1])
+  const scale = useTransform(scrollYProgress, [0, 1], [1.035, 1])
   const reduced = useReducedMotion()
   return (
     <motion.a
@@ -256,24 +255,23 @@ function Card({ project, index }: { project: Project; index: number }) {
       <div className="cover relative overflow-hidden aspect-[4/3]" ref={ref}>
         <motion.div
           className="size-full"
-          variants={{ zoom: { scale: 1.035 } }}
+          variants={{ zoom: { scale: reduced ? 1 : 1.025 } }}
           transition={{ type: 'spring', duration: 0.5, bounce: 0 }}
         >
           <motion.img
             className="cover-img size-full object-cover"
-            alt={notes[index].alt}
+            alt={project.alt}
             style={{ scale: reduced ? 1 : scale }}
-            src={illustration(index)}
+            src={illustration(project.image)}
           />
         </motion.div>
       </div>
-      <p className="meta flex gap-[8px]">
-        {project.year}
-        <span>·</span>
-        {project.company}
-      </p>
-      <h3>{project.title}</h3>
-      <Outcome project={project} />
+      <div className="project-caption">
+        <p className="eyebrow">{project.topic}</p>
+        <h3>{project.title}</h3>
+        <Icon name="arrow" />
+        <p className="secondary body-copy">{project.teaser}</p>
+      </div>
     </motion.a>
   )
 }
@@ -317,7 +315,6 @@ function Expertise() {
 }
 
 function SelectedWork() {
-  const more = work[4]
   return (
     <section id="work" className="block-section">
       <div className="frame index-grid ruled">
@@ -325,26 +322,34 @@ function SelectedWork() {
           {t('Réalisations', 'Selected work')}
         </motion.p>
         <div className="flex flex-col gap-[28px]">
-          <motion.h2 {...appear}>
-            {t('Cinq études de cas chez Julaya', 'Five case studies from Julaya')}
-          </motion.h2>
-          <motion.blockquote {...appear} className="signature body-copy">
-            {t('« ', '“')}
-            {profile.signature}
-            {t(' »', '”')}
-          </motion.blockquote>
+          <motion.h2 {...appear}>{t('Paiements B2B chez Julaya', 'B2B payments at Julaya')}</motion.h2>
           <div className="projects grid grid-cols-2 gap-x-[24px] gap-y-[48px]">
-            {work.slice(0, 4).map((project, index) => (
-              <Card key={project.href} {...{ project, index }} />
+            {featured.map((project) => (
+              <Card key={project.href} project={project} />
             ))}
           </div>
-          <p className="eyebrow">{t('Autre projet', 'More work')}</p>
-          <motion.a {...appear} className="more-row ruled" href={localize(more.href)}>
-            <p className="meta">{more.year}</p>
-            <h3>{more.title}</h3>
-            <Outcome project={more} />
-            <Icon name="arrow" />
-          </motion.a>
+          <p className="project-note meta">
+            {t(
+              'Interfaces reconstituées pour illustrer les cas, sans données client.',
+              'The interface mockups illustrate each case without using customer data.',
+            )}
+          </p>
+          <div className="other-projects">
+            <p className="eyebrow">{t('Autres réalisations', 'More projects')}</p>
+            {otherProjects.map((project) => (
+              <motion.a
+                key={project.href}
+                {...appear}
+                className="more-row ruled"
+                href={localize(project.href)}
+              >
+                <p className="meta">{project.year}</p>
+                <h3>{project.title}</h3>
+                <Outcome project={project} />
+                <Icon name="arrow" />
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

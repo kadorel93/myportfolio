@@ -104,6 +104,10 @@
   line-height: 1.5;
 }
 
+.details-article figcaption {
+  margin-top: 12px;
+}
+
 .details-image {
   outline: 1px solid var(--line);
   outline-offset: -1px;
