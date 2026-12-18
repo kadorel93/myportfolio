@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
-import { work } from './projects'
+import { ReceiptTicket, RoutingDecision, RoutingLab, SupportMap } from './CaseEvidence'
+import { work, flagship } from './projects'
 import { illustration, localize, t } from './locale'
 import './Details.css'
 
@@ -64,15 +65,23 @@ function Arrow({ back = false }) {
 
 function CaseNote({ index }: { index: number }) {
   const item = work[index]
+  const routing = item === flagship
   const moreLabel = t('Autres réalisations', 'More projects')
   const reveal = useReveal()
   return (
     <>
       <aside className="details-meta">
-        <p className="details-label">{t('Étude de cas', 'Case study')}</p>
+        <p className="details-label">
+          {routing ? t('Étude de cas phare', 'Featured case study') : t('Étude de cas', 'Case study')}
+        </p>
         <p>{item.role}</p>
         <p>{item.company}</p>
         <p>{item.year}</p>
+        {routing && (
+          <a className="try-case" href="#simulation">
+            {t('Tester les trois scénarios', 'Try all three scenarios')} <span aria-hidden="true">↓</span>
+          </a>
+        )}
       </aside>
       <article className="details-article">
         <motion.h1 {...reveal}>
@@ -108,7 +117,11 @@ function CaseNote({ index }: { index: number }) {
           )}
         </motion.figure>
         <motion.div {...reveal} className="details-text">
-          <h2>{t('Analyse', 'Analysis')}</h2>
+          <h2>
+            {routing
+              ? t('Comment isoler une erreur de routage ?', 'How do you isolate a routing error?')
+              : t('Analyse', 'Analysis')}
+          </h2>
           <p>{item.analysis}</p>
         </motion.div>
         <motion.div {...reveal} className="details-text">
@@ -119,14 +132,35 @@ function CaseNote({ index }: { index: number }) {
           <h2>{'resultTitle' in item ? item.resultTitle : t('Livrable', 'What I delivered')}</h2>
           <p>{item.deliverable}</p>
         </motion.div>
-        <motion.div {...reveal} className="details-text">
-          <h2>{t('Ce que je mesurerais', 'What I’d measure')}</h2>
-          <ul>
-            {item.indicators.map((indicator) => (
-              <li key={indicator}>{indicator}</li>
-            ))}
-          </ul>
-        </motion.div>
+        {item.image === 'receipt' && (
+          <motion.div {...reveal}>
+            <ReceiptTicket />
+          </motion.div>
+        )}
+        {item.href === '/work/processus-support' && (
+          <motion.div {...reveal}>
+            <SupportMap />
+          </motion.div>
+        )}
+        {routing ? (
+          <>
+            <motion.div {...reveal}>
+              <RoutingLab />
+            </motion.div>
+            <motion.div {...reveal} className="routing-plan">
+              <RoutingDecision />
+            </motion.div>
+          </>
+        ) : (
+          <motion.div {...reveal} className="details-text">
+            <h2>{t('Ce que je mesurerais', 'What I’d measure')}</h2>
+            <ul>
+              {item.indicators.map((indicator) => (
+                <li key={indicator}>{indicator}</li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
         <motion.p {...reveal} className="details-label">
           {moreLabel}
         </motion.p>

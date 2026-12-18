@@ -10,6 +10,47 @@ const lead = {
 export const featured = [
   {
     ...lead,
+    image: 'routing',
+    href: '/work/routage-mobile-money',
+    topic: t('Étude de cas phare · Routage', 'Featured case · Routing'),
+    title: t('Corriger le routage Mobile Money', 'Fixing mobile money routing'),
+    teaser: t(
+      'J’ai recensé 54 préfixes sur 5 réseaux pour aider les développeurs à corriger le routage sur deux marchés. Testez trois scénarios de paiement.',
+      'I mapped 54 prefixes across 5 networks to help engineers fix routing in two markets. Try three payment scenarios.',
+    ),
+    metric: t('54 préfixes sur 5 réseaux', '54 prefixes across 5 networks'),
+    outcome: t(
+      'Corrections déployées par l’équipe technique sur deux marchés.',
+      'Engineering deployed the routing updates in two markets.',
+    ),
+    problem: t(
+      'Une entreprise envoie un paiement Mobile Money. Si le service associe le numéro du bénéficiaire au mauvais réseau, le transfert peut échouer. Comment repérer la règle à corriger ?',
+      'A business sends a mobile money payment. If the service matches the recipient’s number to the wrong network, the transfer can fail. How do you find the rule that needs fixing?',
+    ),
+    alt: t(
+      'Illustration du contrôle du préfixe d’un numéro pour identifier le bon réseau parmi cinq opérateurs.',
+      'Illustration of a phone prefix being matched to one of five mobile networks.',
+    ),
+    analysis: t(
+      'Le message « paiement échoué » ne suffit pas à expliquer la cause. Pour isoler une erreur de routage, il faut comparer le réseau attendu pour le préfixe du numéro au réseau choisi pour le transfert. Si les deux concordent, il faut chercher ailleurs.',
+      'A failed payment tells us little about the cause. To isolate a routing error, compare the network expected for the phone prefix with the one selected for the transfer. If they match, look for another cause.',
+    ),
+    contribution: t(
+      'Chez Julaya, j’ai recensé 54 préfixes et identifié les réseaux correspondants. Ce relevé donnait aux développeurs un point de comparaison pour vérifier les règles de routage sur cinq réseaux Mobile Money.',
+      'At Julaya, I mapped 54 phone prefixes to their respective networks. This gave engineers a reference for checking routing rules across five mobile money networks.',
+    ),
+    resultTitle: t('Du relevé à la mise en production', 'From mapping to rollout'),
+    deliverable: t(
+      'L’équipe technique a déployé les corrections sur deux marchés. Les 54 préfixes correspondent au périmètre de mon relevé. Pour mesurer l’effet sur les paiements, je comparerais les taux d’échec avant et après le déploiement.',
+      'Engineering deployed the routing fixes in two markets. The 54 prefixes describe the scope of my mapping. To assess the impact on payments, I’d compare failure rates before and after release.',
+    ),
+    indicators: [
+      t('Taux d’erreur de routage par réseau', 'Routing error rate by network'),
+      t('Réclamations pour 1 000 tentatives', 'Complaints per 1,000 attempts'),
+    ],
+  },
+  {
+    ...lead,
     image: 'refunds',
     href: '/work/remboursements',
     topic: t('Opérations de paiement', 'Payment operations'),
@@ -52,50 +93,6 @@ export const featured = [
       t(
         'Part des remboursements qui dépassent le délai annoncé au client',
         'Share of refunds that take longer than the timeframe quoted to the customer',
-      ),
-    ],
-  },
-  {
-    ...lead,
-    image: 'routing',
-    href: '/work/routage-mobile-money',
-    topic: t('Analyse d’incident', 'Incident analysis'),
-    title: t('Corriger le routage Mobile Money', 'Fixing mobile money routing'),
-    teaser: t(
-      'J’ai recensé 54 préfixes sur 5 réseaux. L’équipe technique a déployé les corrections sur deux marchés.',
-      'I mapped 54 phone prefixes across 5 networks. Engineering rolled out the fixes in two markets.',
-    ),
-    metric: t('54 préfixes sur 5 réseaux', '54 prefixes across 5 networks'),
-    outcome: t(
-      'Corrections déployées par l’équipe technique sur deux marchés.',
-      'Engineering deployed the routing updates in two markets.',
-    ),
-    problem: t(
-      'Un paiement Mobile Money peut échouer si le numéro du destinataire est associé au mauvais réseau.',
-      'A mobile money payment can fail when the recipient’s number is matched to the wrong network.',
-    ),
-    alt: t(
-      'Illustration du contrôle du préfixe d’un numéro pour identifier le bon réseau parmi cinq opérateurs.',
-      'Illustration of a phone prefix being matched to one of five mobile networks.',
-    ),
-    analysis: t(
-      'Le préfixe du numéro permet de vérifier si le réseau retenu pour le paiement correspond à celui du destinataire. C’est un point de contrôle utile pour isoler une erreur de routage.',
-      'The phone prefix helps check whether the payment was routed to the recipient’s network. A mismatch gives the team a specific routing issue to investigate.',
-    ),
-    contribution: t(
-      'J’ai recensé les préfixes et les ai classés par réseau pour aider les développeurs à repérer les correspondances incorrectes.',
-      'I collected the prefixes and grouped them by network so developers could identify incorrect matches.',
-    ),
-    resultTitle: t('Mise en production', 'Rollout'),
-    deliverable: t(
-      'Mon relevé couvrait cinq réseaux Mobile Money. L’équipe technique a déployé les mises à jour de routage sur deux marchés.',
-      'My mapping covered five mobile money networks. The engineering team deployed the updated routing rules in two markets.',
-    ),
-    indicators: [
-      t('Taux d’échec lié au routage, par réseau', 'Routing failure rate by network'),
-      t(
-        'Nombre de réclamations liées aux préfixes corrigés',
-        'Number of complaints involving the corrected prefixes',
       ),
     ],
   },
@@ -349,3 +346,27 @@ export const otherProjects = [
 
 type CaseStudy = (typeof featured)[number] | (typeof otherProjects)[number]
 export const work: CaseStudy[] = [...featured, ...otherProjects]
+
+export const flagship = featured[0]
+export const productMetrics = [
+  {
+    value: '54',
+    label: t('préfixes recensés sur 5 réseaux', 'prefixes mapped across 5 networks'),
+    href: flagship.href,
+  },
+  {
+    value: t('3 → 1 j', '3 → 1 day'),
+    label: t('délai médian de remboursement', 'median refund time'),
+    href: '/work/remboursements',
+  },
+  {
+    value: '13',
+    label: t('tickets documentés dans Jira en 2026', 'issues documented in Jira in 2026'),
+    href: '/work/validation-recus',
+  },
+  {
+    value: '3',
+    label: t('marchés couverts par les tests PI-SPI', 'markets covered in PI-SPI testing'),
+    href: '/work/simulateur-pi-spi',
+  },
+]

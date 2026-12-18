@@ -7,12 +7,12 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    'Je pilote le support B2B de Julaya sur deux marchés. Pour comprendre pourquoi certains paiements Mobile Money échouaient, j’ai recensé 54 préfixes sur 5 réseaux. L’équipe technique a ensuite corrigé le routage.',
-    'I lead B2B support at Julaya across two markets. To find out why some mobile money payments failed, I mapped 54 phone prefixes across 5 networks. Our engineering team then updated the routing rules.',
+    'Je transforme les incidents de paiement et les retours clients en améliorations produit. Chez Julaya, je travaille avec les équipes techniques et financières pour fiabiliser les paiements des entreprises.',
+    'I turn payment incidents and customer feedback into product improvements. At Julaya, I work with engineering and finance teams to make business payments more reliable.',
   ),
   summary: t(
-    'Je pilote le support B2B de Julaya sur deux marchés. Je vise un poste en Product Operations pour aider les équipes produit à résoudre les incidents de paiement récurrents et à simplifier les parcours clients.',
-    'I lead B2B support at Julaya across two markets. I’m looking for a Product Operations role where I can help teams resolve recurring payment issues and simplify the customer experience.',
+    'Je pilote le support B2B de Julaya sur deux marchés. J’analyse les incidents de paiement avec les développeurs, je teste les parcours clients et je vérifie les remboursements avec la Finance.',
+    'I lead B2B support at Julaya across two markets. I investigate payment issues with engineers, test customer workflows and verify refunds with Finance.',
   ),
   signature: t(
     'Derrière chaque ticket de support se cache une opportunité d’améliorer le produit.',
@@ -28,54 +28,52 @@ export const profile = {
 
 export const targetRoles = [
   'Product Operations Specialist',
-  'Associate Product Manager',
-  'Product Analyst',
   'Payment Operations Specialist',
-  'Product Support Engineer',
-  'Business Analyst – Fintech',
+  'Product Operations Manager',
+  'Product Support Specialist',
 ]
 
 export const positioning = [
   {
-    title: t('Support et expérience client', 'Customer support and experience'),
+    title: t('Identifier les erreurs de routage', 'Identifying routing errors'),
     text: t(
-      'Je gère les réclamations et je forme mes collègues à la relation client. J’ai aussi documenté une méthode pour mesurer l’effort que les clients doivent fournir pour obtenir de l’aide.',
-      'I handle complaints and train colleagues in customer service. I also documented how to measure the effort customers put into getting help.',
+      'Quand un paiement Mobile Money échoue, le réseau sélectionné est une piste à vérifier. J’ai recensé les préfixes par réseau pour aider les développeurs à corriger les correspondances.',
+      'When a mobile money payment fails, one place to look is the network selected for the transfer. I mapped phone prefixes by network to help engineers correct routing rules.',
     ),
   },
   {
-    title: t('Opérations de paiement', 'Payment operations'),
+    title: t('Documenter les anomalies', 'Reporting product issues'),
     text: t(
-      'Quand une entreprise attend un remboursement, je suis le dossier avec l’opérateur et je vérifie avec l’équipe Finance que le compte a bien été crédité.',
-      'When a business is waiting for a refund, I follow up with the payment provider and check with Finance that the account has been credited.',
+      'J’ai signalé dans Jira un écart de signature sur les reçus de paiement. Après correction, les entreprises peuvent vérifier la date et l’heure de chaque validation.',
+      'I reported a signature mismatch on payment receipts in Jira. After the fix, businesses could check when each approval took place.',
     ),
   },
   {
-    title: t('Tests fonctionnels', 'Functional testing'),
+    title: t('Tester avant le lancement', 'Testing before launch'),
     text: t(
-      'J’ai testé le simulateur de frais PI-SPI sur trois marchés. J’ai repéré un écart dans le calcul annuel d’un scénario et l’ai signalé avant le lancement de la campagne.',
-      'I tested the PI-SPI fee simulator across three markets. I flagged a discrepancy in the annual calculation for one scenario before the campaign launched.',
+      'J’ai testé le simulateur de frais PI-SPI avant une campagne. Dans un scénario, la projection annuelle ne correspondait pas au montant attendu. J’ai signalé l’écart.',
+      'I tested the PI-SPI fee simulator ahead of a campaign. One annual estimate differed from the expected amount, so I flagged it before launch.',
     ),
   },
   {
-    title: t('Accompagnement des entreprises', 'Business onboarding'),
+    title: t('Suivre les remboursements', 'Tracking refunds'),
     text: t(
-      'J’accompagne les entreprises de l’ouverture du compte au premier paiement. Pour les paiements instantanés, j’ai créé deux tutoriels qui expliquent comment gérer un alias PI-SPI.',
-      'I guide businesses from account setup to their first payment. For instant payments, I created two tutorials on managing PI-SPI payment aliases.',
+      'Je suis les dossiers auprès des opérateurs et vérifie les crédits avec la Finance. Sur un marché, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
+      'I follow up with providers and verify account credits with Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
     ),
   },
   {
-    title: t('Cartographie des processus', 'Process mapping'),
+    title: t('Faire évoluer les tarifs', 'Revising transfer fees'),
     text: t(
-      'Avant la migration de HubSpot vers Intercom, j’ai cartographié le traitement des demandes pour montrer comment les équipes suivent chaque client.',
-      'Ahead of the move from HubSpot to Intercom, I mapped how support teams handle requests and follow up with each customer.',
+      'Après avoir comparé les frais de virement aux frais Mobile Money, j’ai proposé de nouveaux taux par avenant. J’ai ensuite régularisé les frais à sa date d’effet.',
+      'I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted the charges from its effective date.',
     ),
   },
   {
-    title: t('Analyse fonctionnelle', 'Functional analysis'),
+    title: t('Cartographier les parcours', 'Mapping customer workflows'),
     text: t(
-      'Pour SIGMA, une plateforme de suivi des microcrédits, j’ai rédigé les spécifications et testé les évolutions avec les développeurs avant leur mise en production.',
-      'I wrote specifications for SIGMA, a microloan tracking platform, and tested changes with developers before release.',
+      'J’ai étendu le suivi des activations à un deuxième marché et cartographié le traitement des demandes pour préparer la migration de HubSpot vers Intercom.',
+      'I expanded account activation tracking to a second market and mapped support workflows to prepare for the move from HubSpot to Intercom.',
     ),
   },
 ]
@@ -102,32 +100,32 @@ export const experience = [
     impact: t('Paiements B2B · 2 marchés', 'B2B payments · 2 markets'),
     bullets: [
       t(
-        'En 2026, j’ai aidé les équipes commerciales et opérationnelles à activer 11 comptes d’entreprise.',
-        'In 2026, I helped sales and operations teams activate 11 business accounts.',
+        'J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Les développeurs ont corrigé le routage sur 2 marchés.',
+        'I mapped 54 prefixes across 5 mobile money networks. Engineering rolled out routing fixes in two markets.',
+      ),
+      t(
+        'J’ai documenté 13 tickets Jira en 2026, dont un écart de signature sur les reçus. Le correctif permet de vérifier la date et l’heure de chaque validation.',
+        'I documented 13 Jira tickets in 2026, including a signature mismatch on receipts. The fix lets users verify the date and time of each approval.',
+      ),
+      t(
+        'J’ai testé le simulateur de frais PI-SPI sur 3 marchés et signalé un écart de calcul annuel avant la campagne.',
+        'I tested PI-SPI fees in 3 markets and flagged a discrepancy in the annual estimate before the campaign.',
       ),
       t(
         'J’ai suivi les remboursements avec les opérateurs et la Finance. Sur un marché, le délai médian est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
-        'I tracked refunds with payment providers and Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
+        'I tracked refunds with providers and Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
       ),
       t(
-        'J’ai recensé 54 préfixes sur 5 réseaux Mobile Money pour aider les développeurs à corriger le routage.',
-        'I mapped 54 prefixes across 5 mobile money networks to help engineers fix routing errors.',
+        'J’ai comparé les frais de virement et de Mobile Money, puis proposé de nouveaux taux par avenant.',
+        'I compared bank transfer and mobile money fees, then proposed new rates in a contract amendment.',
       ),
       t(
-        'Julaya m’a désigné comme représentant technique pour PI-SPI. Je gère les réclamations dans PI-RECLAM et j’ai créé deux tutoriels sur les alias de paiement.',
-        'I represent Julaya on technical matters for PI-SPI and handle complaints in PI-RECLAM. I created two tutorials on payment aliases.',
+        'Je représente Julaya sur le volet technique de PI-SPI. Je gère les réclamations dans PI-RECLAM et j’ai créé deux tutoriels sur les alias de paiement.',
+        'I represent Julaya on technical matters for PI-SPI. I handle complaints in PI-RECLAM and created two guides to payment aliases.',
       ),
       t(
-        'J’ai testé le simulateur de frais PI-SPI sur trois marchés et signalé un écart de calcul avant la campagne.',
-        'I tested the PI-SPI fee simulator in three markets and flagged a discrepancy before the campaign.',
-      ),
-      t(
-        'J’ai lancé la révision des tarifs des virements sortants et régularisé les frais à la date d’effet de l’avenant.',
-        'I initiated a review of outgoing transfer fees and adjusted charges from the agreed effective date.',
-      ),
-      t(
-        'En 2026, j’ai documenté 13 tickets dans Jira, dont un écart de signature sur les reçus. Le correctif permet de vérifier la date et l’heure de chaque validation.',
-        'I logged 13 Jira tickets in 2026. One fix lets users verify approval dates and times on receipts.',
+        'En 2026, j’ai aidé les équipes commerciales et opérationnelles à activer 11 comptes d’entreprise.',
+        'In 2026, I helped sales and operations teams activate 11 business accounts.',
       ),
     ],
   },
@@ -142,12 +140,12 @@ export const experience = [
     impact: t('Activation des comptes', 'Account activation'),
     bullets: [
       t(
-        'J’ai qualifié les besoins des entreprises, formé leurs équipes et suivi leurs premières opérations.',
-        'Assessed business needs, trained client teams and followed up on their first transactions.',
+        'J’ai formé les équipes clientes et étendu le suivi des activations à un second marché.',
+        'Trained client teams and expanded account activation tracking to a second market.',
       ),
       t(
-        'J’ai étendu le suivi des activations à un second marché et préparé la migration de HubSpot vers Intercom.',
-        'Expanded activation tracking to a second market and mapped support workflows for the move to Intercom.',
+        'J’ai cartographié les processus de support pour préparer la migration de HubSpot vers Intercom.',
+        'Mapped support workflows to prepare for the move from HubSpot to Intercom.',
       ),
       t(
         'J’ai formé l’équipe à la relation client et documenté la mesure de l’effort client (CES).',
@@ -252,8 +250,8 @@ export const skills = [
   {
     title: t('Compétences', 'Skills'),
     text: t(
-      'Onboarding B2B · Gestion des incidents et réclamations · Analyse fonctionnelle · Tests · Cartographie BPMN',
-      'B2B onboarding · Incident and complaint management · Functional analysis · Testing · BPMN process mapping',
+      'Analyse d’incidents · Tests fonctionnels · Cartographie BPMN · Paiements B2B · Onboarding',
+      'Incident analysis · Functional testing · BPMN process mapping · B2B payments · Onboarding',
     ),
   },
   { title: t('Outils', 'Tools') },

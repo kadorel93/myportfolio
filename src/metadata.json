@@ -1,22 +1,22 @@
 {
   "/": {
     "fr": [
-      "Adonis Kpatindé — Responsable support et expérience client en fintech",
-      "Je pilote le support B2B de Julaya sur deux marchés. Découvrez mes interventions sur les remboursements, le routage Mobile Money, les frais PI-SPI et les reçus."
+      "Adonis Kpatindé — Product Operations | Paiements & Expérience client",
+      "Chez Julaya, j’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Découvrez mon travail sur le routage, les remboursements et les tests de paiement."
     ],
     "en": [
-      "Adonis Kpatindé — Customer Support & Experience Lead in Fintech",
-      "I lead B2B support at Julaya across two markets. Explore my work on refunds, mobile money routing, PI-SPI fees and payment receipts."
+      "Adonis Kpatindé — Product Operations | Payments & Customer Experience",
+      "At Julaya, I mapped 54 phone prefixes across 5 mobile money networks. Explore my work on routing, refunds and payment testing."
     ]
   },
   "/cv": {
     "fr": [
-      "Adonis Kpatindé — CV · Support et expérience client en fintech",
-      "Support B2B, paiements et tests fonctionnels chez Julaya. Je vise un poste en Product Operations et je suis ouvert au télétravail à l’international."
+      "Adonis Kpatindé — CV · Product Operations | Paiements & Expérience client",
+      "Mon parcours en fintech chez Julaya, de l’activation des comptes aux incidents de paiement, aux tests fonctionnels et au suivi des remboursements. CV sur une page A4."
     ],
     "en": [
-      "Adonis Kpatindé — Résumé · Fintech Support and Customer Experience",
-      "B2B support, payments and functional testing at Julaya. I’m seeking a Product Operations role and am open to remote work worldwide."
+      "Adonis Kpatindé — Résumé · Product Operations | Payments & Customer Experience",
+      "My fintech experience at Julaya spans account activation, payment incident analysis, functional testing and refund tracking. One-page résumé."
     ]
   },
   "/privacy": {
@@ -32,11 +32,11 @@
   "/work/routage-mobile-money": {
     "fr": [
       "Corriger le routage Mobile Money — Adonis Kpatindé",
-      "J’ai recensé 54 préfixes sur 5 réseaux. L’équipe technique a déployé les corrections sur deux marchés."
+      "J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. L’équipe technique a corrigé le routage sur deux marchés. Découvrez le cas et testez trois scénarios fictifs."
     ],
     "en": [
       "Fixing mobile money routing — Adonis Kpatindé",
-      "I mapped 54 phone prefixes across 5 networks. Engineering rolled out the fixes in two markets."
+      "I mapped 54 prefixes across 5 mobile money networks. Engineering rolled out routing fixes in two markets. Explore the case and try three sample scenarios."
     ]
   },
   "/work/alias-pi-spi": {

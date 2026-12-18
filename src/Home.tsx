@@ -1,6 +1,6 @@
 import { t, localize, illustration } from './locale'
 import { Tools } from './Tools'
-import { featured, otherProjects } from './projects'
+import { featured, otherProjects, flagship, productMetrics } from './projects'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
@@ -138,10 +138,10 @@ function Hero() {
             <Links />
           </motion.div>
           <motion.div {...appear} className="hero-actions flex flex-wrap gap-[12px]">
-            <SaveButton />
-            <a className="pill outline-pill" href={'mailto:' + profile.email}>
-              {t('M’écrire', 'Email me')}
+            <a className="pill" href={localize(flagship.href)}>
+              {t('Cas Mobile Money', 'Mobile money case')}
             </a>
+            <SaveButton label={t('Mon CV en PDF', 'Save résumé as PDF')} />
           </motion.div>
         </div>
       </div>
@@ -285,20 +285,25 @@ function Expertise() {
         </motion.p>
         <div className="flex flex-col gap-[28px]">
           <motion.h2 {...appear}>
-            {t('Ce que j’apporte à une fintech', 'What I bring to a fintech team')}
+            {t('Mon travail sur les paiements B2B', 'My work on B2B payments')}
           </motion.h2>
           <motion.div {...appear} className="flex flex-col gap-[16px]">
-            <p id="support-period" className="meta">
-              {supportPeriod}
-            </p>
-            <ul className="figures" aria-labelledby="support-period">
-              {metrics.map(({ value, label }) => (
-                <li key={label}>
-                  <strong>{value}</strong>
-                  <span className="secondary">{label}</span>
+            <ul className="figures" aria-label={t('Repères clés chez Julaya', 'Key figures at Julaya')}>
+              {productMetrics.map(({ value, label, href }) => (
+                <li key={href}>
+                  <a href={localize(href)}>
+                    <strong>{value}</strong>
+                    <span className="secondary">{label}</span>
+                  </a>
                 </li>
               ))}
             </ul>
+            <p className="meta">
+              {t(
+                'Remboursements sur un même marché · 2025 puis janvier à septembre 2026.',
+                'Refunds in one market · 2025 compared with January–September 2026.',
+              )}
+            </p>
           </motion.div>
           <div className="expertise-grid">
             {positioning.map(({ title, text }) => (
@@ -322,7 +327,7 @@ function SelectedWork() {
           {t('Réalisations', 'Selected work')}
         </motion.p>
         <div className="flex flex-col gap-[28px]">
-          <motion.h2 {...appear}>{t('Paiements B2B chez Julaya', 'B2B payments at Julaya')}</motion.h2>
+          <motion.h2 {...appear}>{t('Études de cas chez Julaya', 'Case studies at Julaya')}</motion.h2>
           <div className="projects grid grid-cols-2 gap-x-[24px] gap-y-[48px]">
             {featured.map((project) => (
               <Card key={project.href} project={project} />
@@ -430,6 +435,19 @@ function Entry({ item }: { item: Role }) {
               </ul>
             )
           : item.description && <p className="secondary">{item.description}</p>}
+        {item === experience[0] && (
+          <div className="support-record">
+            <p className="meta">{supportPeriod}</p>
+            <dl>
+              {metrics.map(({ value, label }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </div>
     </motion.div>
   )
@@ -470,15 +488,12 @@ function Contact() {
         </motion.p>
         <div className="flex flex-col gap-[24px]">
           <motion.h2 {...appear}>
-            {t(
-              'Construisons de meilleurs produits financiers.',
-              'Let’s build better financial products.',
-            )}
+            {t('Parlons de vos enjeux de paiement.', 'Let’s talk about your payment challenges.')}
           </motion.h2>
           <motion.p {...appear} className="body-copy max-w-[670px]">
             {t(
-              'Je cherche un poste en Product Operations dans une fintech. Je veux aider les équipes produit à identifier les incidents récurrents et à simplifier les paiements pour les entreprises.',
-              'I’m looking for a Product Operations role in fintech. I want to help product teams spot recurring issues and make payments easier for businesses.',
+              'Je cherche un poste en Product Operations dans une fintech. Je veux aider votre équipe à décider quels incidents traiter en priorité et à vérifier si les corrections facilitent les paiements.',
+              'I’m looking for a Product Operations role in fintech. I want to help your team decide which payment issues to tackle first and check whether fixes work for customers.',
             )}{' '}
             {profile.mobility}
           </motion.p>

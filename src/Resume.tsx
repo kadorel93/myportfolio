@@ -3,7 +3,14 @@ import { Tools } from './Tools'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { education, experience, interest, metrics, supportPeriod, profile, skills, tools } from './data'
+import { flagship } from './projects'
 import './resume.css'
+
+// Make the case link work when the PDF is opened outside the browser.
+const caseURL = new URL(
+  localize(flagship.href) + '/',
+  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin,
+).href
 
 type Role = {
   title: string
@@ -23,6 +30,13 @@ function RoleRow({ role, current = false }: { role: Role; current?: boolean }) {
         </h3>
         {role.dates && <p className="resume-meta">{role.dates}</p>}
       </div>
+      {role.bullets?.length ? (
+        <ul>
+          {role.bullets.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
+      ) : null}
       {current && (
         <div>
           <p className="resume-meta resume-period">{supportPeriod}</p>
@@ -36,13 +50,6 @@ function RoleRow({ role, current = false }: { role: Role; current?: boolean }) {
           </div>
         </div>
       )}
-      {role.bullets?.length ? (
-        <ul>
-          {role.bullets.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-      ) : null}
     </div>
   )
 }
@@ -66,6 +73,7 @@ export function Paper({ preview = true }: { preview?: boolean }) {
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 {profile.linkedin.replace('https://www.', '')}
               </a>
+              <a href={caseURL}>{t('Étude de cas Mobile Money', 'Mobile money case study')}</a>
             </div>
             <p className="resume-mobility">{profile.mobility}</p>
           </div>
@@ -151,8 +159,8 @@ export function ResumePage() {
           <div>
             <motion.p {...reveal} className="resume-description">
               {t(
-                'Ce CV reprend les informations du site. Vous pouvez l’imprimer ou en garder une copie au format PDF.',
-                'This résumé covers my experience, education and skills. You can print it or save it as a PDF.',
+                'Mon parcours dans les paiements, de l’analyse des incidents aux tests fonctionnels. Mon CV tient sur une page A4.',
+                'My experience in payment operations, incident analysis and functional testing, on one A4 page.',
               )}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">
