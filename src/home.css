@@ -111,9 +111,6 @@
   width: 130%;
   text-wrap: wrap;
 }
-.hero .eyebrow {
-  text-wrap: balance;
-}
 .hero .intro {
   font-size: var(--intro);
   line-height: 1.38em;
@@ -226,7 +223,7 @@
 }
 .more-row {
   display: grid;
-  grid-template-columns: 64px 1fr 1fr 18px;
+  grid-template-columns: max-content 1fr 1fr 18px;
   align-items: center;
   gap: 24px;
   padding: 18px 12px;
@@ -615,14 +612,21 @@
 }
 @media (max-width: 809px) {
   :is(#outils, #tools) {
-    scroll-margin-top: 193px;
+    scroll-margin-top: 76px;
+  }
+  .skill .tool-list {
+    column-gap: clamp(10px, calc((100vw - 261px) / 9), 22px);
+  }
+}
+@media (max-width: 355px) {
+  .skill .tool-list {
+    display: grid;
+    grid-template-columns: repeat(5, 22px);
+    column-gap: 22px;
   }
 }
 
 @media (max-width: 360px) {
-  :is(#outils, #tools) {
-    scroll-margin-top: 228px;
-  }
   .hero .status {
     font-size: 14px;
   }

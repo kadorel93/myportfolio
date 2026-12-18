@@ -183,7 +183,7 @@ function Sheet() {
   const pointerEvents = useTransform(opacity, (v) => (v > 0.25 ? 'auto' : 'none'))
   const reduced = useReducedMotion()
   return (
-    <section ref={ref} className="sheet-track" aria-label={t('CV', 'Résumé')}>
+    <section id="cv" ref={ref} className="sheet-track" aria-label={t('CV', 'Résumé')}>
       <div className="stage sticky top-0 flex flex-col items-center overflow-clip">
         <motion.div
           className="sheet-wrap shrink-0 origin-top"

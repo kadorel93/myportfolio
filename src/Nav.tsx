@@ -74,17 +74,47 @@ export function Header() {
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    const onHashChange = () => setHash(location.hash)
+    // Keep language links on the section being read, even after manual scrolling.
+    // Leave the URL and the browser's back stack to actual link navigation.
+    const anchors = Array.from(
+      document.querySelectorAll<HTMLElement>('main.home > section[id], .home .skill[id]'),
+    )
+    if (!anchors.length) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const threshold = Math.min(innerHeight * 0.3, 240)
+      let id = ''
+      for (const anchor of anchors) {
+        const offset = parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0
+        if (anchor.getBoundingClientRect().top > Math.max(offset + 2, threshold)) break
+        id = anchor.id
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) id = 'contact'
+      setHash(id ? '#' + id : '')
+    }
+    const queueUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    queueUpdate()
+    window.addEventListener('scroll', queueUpdate, { passive: true })
+    window.addEventListener('resize', queueUpdate)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queueUpdate)
+      window.removeEventListener('resize', queueUpdate)
+    }
+  }, [])
+
+  useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (expanded && event.key === 'Escape') {
         setExpanded(false)
         menuButton.current?.focus()
       }
     }
-    window.addEventListener('hashchange', onHashChange)
     window.addEventListener('keydown', closeOnEscape)
     return () => {
-      window.removeEventListener('hashchange', onHashChange)
       window.removeEventListener('keydown', closeOnEscape)
     }
   }, [expanded])
@@ -272,7 +302,7 @@ function ContactDialog({ close }: { close: () => void }) {
             Message
             <textarea
               name="message"
-              placeholder={t('De quoi souhaitez-vous discuter ?', 'What would you like to discuss?')}
+              placeholder={t('De quoi souhaitez-vous discuter ?', 'What would you like to discuss?')}
               required
             />
           </label>

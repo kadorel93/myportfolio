@@ -118,14 +118,20 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: min(640px, 92vw);
-  max-height: 82vh;
+  max-height: calc(100dvh - 48px);
+  scroll-padding-top: 64px;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--paper);
   box-shadow: inset 0 0 0 1px var(--line);
-  padding: 32px;
+  padding: 0 32px 32px;
 }
 .message-head {
+  padding-top: 32px;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--paper);
   display: flex;
   align-items: center;
 }
@@ -177,7 +183,7 @@
   resize: none;
 }
 .message-panel .message-privacy {
-  margin-top: 20px;
+  margin-top: 0;
   color: var(--muted);
 }
 .message-privacy a,
@@ -228,6 +234,10 @@
     align-items: flex-start;
   }
   .nav-drawer {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--bg);
+    box-shadow: inset 0 -1px var(--line);
     padding: 16px 20px 32px;
     gap: 8px;
     font: 600 28px/1.1 var(--sans);
@@ -266,8 +276,60 @@
   .message-head button {
     font-size: 13px;
   }
+  .message-panel {
+    max-height: calc(100dvh - 28px);
+    padding: 0 20px 20px;
+  }
+  .message-head {
+    padding-top: 16px;
+  }
+  .message-panel .message-intro {
+    margin-block: 8px 16px;
+    line-height: 1.4;
+  }
+  .message-panel form,
+  .message-row {
+    gap: 12px;
+  }
   .message-row {
     flex-direction: column;
+  }
+  .message-panel label {
+    gap: 5px;
+  }
+  .message-panel :is(input, textarea) {
+    padding: 12px;
+  }
+  .message-panel textarea {
+    height: clamp(94px, 14dvh, 140px);
+  }
+  .message-notice {
+    padding: 6px 12px;
+  }
+}
+@media (width < 810px) and (height < 720px) {
+  .message-panel {
+    padding: 0 16px 12px;
+  }
+  .message-head {
+    padding-top: 8px;
+  }
+  .message-panel .message-intro {
+    font-size: 15px;
+    margin-block: 4px 8px;
+  }
+  .message-panel form,
+  .message-row {
+    gap: 8px;
+  }
+  .message-panel label {
+    gap: 3px;
+  }
+  .message-panel textarea {
+    height: 76px;
+  }
+  .message-notice {
+    padding-block: 4px;
   }
 }
 @media print {
