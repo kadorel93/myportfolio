@@ -111,6 +111,9 @@
   width: 130%;
   text-wrap: wrap;
 }
+.hero .eyebrow {
+  text-wrap: balance;
+}
 .hero .intro {
   font-size: var(--intro);
   line-height: 1.38em;
@@ -642,6 +645,7 @@
   text-wrap: balance;
 }
 .figures strong {
+  white-space: nowrap;
   color: var(--accent);
   font: 600 clamp(42px, 4.4vw, 64px) / 1 var(--sans);
   letter-spacing: -0.045em;
@@ -703,7 +707,7 @@
     overflow-wrap: anywhere;
   }
 }
-@media (max-width: 419px) {
+@media (max-width: 539px) {
   .figures {
     grid-template-columns: 1fr;
     row-gap: 16px;
@@ -715,7 +719,7 @@
   }
   .figures strong {
     font-size: 36px;
-    min-width: 54px;
+    min-width: 110px;
   }
   .figures span {
     font-size: var(--text);
@@ -735,12 +739,6 @@
 @media (max-width: 374px) {
   .hero .eyebrow {
     line-height: 1.55;
-  }
-  .hero .eyebrow .division {
-    display: none;
-  }
-  .hero .focus {
-    display: block;
   }
   .contact-actions {
     width: 100%;

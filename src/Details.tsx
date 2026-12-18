@@ -21,12 +21,12 @@ export const notes = [
       'When a payment fails, I check whether the number’s prefix matches the network selected for the transaction.',
     ),
     contribution: t(
-      'Je documente les anomalies dans Jira et je coordonne le suivi avec les équipes produit, technique et opérations ainsi qu’avec les partenaires concernés.',
-      'I document issues in Jira and coordinate follow-up with product, engineering, operations and the payment partners involved.',
+      'J’ai classé 54 préfixes téléphoniques par réseau. Ce relevé permet de repérer les numéros associés au mauvais opérateur.',
+      'I mapped 54 phone prefixes to their networks. The list helps identify numbers assigned to the wrong provider.',
     ),
     deliverable: t(
-      'J’ai établi une liste de 54 préfixes téléphoniques classés par réseau pour vérifier la destination d’un paiement.',
-      'I compiled a list of 54 phone prefixes by network to help verify where each payment should go.',
+      'L’équipe technique a déployé les mises à jour du routage sur deux marchés. Mon relevé couvre cinq réseaux Mobile Money.',
+      'Engineering deployed routing updates in two markets. My mapping covers five mobile money networks.',
     ),
     indicators: [
       t('Taux d’échec lié au routage', 'Percentage of payments that fail due to routing errors'),
@@ -49,8 +49,8 @@ export const notes = [
       'Someone who wants to delete an alias should be able to find those instructions without reading through the setup steps.',
     ),
     contribution: t(
-      'J’accompagne les entreprises sur PI-SPI et je traite leurs réclamations dans PI-RECLAM. J’ai séparé les consignes selon la tâche à accomplir.',
-      'I help businesses use PI-SPI and handle their complaints in PI-RECLAM. I organized the instructions by task.',
+      'Julaya m’a désigné pour la représenter sur le volet technique de PI-SPI. Je traite les réclamations dans PI-RECLAM et j’accompagne les entreprises dans la gestion de leurs alias.',
+      'Julaya appointed me as a technical representative for PI-SPI. I handle complaints in PI-RECLAM and help businesses manage payment aliases.',
     ),
     deliverable: t(
       'J’ai créé deux tutoriels, l’un pour ajouter un alias et l’autre pour le supprimer.',
@@ -79,12 +79,12 @@ export const notes = [
       'I compared outgoing transfer fees with mobile money fees to propose new rates for business customers.',
     ),
     contribution: t(
-      'J’ai lancé la révision des tarifs. J’applique les nouveaux taux et je régularise les frais à compter de la date convenue.',
-      'I initiated the pricing review. I apply the new rates and adjust charges back to the agreed date.',
+      'J’ai lancé la révision des tarifs des virements sortants et proposé de nouveaux taux par avenant.',
+      'I initiated a review of outgoing transfer fees and proposed new rates in a contract amendment.',
     ),
     deliverable: t(
-      'Je formalise les taux proposés et leur date d’effet dans un avenant au contrat.',
-      'I document the proposed rates and their effective date in a contract amendment.',
+      'J’ai régularisé les frais de virement à compter de la date d’effet de l’avenant.',
+      'I adjusted the transfer fees retroactively to the effective date of the amendment.',
     ),
     indicators: [
       t(
@@ -109,8 +109,8 @@ export const notes = [
       'A business can open an account and still struggle to make its first payment. Support requests can help pinpoint what’s getting in the way.',
     ),
     contribution: t(
-      'J’ai étudié le traitement des demandes de support pour identifier les étapes à conserver ou à simplifier. J’ai aussi adapté le suivi de l’activation des comptes.',
-      'I reviewed how the team handled requests to identify steps to keep or simplify. I also updated how we tracked account activation.',
+      'J’ai étudié le traitement des demandes de support pour identifier les étapes à conserver ou à simplifier. J’ai aussi étendu le suivi de l’activation des comptes à un second marché.',
+      'I reviewed how the team handled requests to identify steps to keep or simplify. I also expanded account activation tracking to a second market.',
     ),
     deliverable: t(
       'Une cartographie des processus de support pour préparer la migration vers Intercom.',

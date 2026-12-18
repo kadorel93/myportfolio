@@ -29,7 +29,7 @@ const template = `<!doctype html><html><head><meta charset="utf-8">
   h1 { font-weight:700; letter-spacing:-.055em; line-height:.88; font-size:132px; position:absolute; left:47px; top:167px; }
   h1 span { display:block; }
   h2, p { position:absolute; left:53px; white-space:nowrap; }
-  h2 { color:#2b3bf5; font-weight:600; font-size:55px; line-height:1.12; letter-spacing:-.04em; top:448px; }
+  h2 { color:#2b3bf5; font-weight:600; font-size:50px; line-height:1.12; letter-spacing:-.04em; top:448px; }
   p { font-weight:400; font-size:36px; letter-spacing:-.025em; line-height:1.22; top:522px; }
   img { width:540px; height:630px; object-fit:cover; object-position:50% 0; filter:grayscale(1); }
 </style></head>
@@ -44,8 +44,11 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, offline: true })
   await page.setContent(template)
   for (const [lang, [title]] of Object.entries(meta['/'])) {
-    const [name, focus] = title.split(' — ')
-    const [role, ...specialties] = focus.split(' · ')
+    const [name] = title.split(' — ')
+    const [role, detail] =
+      lang === 'fr'
+        ? ['Responsable support', 'Expérience client · Fintech']
+        : ['Customer Support Lead', 'Customer Experience · Fintech']
     const sizes = await page.evaluate(
       async ({ name, lang, role, detail }) => {
         document.documentElement.lang = lang
@@ -65,7 +68,7 @@ try {
           throw Error('Text out of bounds ' + JSON.stringify(blocks))
         return blocks.map((r) => Math.round(r.right))
       },
-      { name, lang, role, detail: specialties.join(' · ') },
+      { name, lang, role, detail },
     )
     const bytes = await page.screenshot({ type: 'jpeg', quality: 94 })
     if (bytes.length > 300000) throw Error('Card exceeds the configured size limit')

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 
 // Give every direct link a localized title and summary, even before React starts.
@@ -7,6 +8,16 @@ const template = await readFile('dist/index.html', 'utf8')
 const origin = new URL(process.env.SITE_URL || 'https://adonis-kpatinde-product.kadorel93.chatgpt.site')
   .origin
 const pageUrl = (path) => origin + path.replace(/\/$/, '') + '/'
+// A new image URL lets social clients refresh their thumbnail after a title change.
+const cards = {}
+for (const lang of ['fr', 'en']) {
+  const path = '/share/adonis-kpatinde-' + lang + '.jpg'
+  const hash = createHash('sha256')
+    .update(await readFile('dist' + path))
+    .digest('hex')
+    .slice(0, 10)
+  cards[lang] = origin + path + '?v=' + hash
+}
 const portrait = {
   fr: 'Portrait en noir et blanc',
   en: 'Black and white portrait',
@@ -22,7 +33,7 @@ for (const [fr, en] of Object.entries(routes)) {
     const [title, description] = metadata[fr][lang].map(encode)
     // Link preview crawlers read the original HTML without running React.
     const url = pageUrl(path)
-    const image = `${origin}/share/adonis-kpatinde-${lang}.jpg`
+    const image = cards[lang]
     const alt = encode(`${portrait[lang]} · ${metadata['/'][lang][0]}`)
     const head = `<link rel="canonical" href="${url}" />
     <link rel="alternate" hreflang="fr" href="${pageUrl(fr)}" />

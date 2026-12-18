@@ -192,18 +192,8 @@
   text-wrap: pretty;
 }
 
-.resume-targets ol {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 3px 12px;
-}
-
-.resume-targets li:first-child {
-  font-weight: 600;
-}
-
-.resume-targets li span {
-  margin-right: 3px;
+.resume-period {
+  margin-top: 5px;
 }
 
 .resume-metrics {
@@ -310,10 +300,6 @@
   .resume-sheet .resume-photo {
     width: 52px;
     height: 65px;
-  }
-
-  .resume-sheet .resume-targets ol {
-    grid-template-columns: 1fr;
   }
 
   .resume-sheet .resume-metrics {

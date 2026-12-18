@@ -11,6 +11,7 @@ import {
   interest,
   skills,
   metrics,
+  supportPeriod,
   positioning,
   targetRoles,
 } from './data'
@@ -95,9 +96,7 @@ function Hero() {
       <div className="hero-inner frame">
         <div className="hero-text flex flex-col items-start gap-[20px]">
           <motion.p {...appear} className="eyebrow">
-            <span className="focus">Product Operations</span>
-            <span className="division"> · </span>
-            {profile.specialties}
+            {profile.cvTitle}
           </motion.p>
           <h1 aria-label={profile.name}>
             {profile.name.split(' ').map((word, index) => (
@@ -290,18 +289,19 @@ function Expertise() {
           <motion.h2 {...appear}>
             {t('Ce que j’apporte à une fintech', 'What I bring to a fintech team')}
           </motion.h2>
-          <motion.ul
-            {...appear}
-            className="figures"
-            aria-label={t('Chiffres clés chez Julaya', 'Key figures at Julaya')}
-          >
-            {metrics.map(({ value, label }) => (
-              <li key={label}>
-                <strong>{value}</strong>
-                <span className="secondary">{label}</span>
-              </li>
-            ))}
-          </motion.ul>
+          <motion.div {...appear} className="flex flex-col gap-[16px]">
+            <p id="support-period" className="meta">
+              {supportPeriod}
+            </p>
+            <ul className="figures" aria-labelledby="support-period">
+              {metrics.map(({ value, label }) => (
+                <li key={label}>
+                  <strong>{value}</strong>
+                  <span className="secondary">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
           <div className="expertise-grid">
             {positioning.map(({ title, text }) => (
               <motion.div {...appear} key={title} className="ruled flex flex-col gap-[8px] pt-[20px]">
@@ -472,8 +472,8 @@ function Contact() {
           </motion.h2>
           <motion.p {...appear} className="body-copy max-w-[670px]">
             {t(
-              'Je souhaite rejoindre une équipe qui s’appuie sur les retours clients pour rendre les paiements plus fiables et plus simples à utiliser.',
-              'I want to join a team that uses customer feedback to make payments more reliable and easier to use.',
+              'Je cherche un poste en Product Operations dans une fintech. Je veux aider les équipes produit à identifier les incidents récurrents et à simplifier les paiements pour les entreprises.',
+              'I’m looking for a Product Operations role in fintech. I want to help product teams spot recurring issues and make payments easier for businesses.',
             )}{' '}
             {profile.mobility}
           </motion.p>

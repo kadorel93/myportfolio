@@ -1,22 +1,22 @@
 {
   "/": {
     "fr": [
-      "Adonis Kpatindé — Product Operations · Paiements · Expérience client",
-      "J’aide les fintechs à améliorer les parcours de paiement. Découvrez cinq études de cas chez Julaya, du routage Mobile Money à l’adoption de PI-SPI."
+      "Adonis Kpatindé — Responsable support et expérience client en fintech",
+      "Je pilote le support B2B de Julaya sur deux marchés. Découvrez cinq études de cas sur les paiements, les réclamations et l’expérience client."
     ],
     "en": [
-      "Adonis Kpatindé — Product Operations · Payments · Customer Experience",
-      "I help fintechs improve the payment experience. Explore five case studies from Julaya, from mobile money routing to PI-SPI adoption."
+      "Adonis Kpatindé — Customer Support & Experience Lead in Fintech",
+      "I lead B2B support at Julaya across two markets. Explore five case studies on payments, support operations and customer experience."
     ]
   },
   "/cv": {
     "fr": [
-      "Adonis Kpatindé — CV · Product Operations",
-      "CV d’Adonis Kpatindé. Expérience en paiements B2B, analyse d’incidents et accompagnement client. Ouvert au télétravail et à la mobilité internationale."
+      "Adonis Kpatindé — CV · Support et expérience client en fintech",
+      "Support B2B, paiements et tests fonctionnels chez Julaya. Je vise un poste en Product Operations et je suis ouvert au télétravail à l’international."
     ],
     "en": [
-      "Adonis Kpatindé — Résumé · Product Operations",
-      "Adonis Kpatindé’s résumé. Experience in B2B payments, incident analysis and customer onboarding. Open to remote work and international relocation."
+      "Adonis Kpatindé — Résumé · Fintech Support and Customer Experience",
+      "B2B support, payments and functional testing at Julaya. I’m seeking a Product Operations role and am open to remote work worldwide."
     ]
   },
   "/privacy": {
@@ -32,11 +32,11 @@
   "/work/routage-mobile-money": {
     "fr": [
       "Fiabiliser le routage Mobile Money — Adonis Kpatindé",
-      "Comment j’ai recensé 54 préfixes sur cinq réseaux Mobile Money pour vérifier le routage des paiements chez Julaya."
+      "J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. L’équipe technique de Julaya a déployé les corrections de routage sur deux marchés."
     ],
     "en": [
       "Improving mobile money routing — Adonis Kpatindé",
-      "How I mapped 54 phone prefixes across five mobile money networks to check payment routing at Julaya."
+      "I mapped 54 phone prefixes across 5 mobile money networks. Julaya’s engineering team rolled out routing updates in two markets."
     ]
   },
   "/work/alias-pi-spi": {

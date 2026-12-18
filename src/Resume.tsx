@@ -2,17 +2,7 @@ import { t, localize } from './locale'
 import { Tools } from './Tools'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import {
-  education,
-  experience,
-  interest,
-  metrics,
-  positioning,
-  profile,
-  skills,
-  targetRoles,
-  tools,
-} from './data'
+import { education, experience, interest, metrics, supportPeriod, profile, skills, tools } from './data'
 import './resume.css'
 
 type Role = {
@@ -34,12 +24,16 @@ function RoleRow({ role, current = false }: { role: Role; current?: boolean }) {
         {role.dates && <p className="resume-meta">{role.dates}</p>}
       </div>
       {current && (
-        <div className="resume-metrics">
-          {metrics.map(({ value, label }) => (
-            <p key={label}>
-              <strong>{value}</strong> {label.charAt(0).toLowerCase() + label.slice(1)}
-            </p>
-          ))}
+        <div>
+          <p className="resume-meta resume-period">{supportPeriod}</p>
+          <div className="resume-metrics">
+            {metrics.map(({ value, label }) => (
+              <p key={label}>
+                <strong>{value}</strong>{' '}
+                {label.startsWith('CSAT') ? label : label.charAt(0).toLowerCase() + label.slice(1)}
+              </p>
+            ))}
+          </div>
         </div>
       )}
       {role.bullets?.length ? (
@@ -80,17 +74,6 @@ export function Paper({ preview = true }: { preview?: boolean }) {
         <p>{profile.summary}</p>
       </div>
 
-      <section className="resume-targets">
-        <h2>{t('Postes visés', 'Target roles')}</h2>
-        <ol>
-          {targetRoles.map((role, index) => (
-            <li key={role}>
-              <span className="resume-meta">{index + 1}.</span> {role}
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section>
         <h2>{t('Expérience professionnelle', 'Work experience')}</h2>
         {experience.map((job, index) => (
@@ -107,7 +90,7 @@ export function Paper({ preview = true }: { preview?: boolean }) {
 
       <section className="resume-skills">
         <h2>{t('Compétences et langues', 'Skills and languages')}</h2>
-        <p className="resume-expertise">{positioning.map(({ title }) => title).join(' · ')}</p>
+        <p className="resume-expertise">{skills[0].text}</p>
         <div className="resume-tools">
           <strong>{t('Outils', 'Tools')}</strong>
           <Tools />
