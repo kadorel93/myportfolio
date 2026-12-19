@@ -24,11 +24,12 @@ try {
     await page.goto(path, { waitUntil: 'networkidle' })
     await page.locator('.resume-sheet .resume-paper').waitFor()
     const href = await page.locator('.resume-actions a[download]').getAttribute('href')
+    if (await page.locator('.resume-paper img').count())
+      throw new Error('The résumé must not include a portrait at ' + path)
     await page.emulateMedia({ media: 'print' })
     const size = await page.evaluate(async () => {
       const paper = document.querySelector('#resume-print .resume-paper')
       await document.fonts.ready
-      await paper.querySelector('img').decode()
       return {
         height: paper.scrollHeight,
         width: paper.scrollWidth,

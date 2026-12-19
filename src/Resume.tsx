@@ -25,7 +25,7 @@ type Role = {
 function Highlight({ text }: { text: string }) {
   return text
     .split(
-      /(54 (?:préfixes|prefixes)|3 jours en 2025 à 1 jour|3 days in 2025 to 1 day|13 (?:tickets Jira|Jira issues)|révision des tarifs de virement|pricing review|spécifications fonctionnelles de SIGMA|functional specifications for SIGMA)/g,
+      /(54 (?:préfixes|phone prefixes)|3 j à 1 j|3 days to 1 day|13 (?:tickets Jira|Jira tickets)|révision des tarifs de virement|review of bank transfer fees|PI-SPI (?:sur 3 marchés|fee simulator in 3 markets)|spécifications fonctionnelles de SIGMA|functional specifications for SIGMA)/g,
     )
     .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
 }
@@ -59,20 +59,17 @@ function Paper() {
     <article className="resume-paper">
       <div className="resume-identity">
         <div className="resume-head">
-          <div>
-            <h1 className="resume-name">{profile.name}</h1>
-            <p>{profile.cvTitle}</p>
-            <div className="resume-contact resume-meta">
-              <a href={'mailto:' + profile.email}>{profile.email}</a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                {profile.linkedin.replace('https://www.', '')}
-              </a>
-            </div>
-            <p className="resume-mobility">{profile.mobility}</p>
-          </div>
-          <img src={profile.photo} className="resume-photo object-cover object-top" alt="" />
+          <h1 className="resume-name">{profile.name}</h1>
+          <p className="resume-title">{profile.cvTitle}</p>
         </div>
-        <p>{profile.summary}</p>
+        <div className="resume-contact resume-meta">
+          <a href={'mailto:' + profile.email}>{profile.email}</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            {profile.linkedin.replace('https://www.', '')}
+          </a>
+          <span className="resume-mobility">{profile.mobility}</span>
+        </div>
+        <p className="resume-summary">{profile.summary}</p>
         <div className="resume-contact resume-meta resume-cases">
           <span>{t('Études de cas', 'Case studies')}</span>
           <a href={caseURL(flagship.href)}>{t('Routage Mobile Money', 'Mobile money routing')}</a>
@@ -162,9 +159,7 @@ export function PrintResume({ onDemand = false }: { onDemand?: boolean }) {
 }
 
 export async function printResume() {
-  const image = document.querySelector<HTMLImageElement>('#resume-print img')
   await Promise.allSettled([
-    image?.decode(),
     document.fonts.ready,
     ...tools.map(([slug]) => {
       const logo = new Image()

@@ -94,34 +94,20 @@
   text-align: left;
 }
 
-.resume-identity,
-.resume-head > div {
+.resume-identity {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
-.resume-head > div {
-  gap: 4px;
+.resume-title {
+  margin-top: 3px;
+  font: 600 15px/1.35 var(--sans);
 }
 
 .resume-mobility {
   color: var(--secondary);
-}
-
-.resume-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.resume-photo {
-  flex-shrink: 0;
-  width: 72px;
-  height: 90px;
-  object-fit: cover;
-  object-position: top;
+  margin-inline-start: auto;
 }
 
 .resume-paper .resume-name {
@@ -270,17 +256,12 @@
     line-height: 1.45;
   }
 
-  .resume-sheet .resume-head {
-    align-items: start;
+  .resume-sheet .resume-mobility {
+    margin-inline-start: 0;
   }
 
   .resume-sheet .resume-name {
     font-size: clamp(22px, 7.5vw, 34px);
-  }
-
-  .resume-sheet .resume-photo {
-    width: 52px;
-    height: 65px;
   }
 
   .resume-sheet .resume-role {
@@ -378,6 +359,7 @@
   }
 }
 
+.resume-paper .resume-summary,
 .resume-paper .resume-expertise,
 .resume-paper .tool-names,
 .resume-paper h3:has(.resume-detail) {

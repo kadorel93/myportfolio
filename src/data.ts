@@ -15,14 +15,14 @@ export const profile = {
     'B2B Support & Product Ops Lead at Julaya (Benin & Togo) — open to remote roles worldwide.',
   ),
   summary: t(
-    'Chez Julaya, je pilote le support B2B sur deux marchés. J’analyse les échecs de paiement avec les développeurs et j’ai lancé la révision des tarifs de virement. Mon expérience sur SIGMA couvre les spécifications et les tests fonctionnels.',
-    'I lead B2B support across two markets at Julaya. I investigate failed payments with engineers and initiated a review of transfer fees. My work on SIGMA included writing specifications and testing changes before release.',
+    'Je pilote le support B2B de Julaya sur deux marchés. J’analyse les échecs de paiement et coordonne les correctifs avec les développeurs.',
+    'Lead B2B support across two markets at Julaya. Investigate failed payments and coordinate fixes with engineers and payment providers.',
   ),
   signature: t(
     'Je transforme les problèmes rencontrés sur le terrain en améliorations concrètes pour les produits financiers.',
     'I turn the problems customers encounter into practical improvements to financial products.',
   ),
-  mobility: t('Ouvert au télétravail à l’international.', 'Open to remote roles worldwide.'),
+  mobility: t("Ouvert au télétravail à l'international", 'Open to remote roles worldwide'),
   email: 'mrkpatinde@gmail.com',
   linkedin: 'https://www.linkedin.com/in/adonis-kpatinde',
   photo: '/ma-photo.jpg',
@@ -48,24 +48,24 @@ export const experience = [
     dates: t('Depuis le 1er nov. 2025', 'Nov 1, 2025 – Present'),
     bullets: [
       t(
-        'J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Les développeurs ont corrigé le routage sur 2 marchés.',
-        'I mapped 54 prefixes across 5 mobile money networks. Engineering deployed routing fixes in two markets.',
+        'Cartographié 54 préfixes sur 5 réseaux Mobile Money pour isoler la cause racine des échecs et déclencher le correctif de routage sur 2 marchés.',
+        'Mapped 54 phone prefixes across 5 mobile money networks, pinpointing the root cause of payment failures and triggering a routing fix in 2 markets.',
       ),
       t(
-        'J’ai lancé la révision des tarifs de virement après comparaison avec le Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à sa date d’effet.',
-        'I compared bank transfer and mobile money fees, initiated a pricing review, proposed new rates in a contract amendment and adjusted fees from its effective date.',
+        "Piloté la révision des tarifs de virement (benchmark Mobile Money, proposition d'avenant, régularisation des frais à la date d'effet).",
+        'Led a review of bank transfer fees, benchmarked mobile money rates, proposed a contract amendment and adjusted fees from its effective date.',
       ),
       t(
-        'J’ai suivi les remboursements avec les opérateurs et vérifié les crédits avec la Finance. Sur un marché, le délai médian est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
-        'I tracked refunds with payment providers and verified credits with Finance. In one market, median refund time fell from 3 days in 2025 to 1 day in January–September 2026.',
+        'Structuré le suivi inter-opérateurs (MTN, Moov, Celtiis) et le rapprochement Finance, réduisant le délai médian de remboursement de 3 j à 1 j (janv.–sept. 2026).',
+        'Streamlined refund tracking with MTN, Moov and Celtiis and reconciled credits with Finance, cutting median refund time from 3 days to 1 day (Jan–Sep 2026).',
       ),
       t(
-        'J’ai documenté 13 tickets Jira en 2026, dont une anomalie de signature sur les reçus. Le correctif permet de vérifier la date et l’heure de chaque validation.',
-        'I documented 13 Jira issues in 2026, including a signature mismatch on receipts. The fix lets customers verify the date and time of each approval.',
+        'Documenté 13 tickets Jira en 2026, dont une anomalie de signature sur les reçus, permettant la vérification horodatée de chaque validation.',
+        'Documented 13 Jira tickets in 2026, including a receipt signature issue. The fix lets users verify the timestamp of each approval.',
       ),
       t(
-        'J’ai testé le simulateur PI-SPI sur 3 marchés et signalé un écart de calcul annuel avant la campagne.',
-        'I tested the PI-SPI simulator in 3 markets and flagged an error in the annual estimate before launch.',
+        'Validé le simulateur PI-SPI sur 3 marchés et corrigé un écart de calcul annuel avant le lancement de la campagne.',
+        'Validated the PI-SPI fee simulator in 3 markets and corrected an annual calculation error before the campaign launched.',
       ),
     ],
   },
@@ -79,12 +79,12 @@ export const experience = [
     dates: t('9 févr. 2023 – 31 oct. 2025', 'Feb 9, 2023 – Oct 31, 2025'),
     bullets: [
       t(
-        'J’ai formé les équipes clientes et étendu le suivi des activations à un second marché.',
+        'Formé les équipes clientes et étendu le suivi des activations de comptes à un second marché.',
         'Trained client teams and expanded account activation tracking to a second market.',
       ),
       t(
-        'J’ai cartographié les processus de support pour préparer la migration de HubSpot vers Intercom.',
-        'Mapped support workflows to prepare for the move from HubSpot to Intercom.',
+        'Cartographié les processus de support pour préparer la migration de HubSpot vers Intercom.',
+        'Mapped support workflows for the migration from HubSpot to Intercom.',
       ),
     ],
   },
@@ -102,12 +102,12 @@ export const experience = [
     dates: '2019 – 2021',
     bullets: [
       t(
-        'J’ai rédigé les spécifications fonctionnelles de SIGMA, plateforme de suivi des microcrédits.',
+        'Rédigé les spécifications fonctionnelles de SIGMA, plateforme de suivi des microcrédits.',
         'Wrote functional specifications for SIGMA, a microloan tracking platform.',
       ),
       t(
-        'J’ai testé les évolutions avec les développeurs avant leur mise en production.',
-        'Tested changes with developers before release.',
+        'Mené les tests fonctionnels avec les développeurs avant la mise en production.',
+        'Conducted functional tests with developers before release.',
       ),
     ],
   },
