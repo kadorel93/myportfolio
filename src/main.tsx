@@ -14,7 +14,7 @@ if (import.meta.env.DEV) {
   import('./metadata.json').then(({ default: metadata }) => {
     const entry = metadata[path as keyof typeof metadata] ?? metadata['/']
     const [title, summary] = en ? entry.en : entry.fr
-    document.title = title
+    if (path !== '/') document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', summary)
   })
 }

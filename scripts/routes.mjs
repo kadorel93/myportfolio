@@ -5,8 +5,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 const routes = JSON.parse(await readFile('src/routes.json', 'utf8'))
 const metadata = JSON.parse(await readFile('src/metadata.json', 'utf8'))
 const template = await readFile('dist/index.html', 'utf8')
-const origin = new URL(process.env.SITE_URL || 'https://adonis-kpatinde-product.kadorel93.chatgpt.site')
-  .origin
+const origin = new URL(process.env.SITE_URL || 'https://adonis.kadorel93.chatgpt.site').origin
 const pageUrl = (path) => origin + path.replace(/\/$/, '') + '/'
 // A new image URL lets social clients refresh their thumbnail after a title change.
 const cards = {}
@@ -56,7 +55,8 @@ for (const [fr, en] of Object.entries(routes)) {
     <meta name="twitter:image:alt" content="${alt}" />`
     const html = template
       .replace('lang="fr"', `lang="${lang}"`)
-      .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
+      // Keep the short homepage tab title from index.html in both languages.
+      .replace(/<title>.*?<\/title>/, (current) => (fr === '/' ? current : `<title>${title}</title>`))
       .replace(
         /<meta\s+name="description"[^>]*>/,
         () => `<meta name="description" content="${description}" />`,
