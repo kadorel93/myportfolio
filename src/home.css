@@ -808,22 +808,16 @@
 .support-record {
   padding-top: 8px;
 }
-.support-record dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 32px;
-  margin-top: 10px;
-}
-.support-record dl > div {
-  display: flex;
-  flex-direction: column-reverse;
-  font-size: 15px;
-  color: var(--secondary);
-}
-.support-record dd {
-  font-size: 20px;
+.more-experience summary {
   font-weight: 600;
-  color: var(--ink);
+  cursor: pointer;
+  width: fit-content;
+}
+.more-experience summary:hover {
+  color: var(--accent);
+}
+.more-experience ul {
+  margin-top: 10px;
 }
 @media (max-width: 999px) and (min-width: 540px) {
   .figures {
@@ -862,4 +856,40 @@
 }
 .role-case:is(:hover, :focus-visible) {
   color: var(--accent);
+}
+.dashboard-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+.dashboard-link > div {
+  display: grid;
+  gap: 10px;
+}
+.dashboard-link svg {
+  width: 100%;
+  height: auto;
+}
+.dashboard-link :is(svg, .role-case) {
+  color: var(--accent);
+}
+.dashboard-link:is(:hover, :focus-visible) h3 {
+  color: var(--accent);
+}
+.dashboard-link .body-copy {
+  text-wrap: pretty;
+}
+@media (width < 700px) {
+  .dashboard-link {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .dashboard-link svg {
+    grid-row: 1;
+    max-width: 300px;
+    margin: auto;
+  }
 }

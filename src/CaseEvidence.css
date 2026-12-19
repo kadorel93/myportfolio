@@ -219,3 +219,23 @@
   gap: 32px;
   grid-template-columns: minmax(0, 1fr);
 }
+.receipt-spec {
+  scroll-margin-top: 100px;
+}
+.receipt-spec dd span {
+  display: block;
+  white-space: nowrap;
+}
+.receipt-spec .mismatch {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (width < 700px) {
+  .receipt-spec .test-choices {
+    grid-template-columns: 1fr;
+  }
+  .receipt-spec .test-facts dd {
+    font-size: 15px;
+  }
+}

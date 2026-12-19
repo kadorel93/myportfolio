@@ -7,16 +7,16 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    'Chez Julaya, j’ai contribué à corriger le routage Mobile Money et lancé la révision des tarifs de virement. Sur SIGMA, une plateforme de suivi des microcrédits, j’ai rédigé les spécifications et testé les évolutions.',
-    'At Julaya, I helped fix mobile money routing and initiated a review of bank transfer fees. For SIGMA, a microloan tracking platform, I wrote functional specifications and tested changes with developers.',
+    'Chez Julaya, j’ai aidé à corriger le routage Mobile Money sur deux marchés et lancé la révision des tarifs de virement. Sur SIGMA, j’ai rédigé les spécifications et testé les évolutions avec les développeurs.',
+    'At Julaya, I helped fix mobile money routing in two markets and initiated a review of bank transfer fees. For SIGMA, I wrote functional specifications and tested changes with engineers.',
   ),
   summary: t(
-    'Je pilote le support B2B de Julaya sur deux marchés. Mon expérience couvre le routage des paiements, la tarification des virements et l’analyse fonctionnelle de SIGMA, une plateforme de suivi des microcrédits.',
-    'I lead B2B support at Julaya across two markets. My work spans payment routing, bank transfer pricing and functional analysis for SIGMA, a microloan tracking platform.',
+    'Chez Julaya, je pilote le support B2B sur deux marchés. J’analyse les échecs de paiement avec les développeurs et j’ai lancé la révision des tarifs de virement. Mon expérience sur SIGMA couvre les spécifications et les tests fonctionnels.',
+    'I lead B2B support across two markets at Julaya. I investigate failed payments with engineers and initiated a review of transfer fees. My work on SIGMA included writing specifications and testing changes before release.',
   ),
   signature: t(
-    'Derrière chaque ticket de support se cache une opportunité d’améliorer le produit.',
-    'Behind every support ticket is an opportunity to build a better product.',
+    'Je transforme les problèmes rencontrés sur le terrain en améliorations concrètes pour les produits financiers.',
+    'I turn the problems customers encounter into practical improvements to financial products.',
   ),
   mobility: t('Ouvert au télétravail à l’international.', 'Open to remote roles worldwide.'),
   email: 'mrkpatinde@gmail.com',
@@ -78,18 +78,10 @@ export const positioning = [
   },
 ]
 
-export const supportPeriod = t(
-  'Mes résultats sur Intercom · Du 1er janvier au 7 décembre 2026',
-  'My results on Intercom · January 1 to December 7, 2026',
+export const supportSummary = t(
+  'Intercom · Du 1er janvier au 7 décembre 2026, j’ai clôturé 400 conversations en 1 h 25 en moyenne et reçu 40 avis positifs sur 40.',
+  'Intercom · From January 1 to December 7, 2026, I closed 400 conversations in an average of 1 h 25 min and received 40 positive ratings out of 40.',
 )
-export const metrics = [
-  { value: '400', label: t('Conversations clôturées', 'Conversations closed') },
-  { value: t('1 h 25', '1h 25m'), label: t('Délai moyen de clôture', 'Average time to close') },
-  {
-    value: t('100 %', '100%'),
-    label: t('CSAT (40 avis positifs sur 40)', 'CSAT (40 of 40 positive ratings)'),
-  },
-]
 
 export const experience = [
   {
@@ -101,31 +93,33 @@ export const experience = [
     bullets: [
       t(
         'J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Les développeurs ont corrigé le routage sur 2 marchés.',
-        'I mapped 54 prefixes across 5 mobile money networks. Engineering rolled out routing fixes in two markets.',
+        'I mapped 54 prefixes across 5 mobile money networks. Engineering deployed routing fixes in two markets.',
       ),
       t(
-        'J’ai lancé la révision des tarifs des virements sortants après comparaison avec le Mobile Money. J’ai proposé de nouveaux taux par avenant, puis régularisé les frais à sa date d’effet.',
-        'I initiated a review of outgoing bank transfer fees after comparing them with mobile money fees. I proposed new rates in a contract amendment and adjusted charges from its effective date.',
+        'J’ai lancé la révision des tarifs de virement après comparaison avec le Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à sa date d’effet.',
+        'I compared bank transfer and mobile money fees, initiated a pricing review, proposed new rates in a contract amendment and adjusted fees from its effective date.',
       ),
       t(
-        'J’ai documenté 13 tickets Jira en 2026, dont une anomalie de signature sur les reçus de paiement.',
-        'I documented 13 Jira tickets in 2026, including a signature mismatch on payment receipts.',
+        'J’ai suivi les remboursements avec les opérateurs et vérifié les crédits avec la Finance. Sur un marché, le délai médian est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
+        'I tracked refunds with payment providers and verified credits with Finance. In one market, median refund time fell from 3 days in 2025 to 1 day in January–September 2026.',
       ),
       t(
-        'J’ai testé le simulateur de frais PI-SPI sur 3 marchés et signalé un écart de calcul annuel avant la campagne.',
-        'I tested PI-SPI fees in 3 markets and flagged a discrepancy in the annual estimate before the campaign.',
+        'J’ai documenté 13 tickets Jira en 2026, dont une anomalie de signature sur les reçus. Le correctif permet de vérifier la date et l’heure de chaque validation.',
+        'I documented 13 Jira issues in 2026, including a signature mismatch on receipts. The fix lets customers verify the date and time of each approval.',
       ),
       t(
-        'J’ai suivi les remboursements avec les opérateurs et la Finance. Sur un marché, le délai médian est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
-        'I tracked refunds with providers and Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
+        'J’ai testé le simulateur PI-SPI sur 3 marchés et signalé un écart de calcul annuel avant la campagne.',
+        'I tested the PI-SPI simulator in 3 markets and flagged an error in the annual estimate before launch.',
+      ),
+    ],
+    additional: [
+      t(
+        'Je représente Julaya sur le volet technique de PI-SPI. Je gère PI-RECLAM et j’ai créé deux tutoriels sur les alias de paiement.',
+        'I represent Julaya on PI-SPI technical matters, handle complaints in PI-RECLAM and wrote two guides on payment aliases.',
       ),
       t(
-        'Je représente Julaya sur le volet technique de PI-SPI. Je gère PI-RECLAM et j’ai créé deux tutoriels.',
-        'I represent Julaya on PI-SPI technical matters, handle complaints in PI-RECLAM and wrote two guides.',
-      ),
-      t(
-        'En 2026, j’ai aidé les équipes commerciales et opérationnelles à activer 11 comptes d’entreprise.',
-        'In 2026, I helped sales and operations teams activate 11 business accounts.',
+        'Avec les équipes commerciales et opérationnelles, j’ai accompagné l’activation de 11 comptes d’entreprise en 2026.',
+        'I worked with Sales and Operations to help 11 businesses activate their accounts in 2026.',
       ),
     ],
   },
@@ -147,6 +141,8 @@ export const experience = [
         'J’ai cartographié les processus de support pour préparer la migration de HubSpot vers Intercom.',
         'Mapped support workflows to prepare for the move from HubSpot to Intercom.',
       ),
+    ],
+    additional: [
       t(
         'J’ai formé l’équipe à la relation client et documenté la mesure de l’effort client (CES).',
         'Trained the team in customer service and documented how to measure Customer Effort Score.',
@@ -158,10 +154,18 @@ export const experience = [
     ],
   },
   {
+    title: t('Représentant commercial', 'Sales Representative'),
+    company: 'Afro Intelligence',
+    logo: 'afrointelligence.png',
+    dates: t('Juil. – déc. 2022', 'Jul – Dec 2022'),
+    impact: '',
+    bullets: [],
+  },
+  {
     title: t('Analyste fonctionnel', 'Functional Analyst'),
     company: 'Advanced Digital Services (ex-ASMA)',
     logo: null,
-    dates: '',
+    dates: '2019 – 2021',
     impact: t('SIGMA · Microcrédit', 'SIGMA · Microloans'),
     bullets: [
       t(
@@ -175,30 +179,6 @@ export const experience = [
     ],
   },
   {
-    title: t('Représentant commercial', 'Sales Representative'),
-    company: 'Afrointelligence',
-    logo: 'afrointelligence.png',
-    dates: '',
-    impact: '',
-    bullets: [],
-  },
-  {
-    title: t('Agent de centre d’appels', 'Call Centre Agent'),
-    company: 'VIPP Interstis',
-    logo: 'vipp.webp',
-    dates: '',
-    impact: '',
-    bullets: [],
-  },
-  {
-    title: t('Commercial', 'Wholesale Sales Representative'),
-    company: 'Ets Hanniel',
-    logo: 'hanniel.jpg',
-    dates: '2017 – 2020',
-    impact: '',
-    bullets: [t('Vente en gros de sacs de riz.', 'Sold bagged rice in bulk.')],
-  },
-  {
     title: t('Conseiller technico-commercial', 'Technical Sales Advisor'),
     company: 'Moov Africa',
     logo: 'moov.png',
@@ -207,6 +187,9 @@ export const experience = [
     bullets: [],
   },
 ]
+export const [currentRole, onboardingRole, afroRole, sigmaRole, moovRole] = experience
+export const selectedExperience = [currentRole, onboardingRole, sigmaRole]
+
 export const education = [
   {
     title: t(
@@ -254,8 +237,8 @@ export const skills = [
   {
     title: t('Compétences', 'Skills'),
     text: t(
-      'Analyse fonctionnelle · Tests · Paiements B2B · Tarification · Gestion des incidents · BPMN',
-      'Functional analysis · Testing · B2B payments · Pricing · Incident management · BPMN',
+      'Analyse des échecs de paiement · Suivi des indicateurs · Tarification · Spécifications fonctionnelles · Tests · Gestion des incidents · Cartographie BPMN',
+      'Payment failure analysis · Performance metrics · Pricing · Functional specifications · Testing · Incident management · BPMN process mapping',
     ),
   },
   { title: t('Outils', 'Tools') },

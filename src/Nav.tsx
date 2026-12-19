@@ -7,6 +7,7 @@ import './nav.css'
 const links = [
   ['Expertise', '/#expertise'],
   [t('Réalisations', 'Work'), '/#work'],
+  [t('Tableau de bord', 'Dashboard'), '/tableau-de-bord'],
   [t('Expérience', 'Experience'), '/#experience'],
   [t('Outils', 'Tools'), '/#outils'],
   [t('CV', 'Résumé'), '/cv'],
@@ -70,6 +71,12 @@ function Badge() {
 export function Header() {
   const [expanded, setExpanded] = useState(false)
   const [hash, setHash] = useState(location.hash)
+  const [query, setQuery] = useState(location.search)
+  useLayoutEffect(() => {
+    const sync = () => setQuery(location.search)
+    window.addEventListener('paymentfilters', sync)
+    return () => window.removeEventListener('paymentfilters', sync)
+  }, [])
   const menuButton = useRef<HTMLButtonElement>(null)
   const reduceMotion = useReducedMotion()
 
@@ -79,7 +86,11 @@ export function Header() {
     const anchors = Array.from(
       document.querySelectorAll<HTMLElement>('main.home > section[id], .home .skill[id]'),
     )
-    if (!anchors.length) return
+    if (!anchors.length) {
+      const followAnchor = () => setHash(location.hash)
+      window.addEventListener('hashchange', followAnchor)
+      return () => window.removeEventListener('hashchange', followAnchor)
+    }
     let frame = 0
     const update = () => {
       frame = 0
@@ -150,7 +161,7 @@ export function Header() {
             lang="fr"
             aria-label="Français"
             aria-current={!en ? 'true' : undefined}
-            href={languageHref(false, hash)}
+            href={languageHref(false, hash, query)}
           >
             FR
           </a>
@@ -160,7 +171,7 @@ export function Header() {
             lang="en"
             aria-label="English"
             aria-current={en ? 'true' : undefined}
-            href={languageHref(true, hash)}
+            href={languageHref(true, hash, query)}
           >
             EN
           </a>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
 import { PricingLab, SigmaChecks } from './PricingAndSigma'
@@ -55,9 +56,7 @@ function Arrow({ back = false }) {
     >
       <path
         d={
-          back
-            ? 'M20.25 12H10.5M10.5 5.25L3.75 12l6.75 6.75Z'
-            : 'M3.75 12h9.75m0-6.75L20.25 12l-6.75 6.75Z'
+          back ? 'M20.25 12H10.5M10.5 5.25L3.75 12l6.75 6.75Z' : 'M3.75 12h9.75m0-6.75L20.25 12l-6.75 6.75Z'
         }
       />
     </svg>
@@ -82,6 +81,11 @@ function CaseNote({ index }: { index: number }) {
         <p>{item.role}</p>
         <p>{item.company}</p>
         {item.year && <p>{item.year}</p>}
+        {item.image === 'receipt' && (
+          <a className="try-case" href="#spec">
+            {t('Tester la spécification', 'Test the specification')}
+          </a>
+        )}
         {pricing && (
           <a className="try-case" href="#simulation">
             {t('Tester la date d’effet', 'Test the effective date')} <span aria-hidden="true">↓</span>
@@ -161,6 +165,14 @@ function CaseNote({ index }: { index: number }) {
         {sigma && (
           <motion.div {...reveal}>
             <SigmaChecks />
+            <div className="case-download">
+              <a href={localize('/work/validation-recus#spec')}>
+                {t(
+                  'Voir aussi la spécification d’un reçu de paiement',
+                  'Explore the payment receipt specification',
+                )}
+              </a>
+            </div>
           </motion.div>
         )}
         {item.image === 'receipt' && (
@@ -240,12 +252,17 @@ function Privacy() {
 }
 
 export default function Details({ path }: { path: string }) {
+  useEffect(() => {
+    const anchor = location.hash.slice(1)
+    if (anchor)
+      document.fonts.ready.then(() =>
+        document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' }),
+      )
+  }, [])
   const index = work.findIndex((item) => item.href === path)
   return (
     <main className="details-page" data-privacy={index < 0 || undefined}>
-      <div className="details-grid">
-        {index < 0 ? <Privacy /> : <CaseNote key={path} index={index} />}
-      </div>
+      <div className="details-grid">{index < 0 ? <Privacy /> : <CaseNote key={path} index={index} />}</div>
     </main>
   )
 }

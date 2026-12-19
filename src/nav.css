@@ -384,3 +384,12 @@
     height: 36px;
   }
 }
+@media (1200px <= width < 1330px) {
+  .nav-bar {
+    gap: 17px;
+    padding-inline: 32px;
+  }
+  .nav-links {
+    gap: 16px;
+  }
+}

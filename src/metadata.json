@@ -9,14 +9,24 @@
       "Mobile money routing and transfer pricing at Julaya, plus functional specifications and pre-release testing for SIGMA, a microloan tracking platform."
     ]
   },
+  "/tableau-de-bord": {
+    "fr": [
+      "Tableau de bord des paiements — Adonis Kpatindé",
+      "Explorez 28 jours de données fictives, comparez les taux de réussite par marché et par réseau et identifiez les incidents à traiter en priorité."
+    ],
+    "en": [
+      "Payments dashboard — Adonis Kpatindé",
+      "Explore 28 days of simulated payments, compare success rates by market and network and decide which incident to investigate first."
+    ]
+  },
   "/cv": {
     "fr": [
       "Adonis Kpatindé — CV · Product Operations | Paiements & Expérience client",
-      "Mon CV sur une page A4 avec mes études de cas sur le routage Mobile Money, la tarification des virements et les tests fonctionnels de SIGMA."
+      "Mon CV sur une page A4, trois études de cas et un tableau de bord interactif sur les paiements avec des données fictives."
     ],
     "en": [
       "Adonis Kpatindé — Résumé · Product Operations | Payments & Customer Experience",
-      "One-page résumé with my case studies on mobile money routing, bank transfer pricing and functional testing for SIGMA."
+      "One-page résumé with three case studies and an interactive payments dashboard using simulated data."
     ]
   },
   "/privacy": {

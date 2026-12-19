@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { t } from './locale'
+import { t, localize } from './locale'
 import './CaseEvidence.css'
 
 const cases = [
@@ -203,6 +203,14 @@ export function RoutingDecision() {
           ))}
         </dl>
         <div className="case-download">
+          <a href={localize('/tableau-de-bord')}>
+            {t('Comparer les taux de réussite par réseau', 'Compare success rates by network')}
+          </a>
+          <span className="details-meta">
+            {t('Tableau de bord · Données fictives', 'Dashboard · Simulated data')}
+          </span>
+        </div>
+        <div className="case-download">
           <a href={t('/workbooks/routing-fr.xlsx', '/workbooks/routing-en.xlsx')} download>
             {t('Télécharger le suivi des incidents', 'Download the incident tracker')}{' '}
             <span aria-hidden="true">↓</span>
@@ -219,42 +227,119 @@ export function RoutingDecision() {
   )
 }
 
+const approvalTests = [
+  {
+    label: t('1 validation', '1 approval'),
+    expected: ['09:12'],
+    receipt: ['09:12'],
+    verdict: t(
+      'La validation et son heure figurent sur le reçu.',
+      'The receipt shows the approval and its timestamp.',
+    ),
+  },
+  {
+    label: t('2 validations', '2 approvals'),
+    expected: ['09:12', '10:05'],
+    receipt: ['09:12', '10:05'],
+    verdict: t(
+      'Les deux validations sont distinctes. On peut reconstituer leur ordre.',
+      'The two approvals are distinct and their order can be reconstructed.',
+    ),
+  },
+  {
+    label: t('Heure erronée', 'Wrong time'),
+    expected: ['09:12', '10:05'],
+    receipt: ['10:05', '10:05'],
+    verdict: t(
+      'La première validation reprend l’heure de la seconde. Je signalerais cet écart et rejouerais les trois tests après correction.',
+      'The first approval repeats the second timestamp. I’d report the mismatch and rerun all three tests after the fix.',
+    ),
+  },
+]
+
 export function ReceiptTicket() {
+  const [index, setIndex] = useState(1)
+  const test = approvalTests[index]
+  const passed = test.receipt.every((value, i) => value === test.expected[i])
+  const display = (time: string) => t('12 mai · ', 'May 12 · ') + time
   return (
-    <section className="evidence" aria-labelledby="ticket-title">
+    <section id="spec" className="evidence receipt-spec" aria-labelledby="ticket-title">
       <p className="details-label">
-        {t('Exemple de ticket Jira reconstitué', 'Illustrative Jira ticket')}
+        {t('Spécification fonctionnelle reconstituée', 'Reconstructed functional specification')}
       </p>
       <h2 id="ticket-title">
-        {t('Afficher l’heure de chaque validation', 'Show the time of each approval')}
+        {t('Horodater chaque validation du paiement', 'Timestamp each payment approval')}
       </h2>
       <p>
         {t(
-          'Une entreprise doit pouvoir retrouver sur le reçu l’ordre dans lequel un paiement a été validé.',
-          'A business needs the receipt to show the order in which a payment was approved.',
+          'J’ai reformulé ici le besoin à partir du correctif livré. Les exemples de test sont fictifs et ne contiennent aucune donnée client.',
+          'I reconstructed this requirement from the released fix. The test cases are fictional and contain no customer data.',
         )}
       </p>
-      <h3>{t('Critères d’acceptation proposés', 'Proposed acceptance criteria')}</h3>
-      <ul>
-        <li>
-          {t(
-            'Chaque validation présente sa propre date et son heure.',
-            'Each approval has its own date and time.',
-          )}
-        </li>
-        <li>
-          {t(
-            'Avec deux validations distinctes, le reçu permet de reconnaître la première et la seconde.',
-            'With two separate approvals, the receipt distinguishes the first from the second.',
-          )}
-        </li>
-        <li>
-          {t(
-            'Les heures du reçu correspondent aux validations enregistrées pour ce paiement.',
-            'Receipt timestamps match the approval events recorded for that payment.',
-          )}
-        </li>
-      </ul>
+      <dl className="measure-list">
+        <div>
+          <dt>{t('Besoin', 'User need')}</dt>
+          <dd>
+            {t(
+              'Une personne chargée de contrôler un paiement doit pouvoir retrouver sur le reçu quand chaque validation a eu lieu.',
+              'A person reviewing a payment needs to see when each approval occurred on the receipt.',
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t('Règle fonctionnelle', 'Functional rule')}</dt>
+          <dd>
+            {t(
+              'Associer chaque validation à sa date et à son heure, même lorsque plusieurs validations ont lieu le même jour.',
+              'Show the date and time of each approval, even when multiple approvals occur on the same day.',
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t('Critère d’acceptation', 'Acceptance criterion')}</dt>
+          <dd>
+            {t(
+              'Pour chaque validation, la date et l’heure affichées doivent correspondre à celles enregistrées pour cette étape.',
+              'Each date and time on the receipt must match the corresponding recorded approval event.',
+            )}
+          </dd>
+        </div>
+      </dl>
+      <h3>{t('Tester le critère', 'Test the criterion')}</h3>
+      <div className="test-choices" role="group" aria-label={t('Scénarios du reçu', 'Receipt test cases')}>
+        {approvalTests.map(({ label }, i) => (
+          <button key={label} data-approval={i} aria-pressed={i === index} onClick={() => setIndex(i)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <dl className="test-facts">
+          <div>
+            <dt className="details-meta">{t('Résultat', 'Result')}</dt>
+            <dd>{passed ? t('Conforme', 'Pass') : t('Écart', 'Fail')}</dd>
+          </div>
+          <div>
+            <dt className="details-meta">{t('Validations', 'Approvals')}</dt>
+            <dd>
+              {test.expected.map((v, i) => (
+                <span key={i}>{display(v)}</span>
+              ))}
+            </dd>
+          </div>
+          <div>
+            <dt className="details-meta">{t('Reçu', 'Receipt')}</dt>
+            <dd>
+              {test.receipt.map((v, i) => (
+                <span key={i} className={v === test.expected[i] ? '' : 'mismatch'}>
+                  {display(v)}
+                </span>
+              ))}
+            </dd>
+          </div>
+        </dl>
+        <p>{test.verdict}</p>
+      </div>
     </section>
   )
 }

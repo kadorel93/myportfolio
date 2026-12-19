@@ -1,8 +1,8 @@
 import { t } from './locale'
-import { experience } from './data'
+import { currentRole, onboardingRole, sigmaRole } from './data'
 
 const lead = {
-  role: experience[0].title,
+  role: currentRole.title,
   company: 'Julaya',
   year: t('Depuis nov. 2025', 'Since Nov 2025'),
 }
@@ -59,10 +59,10 @@ export const featured = [
       'J’ai comparé les frais de virement à ceux du Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à la date convenue.',
       'I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted charges from the agreed date.',
     ),
-    metric: t('2 modes de paiement', '2 payment methods'),
+    metric: t('Des frais régularisés', 'Transfer fees adjusted'),
     outcome: t(
-      'Virements sortants et Mobile Money, les deux options dont j’ai comparé les frais chez Julaya.',
-      'At Julaya, I compared the fees for outgoing bank transfers and mobile money payments.',
+      'La date d’effet de l’avenant détermine quels virements relèvent de l’ancien tarif et lesquels relèvent du nouveau.',
+      'The amendment’s effective date determines which transfers qualify for the revised rate.',
     ),
     problem: t(
       'Une entreprise et son prestataire conviennent d’un nouveau taux de virement. Comment garantir que les frais facturés correspondent à ce taux dès la date d’effet de l’avenant ?',
@@ -87,8 +87,8 @@ export const featured = [
     ),
     resultTitle: t('La régularisation des frais', 'Adjusting the charges'),
     deliverable: t(
-      'J’ai régularisé les frais de virement à compter de la date d’effet de l’avenant. Les virements antérieurs restent soumis à l’ancien tarif. Pour les suivants, c’est le taux de l’avenant qui s’applique.',
-      'I adjusted transfer fees from the effective date of the amendment. That date determines which transfers still fall under the previous rate and which qualify for the new one.',
+      'J’ai régularisé les frais des virements à compter de la date d’effet de l’avenant. Pour vérifier la bascule, je comparerais trois opérations autour de cette date. Un contrôle limité au lendemain pourrait masquer une erreur le jour même.',
+      'I adjusted transfer fees from the amendment’s effective date. To check the change, I’d compare three transfers around that date. Looking only at the following day could hide an error on the first day.',
     ),
     indicators: [
       t(
@@ -112,8 +112,8 @@ export const featured = [
     topic: t('Opérations de paiement', 'Payment operations'),
     title: t('Suivre les remboursements en attente', 'Tracking pending refunds'),
     teaser: t(
-      'J’ai suivi les dossiers auprès des opérateurs et vérifié avec l’équipe Finance que les clients avaient bien été remboursés.',
-      'I followed up with payment providers and checked with Finance that customers had received their refunds.',
+      'Avec les opérateurs et la Finance, j’ai suivi les dossiers jusqu’au crédit du compte. Sur un marché, le délai médian est passé de 3 jours à 1 jour.',
+      'I tracked refunds with providers and Finance until the account was credited. In one market, median refund time fell from 3 days to 1.',
     ),
     metric: t('De 3 jours à 1 jour', 'From 3 days to 1 day'),
     outcome: t(
@@ -133,8 +133,8 @@ export const featured = [
       'Two checks matter to the customer. Has the provider processed the refund? Has the credit appeared in the company’s account?',
     ),
     contribution: t(
-      'J’ai suivi l’avancement des dossiers avec les opérateurs de paiement. Avec l’équipe Finance, j’ai ensuite vérifié que les crédits correspondaient aux remboursements attendus.',
-      'I tracked refund cases with payment providers, then worked with Finance to match the credits to the expected refunds.',
+      'Je demandais aux opérateurs où en était chaque dossier. Avec la Finance, je vérifiais ensuite que le crédit attendu apparaissait bien sur le compte de l’entreprise. Cette seconde vérification permet de distinguer un remboursement annoncé d’un remboursement reçu.',
+      'I followed up on each case with the payment provider, then checked with Finance that the expected credit had reached the business account. That second check distinguishes a refund reported by a provider from one the customer has actually received.',
     ),
     resultTitle: t('Résultat observé', 'Observed outcome'),
     deliverable: t(
@@ -153,9 +153,9 @@ export const featured = [
     ],
   },
   {
-    role: experience[2].title,
-    company: experience[2].company,
-    year: '',
+    role: sigmaRole.title,
+    company: sigmaRole.company,
+    year: sigmaRole.dates,
     image: 'sigma',
     href: '/work/sigma',
     topic: t('Analyse fonctionnelle · Microcrédit', 'Functional analysis · Microloans'),
@@ -309,7 +309,7 @@ export const otherProjects = [
     metric: t('2 tutoriels', '2 tutorials'),
     outcome: t('pour créer et supprimer un alias', 'on creating and deleting an alias'),
     href: '/work/alias-pi-spi',
-    role: experience[0].title,
+    role: currentRole.title,
     problem: t(
       'Les entreprises qui utilisent PI-SPI doivent pouvoir créer ou supprimer un alias sans dépendre du support à chaque étape.',
       'Businesses using PI-SPI need to create or delete an alias without relying on support at every step.',
@@ -346,7 +346,7 @@ export const otherProjects = [
     metric: 'HubSpot → Intercom',
     outcome: t('cartographie du traitement des demandes', 'support workflow mapping'),
     href: '/work/processus-support',
-    role: experience[1].title,
+    role: onboardingRole.title,
     problem: t(
       'Avant le passage de HubSpot à Intercom, il fallait déterminer comment reprendre le suivi des demandes des clients.',
       'Before moving from HubSpot to Intercom, the team needed to decide how to keep track of customer requests.',
@@ -386,7 +386,7 @@ export const otherProjects = [
     metric: t('Synthèse trimestrielle', 'Quarterly breakdown'),
     outcome: t('des coûts par marché', 'of costs by market'),
     href: '/work/couts-appels',
-    role: experience[1].title,
+    role: onboardingRole.title,
     problem: t(
       'Comment comparer les coûts des appels du support quand plusieurs équipes recueillent les données ?',
       'How can we compare support call costs when several teams collect the data?',

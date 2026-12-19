@@ -5,6 +5,7 @@ import './global.css'
 import { Header, Modals } from './Nav'
 import { ResumePage, PrintResume } from './Resume'
 import Details, { detailPaths } from './Details'
+import { Dashboard } from './Dashboard'
 import { Home, Footer } from './Home'
 
 const path = canonicalPath
@@ -18,7 +19,15 @@ if (import.meta.env.DEV) {
   })
 }
 const page =
-  path === '/cv' ? <ResumePage /> : detailPaths.includes(path) ? <Details path={path} /> : <Home />
+  path === '/tableau-de-bord' ? (
+    <Dashboard />
+  ) : path === '/cv' ? (
+    <ResumePage />
+  ) : detailPaths.includes(path) ? (
+    <Details path={path} />
+  ) : (
+    <Home />
+  )
 createRoot(document.getElementById('root')!).render(
   <MotionConfig reducedMotion="user">
     <Header />

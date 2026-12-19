@@ -2,7 +2,7 @@ import { t, localize } from './locale'
 import { Tools } from './Tools'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { education, experience, interest, metrics, supportPeriod, profile, skills, tools } from './data'
+import { education, selectedExperience, afroRole, moovRole, profile, skills, tools } from './data'
 import { flagship, pricingCase, sigmaCase } from './projects'
 import './resume.css'
 
@@ -21,7 +21,15 @@ type Role = {
   description?: string
 }
 
-function RoleRow({ role, current = false }: { role: Role; current?: boolean }) {
+function Highlight({ text }: { text: string }) {
+  return text
+    .split(
+      /(54 (?:préfixes|prefixes)|3 jours en 2025 à 1 jour|3 days in 2025 to 1 day|13 (?:tickets Jira|Jira issues)|révision des tarifs de virement|pricing review|spécifications fonctionnelles de SIGMA|functional specifications for SIGMA)/g,
+    )
+    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+}
+
+function RoleRow({ role }: { role: Role }) {
   return (
     <div className="resume-row">
       <div className="resume-role">
@@ -34,23 +42,12 @@ function RoleRow({ role, current = false }: { role: Role; current?: boolean }) {
       {role.bullets?.length ? (
         <ul>
           {role.bullets.map((text) => (
-            <li key={text}>{text}</li>
+            <li key={text}>
+              <Highlight text={text} />
+            </li>
           ))}
         </ul>
       ) : null}
-      {current && (
-        <div>
-          <p className="resume-meta resume-period">{supportPeriod}</p>
-          <div className="resume-metrics">
-            {metrics.map(({ value, label }) => (
-              <p key={label}>
-                <strong>{value}</strong>{' '}
-                {label.startsWith('CSAT') ? label : label.charAt(0).toLowerCase() + label.slice(1)}
-              </p>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   )
 }
@@ -74,25 +71,46 @@ export function Paper({ preview = true }: { preview?: boolean }) {
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 {profile.linkedin.replace('https://www.', '')}
               </a>
-              <span className="resume-cases">
-                {t('Cas', 'Cases')}
-                <a href={caseURL(flagship.href)}>{t('Routage', 'Routing')}</a>
-                <a href={caseURL(pricingCase.href)}>{t('Tarifs', 'Pricing')}</a>
-                <a href={caseURL(sigmaCase.href)}>SIGMA</a>
-              </span>
             </div>
             <p className="resume-mobility">{profile.mobility}</p>
           </div>
           <img src={profile.photo} className="resume-photo object-cover object-top" alt="" />
         </div>
         <p>{profile.summary}</p>
+        <div className="resume-contact resume-meta resume-cases">
+          <span>{t('Études de cas', 'Case studies')}</span>
+          <a href={caseURL(flagship.href)}>{t('Routage Mobile Money', 'Mobile money routing')}</a>
+          <a href={caseURL(pricingCase.href)}>{t('Tarifs de virement', 'Transfer fees')}</a>
+          <a href={caseURL(sigmaCase.href)}>SIGMA</a>
+        </div>
       </div>
 
       <section>
-        <h2>{t('Expérience professionnelle', 'Work experience')}</h2>
-        {experience.map((job, index) => (
-          <RoleRow key={job.title} role={job} current={index === 0} />
+        <h2>{t('Expériences sélectionnées', 'Selected experience')}</h2>
+        {selectedExperience.map((job) => (
+          <RoleRow key={job.title} role={job} />
         ))}
+        <p className="resume-earlier">
+          <strong>{t('Expérience commerciale', 'Sales experience')}</strong> · {afroRole.company} (
+          {afroRole.dates}) · {moovRole.company} ({moovRole.dates})
+        </p>
+      </section>
+
+      <section className="resume-demo">
+        <h2>{t('Analyse des paiements · Projet personnel', 'Payment analysis · Personal project')}</h2>
+        <p>
+          <a href={caseURL('/tableau-de-bord')}>
+            {t('Tableau de bord interactif', 'Interactive dashboard')}
+          </a>
+          {' · '}
+          {t('Données fictives', 'Simulated data')}
+        </p>
+        <p>
+          {t(
+            'Je compare les taux de réussite par marché et par réseau pour déterminer quel incident traiter en priorité.',
+            'I compare success rates across markets and networks to decide which incident to investigate first.',
+          )}
+        </p>
       </section>
 
       <section>
@@ -111,9 +129,6 @@ export function Paper({ preview = true }: { preview?: boolean }) {
         </div>
         <p>
           <strong>{t('Langues', 'Languages')}</strong> — {skills.at(-1)?.text}
-        </p>
-        <p>
-          <strong>{t('Centre d’intérêt', 'Personal interest')}</strong> — {interest}
         </p>
       </section>
 
@@ -165,8 +180,8 @@ export function ResumePage() {
           <div>
             <motion.p {...reveal} className="resume-description">
               {t(
-                'Mon CV tient sur une page A4. Les liens du PDF ouvrent les études de cas sur le routage Mobile Money, les tarifs de virement et SIGMA.',
-                'My one-page résumé includes links to case studies on mobile money routing, bank transfer pricing and SIGMA.',
+                'Mon CV tient sur une page A4. Le PDF donne accès à trois études de cas et à mon tableau de bord interactif sur les paiements.',
+                'My one-page résumé links to three case studies and an interactive payment dashboard.',
               )}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">

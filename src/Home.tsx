@@ -6,15 +6,17 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   profile,
   experience,
+  currentRole,
+  sigmaRole,
   education,
   interest,
   skills,
-  metrics,
-  supportPeriod,
+  supportSummary,
   positioning,
   targetRoles,
 } from './data'
 import { AvailabilityDot, openContact } from './Nav'
+import { DashboardPreview } from './DashboardPreview'
 import { Paper, printResume } from './Resume'
 import './home.css'
 
@@ -192,11 +194,7 @@ function Sheet() {
             <Paper />
           </motion.div>
         </motion.div>
-        <motion.div
-          aria-hidden
-          className="marks absolute"
-          style={reduced ? {} : { scale: marks, opacity }}
-        >
+        <motion.div aria-hidden className="marks absolute" style={reduced ? {} : { scale: marks, opacity }}>
           <i />
           <i />
           <i />
@@ -345,6 +343,7 @@ function SelectedWork() {
               'The interface mockups illustrate each case without using customer data.',
             )}
           </p>
+          <DashboardPreview />
           <div className="other-projects">
             <p className="eyebrow">{t('Autres réalisations', 'More projects')}</p>
             {otherProjects.map((project) => (
@@ -441,12 +440,22 @@ function Entry({ item }: { item: Role }) {
               </ul>
             )
           : item.description && <p className="secondary">{item.description}</p>}
-        {item === experience[2] && (
+        {'additional' in item && item.additional && (
+          <details className="more-experience">
+            <summary>{t('Autres responsabilités', 'Other responsibilities')}</summary>
+            <ul>
+              {item.additional.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {item === sigmaRole && (
           <a className="role-case" href={localize(sigmaCase.href)}>
             {t('Voir le cas SIGMA', 'Explore the SIGMA case study')} <span aria-hidden="true">↗</span>
           </a>
         )}
-        {item === experience[0] && (
+        {item === currentRole && (
           <>
             <div className="flex flex-wrap gap-x-[24px] gap-y-[10px]">
               <a className="role-case" href={localize(flagship.href)}>
@@ -455,18 +464,11 @@ function Entry({ item }: { item: Role }) {
               <a className="role-case" href={localize(pricingCase.href)}>
                 {t('Tarifs de virement', 'Transfer fees')} <span aria-hidden="true">↗</span>
               </a>
+              <a className="role-case" href={localize('/work/validation-recus#spec')}>
+                {t('Spécification du reçu', 'Receipt specification')}
+              </a>
             </div>
-            <div className="support-record">
-              <p className="meta">{supportPeriod}</p>
-              <dl>
-                {metrics.map(({ value, label }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="support-record meta">{supportSummary}</p>
           </>
         )}
       </div>
@@ -530,10 +532,7 @@ function Contact() {
               ))}
             </ul>
           </motion.div>
-          <motion.div
-            {...appear}
-            className="contact-row ruled flex justify-between items-center pt-[20px]"
-          >
+          <motion.div {...appear} className="contact-row ruled flex justify-between items-center pt-[20px]">
             <div className="contact-info flex flex-wrap items-center gap-x-[24px] gap-y-[8px]">
               <h3>
                 <a href={'mailto:' + profile.email}>{profile.email}</a>

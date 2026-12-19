@@ -89,7 +89,7 @@
   color: var(--ink);
   outline: 1px solid var(--line);
   outline-offset: -1px;
-  font: 400 13px/1.34 var(--sans);
+  font: 400 13.25px/1.35 var(--sans);
   letter-spacing: normal;
   text-align: left;
 }
@@ -139,7 +139,7 @@
 
 .resume-meta {
   color: var(--muted);
-  font: 400 11px/1.4em var(--mono);
+  font: 400 11.5px/1.4em var(--mono);
 }
 
 .resume-contact {
@@ -150,9 +150,7 @@
 }
 
 .resume-cases {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: 6px 18px;
 }
 
 .resume-contact a {
@@ -198,24 +196,17 @@
   text-wrap: pretty;
 }
 
-.resume-period {
-  margin-top: 5px;
+.resume-demo a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.resume-metrics {
-  display: flex;
-  column-gap: 18px;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-block: 6px;
-  flex-wrap: wrap;
+.resume-demo a:hover {
+  color: var(--accent);
 }
-
-.resume-metrics strong {
-  font: 600 16px/1.1 var(--sans);
-  letter-spacing: -0.03em;
+.resume-row li + li {
+  margin-top: 3px;
 }
-
 .resume-signature {
   margin-top: 12px;
   border-top: 1px solid var(--line);
@@ -287,15 +278,7 @@
     line-height: 1.45;
   }
 
-  .resume-sheet .resume-head > div {
-  gap: 4px;
-}
-
-.resume-mobility {
-  color: var(--secondary);
-}
-
-.resume-head {
+  .resume-sheet .resume-head {
     align-items: start;
   }
 
@@ -306,12 +289,6 @@
   .resume-sheet .resume-photo {
     width: 52px;
     height: 65px;
-  }
-
-  .resume-sheet .resume-metrics {
-    flex-direction: column;
-    gap: 4px;
-    margin-block: 8px;
   }
 
   .resume-sheet .resume-role {
@@ -413,4 +390,8 @@
 .resume-paper .tool-names,
 .resume-paper h3:has(.resume-detail) {
   text-wrap: balance;
+}
+.resume-earlier {
+  color: var(--secondary);
+  margin-block-start: 3px;
 }

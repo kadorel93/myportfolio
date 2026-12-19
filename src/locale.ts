@@ -22,9 +22,9 @@ export function localize(href: string, english = en) {
   return route + (anchor ? '#' + anchor : '')
 }
 
-export function languageHref(english: boolean, hash: string) {
+export function languageHref(english: boolean, hash: string, query = location.search) {
   const anchor = untranslate(anchors, hash.slice(1))
   const target = localize(canonicalPath + (anchor ? '#' + anchor : ''), english)
   const [path, id] = target.split('#')
-  return path + location.search + (id ? '#' + id : '')
+  return path + query + (id ? '#' + id : '')
 }
