@@ -382,3 +382,19 @@
     height: 36px;
   }
 }
+
+.email-fallback {
+  margin-bottom: 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.email-fallback span {
+  user-select: all;
+}
+.email-fallback button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 4px;
+  min-height: 32px;
+  color: var(--accent);
+}

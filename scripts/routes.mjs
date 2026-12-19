@@ -1,3 +1,5 @@
+import { build } from 'vite'
+import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 
@@ -23,6 +25,17 @@ const portrait = {
 }
 const encode = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
+// Bundle once. Reload the entry per URL because localized content is initialized
+// at module scope. This runs in the build process only, without a browser.
+await build({
+  publicDir: false,
+  build: {
+    ssr: 'scripts/static.tsx',
+    outDir: 'node_modules/.cache/static',
+    rollupOptions: { output: { inlineDynamicImports: true, entryFileNames: 'page.mjs' } },
+  },
+})
+const entry = pathToFileURL('node_modules/.cache/static/page.mjs')
 for (const [fr, en] of Object.entries(routes)) {
   for (const [lang, path] of [
     ['fr', fr],
@@ -53,7 +66,11 @@ for (const [fr, en] of Object.entries(routes)) {
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${image}" />
     <meta name="twitter:image:alt" content="${alt}" />`
+    globalThis.location = new URL(url)
+    const { markup } = await import(entry.href + '?' + encodeURIComponent(path))
+    if (!markup.includes('<main')) throw new Error('Missing content for ' + path)
     const html = template
+      .replace('<div id="root"></div>', () => `<div id="root"><div class="static-page">${markup}</div></div>`)
       .replace('lang="fr"', `lang="${lang}"`)
       // Keep the short homepage tab title from index.html in both languages.
       .replace(/<title>.*?<\/title>/, (current) => (fr === '/' ? current : `<title>${title}</title>`))

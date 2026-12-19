@@ -11,6 +11,7 @@ const links = [
 ]
 
 function initialTheme() {
+  if (import.meta.env.SSR) return 'light'
   try {
     const saved = localStorage.getItem('present-theme')
     if (saved === 'dark' || saved === 'light') return saved
@@ -135,7 +136,12 @@ export function Header() {
   })
 
   return (
-    <header className="present-header">
+    <header
+      className="present-header"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false)
+      }}
+    >
       <div className="nav-bar">
         <a className="nav-brand" onClick={() => setExpanded(false)} href={localize('/')}>
           {profile.name}
@@ -222,6 +228,15 @@ function draftMessage(event: FormEvent<HTMLFormElement>) {
 
 function ContactDialog({ close }: { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const [copyStatus, setCopyStatus] = useState('')
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopyStatus(t('Adresse copiée.', 'Address copied.'))
+    } catch {
+      setCopyStatus(t('Sélectionnez et copiez l’adresse ci-dessus.', 'Select and copy the address above.'))
+    }
+  }
   const reduceMotion = useReducedMotion()
   useLayoutEffect(() => {
     const node = dialog.current!
@@ -270,6 +285,12 @@ function ContactDialog({ close }: { close: () => void }) {
             'Your email app will open a draft. You can review it before sending.',
           )}
         </motion.p>
+        <div className="email-fallback">
+          <p>{t('Vous utilisez un webmail ?', 'Using webmail?')}</p>
+          <span>{profile.email}</span>{' '}
+          <button type="button" onClick={copyAddress}>{t('Copier l’adresse', 'Copy address')}</button>
+          <p role="status">{copyStatus}</p>
+        </div>
         <form onSubmit={draftMessage}>
           <div className="message-row">
             <label>

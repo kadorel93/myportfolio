@@ -283,7 +283,7 @@
   display: none;
 }
 
-@page {
+@page resume {
   size: A4 portrait;
   margin: 0;
 }
@@ -299,11 +299,12 @@
     overflow: visible !important;
   }
 
-  body > :not(#resume-print) {
+  body:has(> #resume-print) > :not(#resume-print) {
     display: none !important;
   }
 
   #resume-print {
+    page: resume;
     display: block;
     width: 210mm;
     print-color-adjust: exact;

@@ -77,3 +77,51 @@ button {
   background: var(--muted);
   mask: center/contain no-repeat;
 }
+
+/* Static HTML remains usable until React replaces it, even if the bundle fails. */
+.static-page :is(button:not([data-cause], [aria-pressed="true"]), .plot-input,
+  .dashboard-filters > :not(.filter-actions), .breakdown .dash-note) {
+  display: none !important;
+}
+.static-page .nav-links {
+  display: flex;
+  position: static;
+  transform: none;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.static-page .present-header {
+  position: static;
+}
+.static-page .nav-bar {
+  flex-wrap: wrap;
+  height: auto;
+  padding-block: 12px;
+}
+#root:has(> .static-page) {
+  padding-top: 0;
+}
+.static-page [style*='opacity'] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media print {
+  #root {
+    padding-top: 0;
+  }
+  #root [style*='opacity'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #root :is(button:not([data-cause], [aria-pressed="true"]), .plot-input, .breakdown .dash-note) {
+    display: none !important;
+  }
+  #root {
+    --bg: white;
+    --ink: #111110;
+    --secondary: #45453f;
+    --muted: #68685f;
+    --accent: #2b3bf5;
+    color: var(--ink);
+  }
+}

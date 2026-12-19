@@ -11,7 +11,9 @@ import './resume.css'
 const caseURL = (href: string) =>
   new URL(
     localize(href) + '/',
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin,
+    import.meta.env.SSR
+      ? location.origin
+      : document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin,
   ).href
 
 type Role = {
@@ -139,13 +141,13 @@ export function PrintResume({ onDemand = false }: { onDemand?: boolean }) {
   const [printing, setPrinting] = useState(false)
   useEffect(() => {
     if (!onDemand) return
-    // The browser takes its print snapshot immediately after beforeprint.
+    // Mount the print sheet synchronously only for an explicit résumé request.
     const show = () => flushSync(() => setPrinting(true))
     const hide = () => setPrinting(false)
-    window.addEventListener('beforeprint', show)
+    window.addEventListener('resume:print', show)
     window.addEventListener('afterprint', hide)
     return () => {
-      window.removeEventListener('beforeprint', show)
+      window.removeEventListener('resume:print', show)
       window.removeEventListener('afterprint', hide)
     }
   }, [onDemand])
@@ -167,6 +169,7 @@ export async function printResume() {
       return logo.decode()
     }),
   ])
+  window.dispatchEvent(new Event('resume:print'))
   window.print()
 }
 
