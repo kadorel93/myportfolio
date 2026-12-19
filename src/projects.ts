@@ -14,10 +14,6 @@ export const featured = [
     href: '/work/routage-mobile-money',
     topic: t('Cas phare 01 · Routage', 'Featured case 01 · Routing'),
     title: t('Corriger le routage Mobile Money', 'Fixing mobile money routing'),
-    teaser: t(
-      'J’ai recensé 54 préfixes sur 5 réseaux pour aider les développeurs à corriger le routage sur deux marchés. Testez trois scénarios de paiement.',
-      'I mapped 54 prefixes across 5 networks to help engineers fix routing in two markets. Try three payment scenarios.',
-    ),
     metric: t('54 préfixes sur 5 réseaux', '54 prefixes across 5 networks'),
     outcome: t(
       'Corrections déployées par l’équipe technique sur deux marchés.',
@@ -55,10 +51,6 @@ export const featured = [
     href: '/work/tarifs-virements',
     topic: t('Cas phare 02 · Tarification', 'Featured case 02 · Pricing'),
     title: t('Revoir les tarifs des virements sortants', 'Revising outgoing transfer fees'),
-    teaser: t(
-      'J’ai comparé les frais de virement à ceux du Mobile Money, proposé de nouveaux taux par avenant et régularisé les frais à la date convenue.',
-      'I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted charges from the agreed date.',
-    ),
     metric: t('Des frais régularisés', 'Transfer fees adjusted'),
     outcome: t(
       'La date d’effet de l’avenant détermine quels virements relèvent de l’ancien tarif et lesquels relèvent du nouveau.',
@@ -111,10 +103,6 @@ export const featured = [
     href: '/work/remboursements',
     topic: t('Opérations de paiement', 'Payment operations'),
     title: t('Suivre les remboursements en attente', 'Tracking pending refunds'),
-    teaser: t(
-      'Avec les opérateurs et la Finance, j’ai suivi les dossiers jusqu’au crédit du compte. Sur un marché, le délai médian est passé de 3 jours à 1 jour.',
-      'I tracked refunds with providers and Finance until the account was credited. In one market, median refund time fell from 3 days to 1.',
-    ),
     metric: t('De 3 jours à 1 jour', 'From 3 days to 1 day'),
     outcome: t(
       'Délai médian de remboursement sur un même marché, entre 2025 et les neuf premiers mois de 2026.',
@@ -160,10 +148,6 @@ export const featured = [
     href: '/work/sigma',
     topic: t('Analyse fonctionnelle · Microcrédit', 'Functional analysis · Microloans'),
     title: t('Spécifier et tester les évolutions de SIGMA', 'Writing specifications and testing SIGMA'),
-    teaser: t(
-      'Pour cette plateforme de suivi des microcrédits, j’ai rédigé les spécifications et testé les évolutions avec les développeurs avant leur mise en production.',
-      'I wrote functional specifications for this microloan tracking platform and tested changes with developers before release.',
-    ),
     metric: t('Spécifications et tests', 'Specifications and testing'),
     outcome: t(
       'Plateforme de suivi des microcrédits · Advanced Digital Services (ex-ASMA)',
@@ -212,10 +196,6 @@ export const otherProjects = [
     href: '/work/simulateur-pi-spi',
     topic: t('Tests fonctionnels', 'Functional testing'),
     title: t('Tester le simulateur de frais PI-SPI', 'Testing the PI-SPI fee simulator'),
-    teaser: t(
-      'En testant le simulateur sur trois marchés, j’ai repéré un écart dans une projection annuelle et l’ai signalé avant la campagne.',
-      'While testing the simulator across three markets, I spotted a discrepancy in one annual estimate and flagged it before the campaign.',
-    ),
     metric: t('3 marchés testés', '3 markets tested'),
     outcome: t(
       'Un écart de calcul signalé avant la campagne sur l’un des scénarios de test.',
@@ -260,10 +240,6 @@ export const otherProjects = [
     year: '2026',
     topic: t('Traçabilité des paiements', 'Payment traceability'),
     title: t('Retracer les validations d’un paiement', 'Tracing payment approvals'),
-    teaser: t(
-      'J’ai documenté un écart de signature dans Jira. Le correctif permet de vérifier la date et l’heure de chaque validation.',
-      'I documented a signature mismatch in Jira. The fix lets users verify the date and time of each approval.',
-    ),
     metric: t('Date et heure', 'Date and time'),
     outcome: t(
       'Chaque validation peut désormais être vérifiée sur le reçu.',
@@ -417,26 +393,5 @@ export const otherProjects = [
 type CaseStudy = (typeof featured)[number] | (typeof otherProjects)[number]
 export const work: CaseStudy[] = [...featured, ...otherProjects]
 
-export const [flagship, pricingCase, , sigmaCase] = featured
-export const productMetrics = [
-  {
-    value: '54',
-    label: t('préfixes recensés sur 5 réseaux', 'prefixes mapped across 5 networks'),
-    href: flagship.href,
-  },
-  {
-    value: t('3 → 1 j', '3 → 1 day'),
-    label: t('délai médian de remboursement', 'median refund time'),
-    href: '/work/remboursements',
-  },
-  {
-    value: '13',
-    label: t('tickets documentés dans Jira en 2026', 'issues documented in Jira in 2026'),
-    href: '/work/validation-recus',
-  },
-  {
-    value: '3',
-    label: t('marchés couverts par les tests PI-SPI', 'markets covered in PI-SPI testing'),
-    href: '/work/simulateur-pi-spi',
-  },
-]
+export const [flagship, pricingCase, refundsCase, sigmaCase] = featured
+export const [simulator, receipt, aliases, migration, callCosts] = otherProjects

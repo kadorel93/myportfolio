@@ -1,6 +1,7 @@
 import { t, localize } from './locale'
 import { Tools } from './Tools'
-import { createPortal } from 'react-dom'
+import { useEffect, useState } from 'react'
+import { createPortal, flushSync } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { education, selectedExperience, afroRole, moovRole, profile, skills, tools } from './data'
 import { flagship, pricingCase, sigmaCase } from './projects'
@@ -52,19 +53,14 @@ function RoleRow({ role }: { role: Role }) {
   )
 }
 
-// The scroll animation, standalone CV and print layout share the same content.
-export function Paper({ preview = true }: { preview?: boolean }) {
-  const Title = preview ? 'h2' : 'h1'
+// The standalone CV and print layout share the same content.
+function Paper() {
   return (
-    <article
-      className={preview ? 'resume-paper resume-preview' : 'resume-paper'}
-      aria-hidden={preview || undefined}
-      inert={preview}
-    >
+    <article className="resume-paper">
       <div className="resume-identity">
         <div className="resume-head">
           <div>
-            <Title className="resume-name">{profile.name}</Title>
+            <h1 className="resume-name">{profile.name}</h1>
             <p>{profile.cvTitle}</p>
             <div className="resume-contact resume-meta">
               <a href={'mailto:' + profile.email}>{profile.email}</a>
@@ -142,10 +138,24 @@ export function Paper({ preview = true }: { preview?: boolean }) {
 }
 
 // Keep the print document outside transformed or sticky screen content.
-export function PrintResume() {
+export function PrintResume({ onDemand = false }: { onDemand?: boolean }) {
+  const [printing, setPrinting] = useState(false)
+  useEffect(() => {
+    if (!onDemand) return
+    // The browser takes its print snapshot immediately after beforeprint.
+    const show = () => flushSync(() => setPrinting(true))
+    const hide = () => setPrinting(false)
+    window.addEventListener('beforeprint', show)
+    window.addEventListener('afterprint', hide)
+    return () => {
+      window.removeEventListener('beforeprint', show)
+      window.removeEventListener('afterprint', hide)
+    }
+  }, [onDemand])
+  if (onDemand && !printing) return null
   return createPortal(
     <div id="resume-print">
-      <Paper preview={false} />
+      <Paper />
     </div>,
     document.body,
   )
@@ -220,7 +230,7 @@ export function ResumePage() {
       </div>
       <div className="resume-sheet">
         <motion.div {...reveal} id="cv" className="resume-grid">
-          <Paper preview={false} />
+          <Paper />
         </motion.div>
       </div>
     </main>

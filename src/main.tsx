@@ -34,6 +34,6 @@ createRoot(document.getElementById('root')!).render(
     {page}
     <Footer />
     <Modals />
-    <PrintResume />
+    <PrintResume onDemand={path === '/'} />
   </MotionConfig>,
 )

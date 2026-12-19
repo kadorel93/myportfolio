@@ -7,8 +7,12 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    'Chez Julaya, j’ai aidé à corriger le routage Mobile Money sur deux marchés et lancé la révision des tarifs de virement. Sur SIGMA, j’ai rédigé les spécifications et testé les évolutions avec les développeurs.',
-    'At Julaya, I helped fix mobile money routing in two markets and initiated a review of bank transfer fees. For SIGMA, I wrote functional specifications and tested changes with engineers.',
+    "Je transforme les échecs de paiement en améliorations produit sur les marchés Mobile Money en Afrique de l'Ouest.",
+    'I turn failed payments into product improvements across West African mobile money markets.',
+  ),
+  subtitle: t(
+    "Responsable Support & Product Ops B2B chez Julaya (Bénin & Togo) — ouvert au télétravail à l'international.",
+    'B2B Support & Product Ops Lead at Julaya (Benin & Togo) — open to remote roles worldwide.',
   ),
   summary: t(
     'Chez Julaya, je pilote le support B2B sur deux marchés. J’analyse les échecs de paiement avec les développeurs et j’ai lancé la révision des tarifs de virement. Mon expérience sur SIGMA couvre les spécifications et les tests fonctionnels.',
@@ -23,7 +27,10 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/adonis-kpatinde',
   photo: '/ma-photo.jpg',
   pdf: t('/cv/Adonis-Kpatinde-CV.pdf', '/en/cv/Adonis-Kpatinde-CV-EN.pdf'),
-  availability: t('Ouvert aux opportunités', 'Open to opportunities'),
+  availability: t(
+    'Ouvert aux opportunités · Product & Payment Ops',
+    'Open to opportunities · Product & Payment Ops',
+  ),
 }
 
 export const targetRoles = [
@@ -33,63 +40,12 @@ export const targetRoles = [
   'Product Support Specialist',
 ]
 
-export const positioning = [
-  {
-    title: t('Identifier les erreurs de routage', 'Identifying routing errors'),
-    text: t(
-      'Quand un paiement Mobile Money échoue, le réseau sélectionné est une piste à vérifier. J’ai recensé les préfixes par réseau pour aider les développeurs à corriger les correspondances.',
-      'When a mobile money payment fails, one place to look is the network selected for the transfer. I mapped phone prefixes by network to help engineers correct routing rules.',
-    ),
-  },
-  {
-    title: t('Revoir les tarifs de virement', 'Revising transfer fees'),
-    text: t(
-      'Chez Julaya, j’ai pris l’initiative de revoir les tarifs des virements sortants après avoir comparé leurs frais à ceux du Mobile Money. J’ai proposé de nouveaux taux et régularisé les frais à la date d’effet de l’avenant.',
-      'At Julaya, I initiated a review of outgoing transfer fees after comparing them with mobile money fees. I proposed new rates and adjusted charges from the effective date of the amendment.',
-    ),
-  },
-  {
-    title: t('Spécifier et tester les évolutions', 'Writing and testing requirements'),
-    text: t(
-      'Chez Advanced Digital Services, j’ai rédigé les spécifications fonctionnelles de SIGMA pour le suivi des microcrédits. J’ai ensuite testé les évolutions avec les développeurs avant leur mise en production.',
-      'At Advanced Digital Services, I wrote functional specifications for SIGMA, a microloan tracking platform. I then tested changes with developers before release.',
-    ),
-  },
-  {
-    title: t('Tester avant le lancement', 'Testing before launch'),
-    text: t(
-      'J’ai testé le simulateur de frais PI-SPI avant une campagne. Dans un scénario, la projection annuelle ne correspondait pas au montant attendu. J’ai signalé l’écart.',
-      'I tested the PI-SPI fee simulator ahead of a campaign. One annual estimate differed from the expected amount, so I flagged it before launch.',
-    ),
-  },
-  {
-    title: t('Suivre les remboursements', 'Tracking refunds'),
-    text: t(
-      'Je suis les dossiers auprès des opérateurs et vérifie les crédits avec la Finance. Sur un marché, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour de janvier à septembre 2026.',
-      'I follow up with providers and verify account credits with Finance. In one market, median refund time fell from 3 days in 2025 to 1 day from January to September 2026.',
-    ),
-  },
-  {
-    title: t('Cartographier les parcours', 'Mapping customer workflows'),
-    text: t(
-      'J’ai étendu le suivi des activations à un deuxième marché et cartographié le traitement des demandes pour préparer la migration de HubSpot vers Intercom.',
-      'I expanded account activation tracking to a second market and mapped support workflows to prepare for the move from HubSpot to Intercom.',
-    ),
-  },
-]
-
-export const supportSummary = t(
-  'Intercom · Du 1er janvier au 7 décembre 2026, j’ai clôturé 400 conversations en 1 h 25 en moyenne et reçu 40 avis positifs sur 40.',
-  'Intercom · From January 1 to December 7, 2026, I closed 400 conversations in an average of 1 h 25 min and received 40 positive ratings out of 40.',
-)
-
 export const experience = [
   {
     title: t('Responsable Pays Support', 'Country Support Lead'),
     company: 'Julaya',
     logo: 'julaya.png',
     dates: t('Depuis le 1er nov. 2025', 'Nov 1, 2025 – Present'),
-    impact: t('Paiements B2B · 2 marchés', 'B2B payments · 2 markets'),
     bullets: [
       t(
         'J’ai recensé 54 préfixes sur 5 réseaux Mobile Money. Les développeurs ont corrigé le routage sur 2 marchés.',
@@ -112,16 +68,6 @@ export const experience = [
         'I tested the PI-SPI simulator in 3 markets and flagged an error in the annual estimate before launch.',
       ),
     ],
-    additional: [
-      t(
-        'Je représente Julaya sur le volet technique de PI-SPI. Je gère PI-RECLAM et j’ai créé deux tutoriels sur les alias de paiement.',
-        'I represent Julaya on PI-SPI technical matters, handle complaints in PI-RECLAM and wrote two guides on payment aliases.',
-      ),
-      t(
-        'Avec les équipes commerciales et opérationnelles, j’ai accompagné l’activation de 11 comptes d’entreprise en 2026.',
-        'I worked with Sales and Operations to help 11 businesses activate their accounts in 2026.',
-      ),
-    ],
   },
   {
     title: t(
@@ -131,7 +77,6 @@ export const experience = [
     company: 'Julaya',
     logo: 'julaya.png',
     dates: t('9 févr. 2023 – 31 oct. 2025', 'Feb 9, 2023 – Oct 31, 2025'),
-    impact: t('Activation des comptes', 'Account activation'),
     bullets: [
       t(
         'J’ai formé les équipes clientes et étendu le suivi des activations à un second marché.',
@@ -142,23 +87,12 @@ export const experience = [
         'Mapped support workflows to prepare for the move from HubSpot to Intercom.',
       ),
     ],
-    additional: [
-      t(
-        'J’ai formé l’équipe à la relation client et documenté la mesure de l’effort client (CES).',
-        'Trained the team in customer service and documented how to measure Customer Effort Score.',
-      ),
-      t(
-        'J’ai harmonisé le suivi trimestriel des coûts d’appels du support sur plusieurs marchés.',
-        'Standardized how support teams collected and reported quarterly call costs across markets.',
-      ),
-    ],
   },
   {
     title: t('Représentant commercial', 'Sales Representative'),
     company: 'Afro Intelligence',
     logo: 'afrointelligence.png',
     dates: t('Juil. – déc. 2022', 'Jul – Dec 2022'),
-    impact: '',
     bullets: [],
   },
   {
@@ -166,7 +100,6 @@ export const experience = [
     company: 'Advanced Digital Services (ex-ASMA)',
     logo: null,
     dates: '2019 – 2021',
-    impact: t('SIGMA · Microcrédit', 'SIGMA · Microloans'),
     bullets: [
       t(
         'J’ai rédigé les spécifications fonctionnelles de SIGMA, plateforme de suivi des microcrédits.',
@@ -183,7 +116,6 @@ export const experience = [
     company: 'Moov Africa',
     logo: 'moov.png',
     dates: t('Juil. 2014 – sept. 2017', 'Jul 2014 – Sep 2017'),
-    impact: '',
     bullets: [],
   },
 ]
@@ -197,6 +129,8 @@ export const education = [
       'Introduction to Business Process Mapping with BPMN',
     ),
     company: 'Université Jean Moulin Lyon 3 / FUN MOOC',
+    shortTitle: t('Cartographie des processus avec BPMN', 'Process mapping with BPMN'),
+    shortCompany: 'Lyon 3 / FUN MOOC',
     logo: 'lyon3.png',
     partnerLogo: 'fun.png',
     dates: '2026',
@@ -215,6 +149,7 @@ export const education = [
   {
     title: t('DTS en téléinformatique', 'DTS in Data Communications'),
     company: 'École supérieure multinationale des télécommunications (ESMT)',
+    shortCompany: 'ESMT',
     logo: 'esmt.webp',
     dates: '2014',
     description: '',
@@ -251,6 +186,6 @@ export const skills = [
   },
 ]
 export const interest = t(
-  'J’élève et je vends des lapins depuis plus de deux ans. J’ai appris en autodidacte.',
-  'I taught myself to raise rabbits. I’ve raised and sold them for over two years.',
+  'Basé à Cotonou, Bénin · Intérêt personnel : élevage cunicole (projet agro-écologique en autonomie).',
+  'Based in Cotonou, Benin · Personal interest: raising rabbits as an independent agroecology project.',
 )

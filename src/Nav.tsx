@@ -5,12 +5,8 @@ import { profile } from './data'
 import './nav.css'
 
 const links = [
-  ['Expertise', '/#expertise'],
-  [t('Réalisations', 'Work'), '/#work'],
-  [t('Tableau de bord', 'Dashboard'), '/tableau-de-bord'],
-  [t('Expérience', 'Experience'), '/#experience'],
-  [t('Outils', 'Tools'), '/#outils'],
-  [t('CV', 'Résumé'), '/cv'],
+  [t('Études de cas', 'Case studies'), '/#work'],
+  [t('Parcours', 'Experience'), '/#experience'],
   ['Contact', '/#contact'],
 ]
 
@@ -59,15 +55,6 @@ export function AvailabilityDot() {
   return <span className="availability-dot" aria-hidden="true" />
 }
 
-function Badge() {
-  return (
-    <span className="nav-badge">
-      <AvailabilityDot />
-      {profile.availability}
-    </span>
-  )
-}
-
 export function Header() {
   const [expanded, setExpanded] = useState(false)
   const [hash, setHash] = useState(location.hash)
@@ -84,7 +71,9 @@ export function Header() {
     // Keep language links on the section being read, even after manual scrolling.
     // Leave the URL and the browser's back stack to actual link navigation.
     const anchors = Array.from(
-      document.querySelectorAll<HTMLElement>('main.home > section[id], .home .skill[id]'),
+      document.querySelectorAll<HTMLElement>(
+        'main.home > section[id], .home .education[id], .home #contact, .home .skill[id]',
+      ),
     )
     if (!anchors.length) {
       const followAnchor = () => setHash(location.hash)
@@ -130,13 +119,14 @@ export function Header() {
     }
   }, [expanded])
 
+  const activeHash = ['#formation', '#education'].includes(hash) ? '#experience' : hash
   const items = links.map(([name, href]) => (
     <a
       key={href}
       href={localize(href)}
       onClick={() => setExpanded(false)}
       aria-current={
-        location.pathname.replace(/\/$/, '') + hash === localize(href).replace(/\/(?=#|$)/, '')
+        location.pathname.replace(/\/$/, '') + activeHash === localize(href).replace(/\/(?=#|$)/, '')
           ? 'location'
           : undefined
       }
@@ -148,13 +138,21 @@ export function Header() {
   return (
     <header className="present-header">
       <div className="nav-bar">
-        <a className="nav-brand" href={localize('/')}>
+        <a className="nav-brand" onClick={() => setExpanded(false)} href={localize('/')}>
           {profile.name}
         </a>
         <nav className="nav-links" aria-label={t('Navigation principale', 'Main navigation')}>
           {items}
         </nav>
-        <Badge />
+        <motion.a
+          className="nav-pdf"
+          href={profile.pdf}
+          download
+          whileTap={{ scale: 0.97 }}
+          onClick={() => setExpanded(false)}
+        >
+          CV PDF
+        </motion.a>
         <nav className="nav-language" aria-label={t('Langue', 'Language')}>
           <a
             hrefLang="fr"
@@ -214,13 +212,6 @@ export function Header() {
           transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
           {items}
-          <div className="nav-meta">
-            <Badge />
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn ↗
-            </a>
-          </div>
         </motion.nav>
       )}
     </header>
