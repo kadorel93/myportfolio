@@ -89,7 +89,7 @@ function PdfLink({ hero = false }: { hero?: boolean }) {
       download
       whileTap={{ scale: 0.97 }}
     >
-      {hero ? t('Télécharger le CV (PDF)', 'Download résumé (PDF)') : t('CV PDF', 'Résumé PDF')}
+      {t(hero ? 'Télécharger le CV (PDF)' : 'CV PDF', 'Download Resume')}
     </motion.a>
   )
 }
@@ -575,7 +575,7 @@ export function Footer() {
       <footer className="site-foot home-footer">
         <div className="frame ruled">
           <div className="foot-nav flex flex-wrap items-center gap-x-[24px] gap-y-[8px]">
-            <a href={localize('/cv')}>{t('CV en ligne', 'View résumé')}</a>
+            <a href={localize('/cv')}>{t('CV en ligne', 'View Resume')}</a>
             <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy')}</a>
             <Time />
           </div>
@@ -592,7 +592,7 @@ export function Footer() {
           </div>
           <div className="foot-nav flex flex-col items-end gap-[8px]">
             <button className="flex items-center gap-[8px] py-[4px]" onClick={printResume}>
-              {t('Mon CV en PDF', 'Save my résumé as PDF')}
+              {t('Mon CV en PDF', 'Save Resume as PDF')}
               <Icon name="arrow" />
             </button>
             <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy')}</a>

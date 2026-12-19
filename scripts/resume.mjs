@@ -25,7 +25,7 @@ try {
     await page.locator('.resume-sheet .resume-paper').waitFor()
     const href = await page.locator('.resume-actions a[download]').getAttribute('href')
     if (await page.locator('.resume-paper img').count())
-      throw new Error('The résumé must not include a portrait at ' + path)
+      throw new Error('The resume must not include a portrait at ' + path)
     await page.emulateMedia({ media: 'print' })
     const size = await page.evaluate(async () => {
       const paper = document.querySelector('#resume-print .resume-paper')
@@ -37,7 +37,7 @@ try {
       }
     })
     if (size.height > 1124 || size.width > 795 || size.bottom >= 1123)
-      throw new Error('Résumé exceeds A4 bounds at ' + path + ' ' + JSON.stringify(size))
+      throw new Error('Resume exceeds A4 bounds at ' + path + ' ' + JSON.stringify(size))
     const pdf = await page.pdf({ format: 'A4', printBackground: true })
     // Chromium can paginate differently from the print media layout.
     const pages = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length

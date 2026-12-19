@@ -181,12 +181,12 @@ export function ResumePage() {
     <main className="resume-page">
       <div className="resume-intro">
         <div className="resume-grid">
-          <p className="resume-label">{t('CV', 'Résumé')}</p>
+          <p className="resume-label">{t('CV', 'Resume')}</p>
           <div>
             <motion.p {...reveal} className="resume-description">
               {t(
                 'Mon CV tient sur une page A4. Le PDF donne accès à trois études de cas et à mon tableau de bord interactif sur les paiements.',
-                'My one-page résumé links to three case studies and an interactive payment dashboard.',
+                'My one-page resume links to three case studies and an interactive payment dashboard.',
               )}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">
@@ -204,7 +204,7 @@ export function ResumePage() {
                 {t('Enregistrer en PDF', 'Save as PDF')}
               </button>
               <a href={profile.pdf} download>
-                {t('Télécharger mon CV', 'Download my résumé')}
+                {t('Télécharger mon CV', 'Download Resume')}
               </a>
               <a href={localize('/')}>
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">

@@ -1,12 +1,12 @@
-import { t, en, localize, languageHref } from './locale'
+import { t, en, localize, languageHref, canonicalPath } from './locale'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
 import './nav.css'
 
 const links = [
-  [t('Études de cas', 'Case studies'), '/#work'],
-  [t('Parcours', 'Experience'), '/#experience'],
+  ['Portfolio', '/#work'],
+  [t('Mon CV', 'My Resume'), '/cv'],
   ['Contact', '/#contact'],
 ]
 
@@ -119,21 +119,20 @@ export function Header() {
     }
   }, [expanded])
 
-  const activeHash = ['#formation', '#education'].includes(hash) ? '#experience' : hash
-  const items = links.map(([name, href]) => (
-    <a
-      key={href}
-      href={localize(href)}
-      onClick={() => setExpanded(false)}
-      aria-current={
-        location.pathname.replace(/\/$/, '') + activeHash === localize(href).replace(/\/(?=#|$)/, '')
-          ? 'location'
-          : undefined
-      }
-    >
-      {name}
-    </a>
-  ))
+  const items = links.map(([name, href]) => {
+    const activePage = canonicalPath === href
+    const activeSection = canonicalPath + hash === href
+    return (
+      <a
+        key={href}
+        href={localize(href)}
+        onClick={() => setExpanded(false)}
+        aria-current={activePage ? 'page' : activeSection ? 'location' : undefined}
+      >
+        {name}
+      </a>
+    )
+  })
 
   return (
     <header className="present-header">
@@ -144,15 +143,6 @@ export function Header() {
         <nav className="nav-links" aria-label={t('Navigation principale', 'Main navigation')}>
           {items}
         </nav>
-        <motion.a
-          className="nav-pdf"
-          href={profile.pdf}
-          download
-          whileTap={{ scale: 0.97 }}
-          onClick={() => setExpanded(false)}
-        >
-          CV PDF
-        </motion.a>
         <nav className="nav-language" aria-label={t('Langue', 'Language')}>
           <a
             hrefLang="fr"
