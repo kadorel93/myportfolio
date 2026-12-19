@@ -7,12 +7,8 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    "Je transforme les échecs de paiement en améliorations produit sur les marchés Mobile Money en Afrique de l'Ouest.",
-    'I turn failed payments into product improvements across West African mobile money markets.',
-  ),
-  subtitle: t(
-    "Responsable Support & Product Ops B2B chez Julaya (Bénin & Togo) — ouvert au télétravail à l'international.",
-    'B2B Support & Product Ops Lead at Julaya (Benin & Togo) — open to remote roles worldwide.',
+    'Chez Julaya, je pilote le support B2B au Bénin et au Togo. J’analyse les échecs de paiement Mobile Money et je coordonne les correctifs avec les développeurs.',
+    'I lead B2B support at Julaya in Benin and Togo. I investigate failed mobile money payments and work with engineers to fix the underlying issues.',
   ),
   summary: t(
     'Je pilote le support B2B de Julaya sur deux marchés. J’analyse les échecs de paiement et coordonne les correctifs avec les développeurs.',
@@ -27,10 +23,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/adonis-kpatinde',
   photo: '/ma-photo.jpg',
   pdf: t('/cv/Adonis-Kpatinde-CV.pdf', '/en/cv/Adonis-Kpatinde-CV-EN.pdf'),
-  availability: t(
-    'Ouvert aux opportunités · Product & Payment Ops',
-    'Open to opportunities · Product & Payment Ops',
-  ),
+  availability: t('Ouvert aux opportunités', 'Open to opportunities'),
 }
 
 export const targetRoles = [
