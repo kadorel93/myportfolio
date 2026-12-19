@@ -20,7 +20,6 @@ import {
   onboardingRole,
   sigmaRole,
   education,
-  interest,
   skills,
   targetRoles,
 } from './data'
@@ -580,7 +579,6 @@ export function Footer() {
             <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy')}</a>
             <Time />
           </div>
-          <p className="meta">{interest}</p>
         </div>
       </footer>
     )

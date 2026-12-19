@@ -185,7 +185,3 @@ export const skills = [
     ),
   },
 ]
-export const interest = t(
-  'Basé à Cotonou, Bénin · Intérêt personnel : élevage cunicole (projet agro-écologique en autonomie).',
-  'Based in Cotonou, Benin · Personal interest: raising rabbits as an independent agroecology project.',
-)

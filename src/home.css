@@ -551,15 +551,12 @@
   padding-block: 0 34px;
 }
 .home-footer .foot-nav {
-  padding-block: 22px 14px;
+  padding-top: 22px;
 }
 .home-footer .local-time {
   margin-left: auto;
   font: 400 13px/1.45 var(--mono);
   color: var(--muted);
-}
-.home-footer .meta {
-  font-size: 13px;
 }
 @media (width < 1200px) {
   .home,
@@ -771,7 +768,6 @@
   .home-footer {
     padding-top: 0;
   }
-  .home-footer .meta,
   .home-footer .local-time {
     font-size: 12px;
   }
