@@ -1,4 +1,4 @@
-import { lang, t, localize, illustration, canonicalPath, resultsLabel } from './locale'
+import { t, localize, illustration, canonicalPath, resultsLabel } from './locale'
 import { Tools } from './Tools'
 import {
   flagship,
@@ -21,7 +21,6 @@ import {
   sigmaRole,
   education,
   skills,
-  targetRoles,
 } from './data'
 import { AvailabilityDot, openContact } from './Nav'
 import { DashboardPreview } from './DashboardPreview'
@@ -597,18 +596,6 @@ function SkillsAndContact() {
                 <PdfLink />
               </div>
             </motion.div>
-            <motion.p {...appear} className="body-copy remote-work">{profile.goal}</motion.p>
-            <motion.ul
-              {...appear}
-              className="role-list secondary"
-              aria-label={t('Postes visés', 'Target roles', 'Puestos de interés', 'Cargos de interesse')}
-            >
-              {targetRoles.map((role) => (
-                <li key={role} lang={lang === 'fr' ? 'en' : lang}>
-                  {role}
-                </li>
-              ))}
-            </motion.ul>
           </div>
         </div>
       </div>

@@ -54,7 +54,6 @@
   }
   .home .entry-meta { gap: 2mm; }
   .home .role-case { margin-top: 1mm; font-size: 10pt; }
-  .home .role-list { flex-direction: row; }
   .home #contact > div { gap: 2mm; }
 
   /* Allow long articles to flow naturally across sheets. */

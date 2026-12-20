@@ -10,10 +10,10 @@ export const profile = {
   ),
   role: t('Product Ops · Paiements', 'Product Ops · Payments', 'Product Ops · Pagos', 'Product Ops · Pagamentos'),
   intro: t(
-    'Je travaille en Product Ops à Cotonou. Depuis 2023, j’améliore les outils que les entreprises utilisent pour payer par virement ou par Mobile Money. J’écoute d’abord les équipes qui s’en servent, puis je mesure ce qui change pour elles.',
-    'I work in Product Ops in Cotonou. Since 2023, I’ve helped improve the tools businesses use for bank transfers and mobile money payments. I start with the people making those payments and measure what changes for them.',
-    'Trabajo en Product Ops en Cotonou. Desde 2023, mejoro las herramientas que usan las empresas para hacer transferencias y pagos con dinero móvil. Empiezo por escuchar a quienes hacen esos pagos y mido qué cambia para ellos.',
-    'Trabalho com Product Ops em Cotonou. Desde 2023, ajudo a melhorar as ferramentas que as empresas usam para fazer transferências e pagamentos com dinheiro móvel. Começo ouvindo quem faz esses pagamentos e meço o que muda no dia a dia dessas pessoas.',
+    'Je peux aider les entreprises de votre portefeuille à comprendre ce qui bloque leurs clients entre l’ouverture du compte et le premier paiement. Au Bénin et au Togo, mon analyse a permis aux développeurs de corriger des erreurs de routage qui envoyaient les paiements au mauvais opérateur.',
+    'I can help the companies you back find out why some customers open an account but never make their first payment. In Benin and Togo, I helped engineers fix a routing problem that sent payments to the wrong mobile network.',
+    'Puedo ayudar a las empresas de tu cartera a entender por qué algunos clientes abren una cuenta pero nunca hacen su primer pago. En Benín y Togo, mi análisis ayudó a los desarrolladores a corregir un error que enviaba los pagos al operador equivocado.',
+    'Posso ajudar as empresas do seu portfólio a entender por que alguns clientes abrem uma conta, mas nunca fazem o primeiro pagamento. No Benim e no Togo, minha análise ajudou os desenvolvedores a corrigir um erro que enviava pagamentos à operadora errada.',
   ),
   summary: t(
     'Depuis 2023, je travaille sur les paiements B2B en Afrique de l’Ouest. Mon analyse de 54 préfixes sur 5 réseaux a aidé à corriger le routage au Bénin et au Togo. Sur l’un de ces marchés, notre équipe a ramené le délai médian de remboursement de 3 jours à 1 jour entre 2025 et les neuf premiers mois de 2026.',
@@ -21,11 +21,11 @@ export const profile = {
     'Desde 2023 trabajo en pagos B2B en África Occidental. Mi análisis de 54 prefijos de 5 redes ayudó a corregir el enrutamiento en Benín y Togo. En uno de esos mercados, redujimos la mediana del plazo de reembolso de 3 días a 1 día entre 2025 y los primeros nueve meses de 2026.',
     'Desde 2023, trabalho com pagamentos B2B na África Ocidental. Minha análise de 54 prefixos de 5 redes ajudou a corrigir o roteamento no Benim e no Togo. Em um desses mercados, reduzimos o prazo mediano de reembolso de 3 dias para 1 dia entre 2025 e os primeiros nove meses de 2026.',
   ),
-  goal: t(
-    'Je vise un poste en Product Ops dans une startup ou un venture studio. Au sein d’un fonds d’investissement ou de capital-risque, je souhaite aider les entreprises en portefeuille à suivre l’activation des comptes et à réduire les échecs de paiement.',
-    'I’m interested in Product Ops at a startup or venture studio, and in portfolio operations at an investment fund or venture capital firm. I’d work with founders to track account activation and reduce payment failures.',
-    'Busco un puesto de Product Ops en una startup o un venture studio. En un fondo de inversión o de capital riesgo, quiero ayudar a las empresas en cartera a medir la activación de cuentas y reducir los pagos fallidos.',
-    'Busco uma posição em Product Ops em uma startup ou um venture studio. Em um fundo de investimento ou uma gestora de venture capital, quero ajudar as empresas investidas a acompanhar a ativação de contas e reduzir as falhas nos pagamentos.',
+  portfolio: t(
+    'Je peux aider les fondateurs à repérer ce qui bloque le premier paiement. Pour vérifier l’effet d’un correctif, je comparerais la part des nouveaux clients qui réussissent ce paiement avant et après le changement.',
+    'I can help founders see where customers get stuck after signup. To check whether a fix works, I’d compare the percentage of new customers who make a first payment before and after the change.',
+    'Puedo ayudar a los fundadores a detectar qué impide el primer pago. Para evaluar una mejora, compararía el porcentaje de nuevos clientes que completan ese pago antes y después del cambio.',
+    'Posso ajudar os fundadores a descobrir o que impede o primeiro pagamento. Para avaliar uma correção, compararia o percentual de novos clientes que concluem esse pagamento antes e depois da mudança.',
   ),
   description: t(
     'En Product Ops, je pars des paiements qui échouent pour repérer les problèmes récurrents. Je travaille avec les développeurs, les opérateurs et la Finance pour les corriger et mesurer ce qui change pour les entreprises.',
@@ -50,39 +50,6 @@ export const profile = {
     'Disponível para trabalho remoto',
   ),
 }
-
-export const targetRoles = [
-  t(
-    'Product Operations Specialist',
-    'Product Operations Specialist',
-    'Especialista en operaciones de producto',
-    'Especialista em operações de produto',
-  ),
-  t(
-    'Payment Operations Specialist',
-    'Payment Operations Specialist',
-    'Especialista en operaciones de pago',
-    'Especialista em operações de pagamento',
-  ),
-  t(
-    'Product Operations Manager',
-    'Product Operations Manager',
-    'Gerente de operaciones de producto',
-    'Gerente de operações de produto',
-  ),
-  t(
-    'Portfolio Operations',
-    'Portfolio Operations',
-    'Operaciones en empresas de cartera',
-    'Operações em empresas investidas',
-  ),
-  t(
-    'Product Support Specialist',
-    'Product Support Specialist',
-    'Especialista en soporte de producto',
-    'Especialista em suporte de produto',
-  ),
-]
 
 export const experience = [
   {

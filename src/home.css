@@ -383,12 +383,6 @@
   padding-top: 24px;
   padding-bottom: 64px;
 }
-.role-list {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 18px;
-  row-gap: 6px;
-}
 .contact-info .meta {
   margin-top: 6px;
 }
@@ -634,10 +628,6 @@
   }
   #contact {
     padding-bottom: 32px;
-  }
-  .role-list {
-    flex-direction: column;
-    gap: 4px;
   }
   .contact-actions .pill {
     font-size: 14px;
