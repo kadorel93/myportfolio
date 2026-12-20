@@ -23,6 +23,8 @@
   }
   .home .hero { padding: 0; }
   .home .portrait { position: absolute; width: 28%; height: 100%; transform: none !important; }
+  .home .portrait img { transform: none !important; }
+  .home .cotonou { display: none; }
   .home .hero-inner { padding: 0; }
   .home .hero-text { width: 69%; gap: 2mm; }
   .hero .status { font-size: 10pt; }

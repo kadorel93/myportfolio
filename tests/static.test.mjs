@@ -16,6 +16,22 @@ for (const [fr, en] of Object.entries(routes)) {
       assert.ok(html.includes('href="mailto:'))
       assert.ok(html.includes(lang === 'fr' ? 'Confidentialité' : 'Privacy'))
       if (fr !== '/') assert.ok(!html.includes('<main class="home"'))
+      if (fr === '/') {
+        const [intro, experience] = html.split('<section id="experience"')
+        assert.doesNotMatch(intro, /julaya/i)
+        assert.match(experience, /Julaya/)
+        assert.match(intro, /Cotonou/)
+        assert.match(intro, lang === 'fr' ? /télétravail/ : /remote roles/)
+        const tourism = lang === 'fr' ? 'https://benintourisme.bj/' : 'https://benintourisme.bj/en/'
+        assert.ok(intro.includes('href="' + tourism + '"'))
+        const example = lang === 'fr' ? '/work/validation-recus' : routes['/work/validation-recus']
+        assert.ok(html.includes('href="' + example + '#spec"'))
+        assert.doesNotMatch(html, /<time dateTime=|class="weather"/)
+      }
+      if (fr === '/cv') {
+        assert.match(html, /class="resume-mobility">Cotonou/)
+        assert.doesNotMatch(html.split('class="resume-row"')[0], /julaya/i)
+      }
     })
   }
 }

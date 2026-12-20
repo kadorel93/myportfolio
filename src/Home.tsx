@@ -11,7 +11,7 @@ import {
   migration,
   callCosts,
 } from './projects'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   profile,
@@ -25,6 +25,7 @@ import {
 } from './data'
 import { AvailabilityDot, openContact } from './Nav'
 import { DashboardPreview } from './DashboardPreview'
+import { CotonouCaption, Time } from './Cotonou'
 import { printResume } from './Resume'
 import './home.css'
 
@@ -34,21 +35,6 @@ const appear = {
   viewport: { once: true, amount: 0.1 },
   transition: { type: 'spring', bounce: 0, duration: 0.5 },
 } as const
-
-const clock = new Intl.DateTimeFormat(t('fr', 'en'), {
-  hourCycle: 'h23',
-  timeZone: 'Etc/GMT-1',
-  hour: '2-digit',
-  minute: '2-digit',
-})
-function Time() {
-  const [time, setTime] = useState(() => clock.format())
-  useEffect(() => {
-    const tick = setInterval(() => setTime(clock.format()), 10000)
-    return () => clearInterval(tick)
-  }, [])
-  return <span className="local-time">{time} UTC+1</span>
-}
 
 function LinkedIn() {
   return (
@@ -102,14 +88,16 @@ function Hero() {
   const reduced = useReducedMotion()
   return (
     <section className="hero relative overflow-clip">
-      <motion.div className="portrait" style={{ y: reduced ? 0 : parallax }}>
-        <img
+      <figure className="portrait">
+        <motion.img
+          style={{ y: reduced ? 0 : parallax }}
           className="size-full object-cover object-top"
           fetchPriority="high"
           src={profile.photo}
           alt={profile.name}
         />
-      </motion.div>
+        <CotonouCaption />
+      </figure>
       <div className="hero-inner frame">
         <div className="hero-text flex flex-col items-start gap-[20px]">
           <motion.p {...appear} className="profession" lang="en">
@@ -141,13 +129,7 @@ function Hero() {
           </h1>
           <motion.p {...appear} className="status flex items-center gap-[8px]">
             <AvailabilityDot />
-            <span>
-              {profile.availability}
-              <span className="muted">
-                {' '}
-                · <Time />
-              </span>
-            </span>
+            <span>{profile.availability}</span>
           </motion.p>
           <motion.p {...appear} className="intro">
             {profile.intro}
@@ -174,6 +156,7 @@ function Hero() {
 const highlights = [
   {
     project: flagship,
+    skill: t('Diagnostic technique', 'Troubleshooting'),
     title: t('Routage Mobile Money', 'Mobile money routing'),
     result: flagship.metric,
     summary: t(
@@ -183,6 +166,7 @@ const highlights = [
   },
   {
     project: refundsCase,
+    skill: t('Suivi opérationnel', 'Operations'),
     title: t('Réduire les délais de remboursement', 'Reducing refund times'),
     result: t('3 j → 1 j', '3 days → 1 day'),
     summary: t(
@@ -192,6 +176,7 @@ const highlights = [
   },
   {
     project: pricingCase,
+    skill: t('Analyse tarifaire', 'Pricing analysis'),
     title: t('Revoir les tarifs des virements sortants', 'Revising outgoing transfer fees'),
     result: pricingCase.metric,
     summary: t(
@@ -201,6 +186,7 @@ const highlights = [
   },
   {
     project: sigmaCase,
+    skill: t('Analyse fonctionnelle', 'Functional analysis'),
     title: t('SIGMA · Suivi des microcrédits', 'SIGMA · Microloan tracking'),
     result: sigmaCase.metric,
     summary: t(
@@ -210,7 +196,7 @@ const highlights = [
   },
 ]
 
-function Card({ project, title, result, summary }: (typeof highlights)[number]) {
+function Card({ project, skill, title, result, summary }: (typeof highlights)[number]) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1])
@@ -238,7 +224,7 @@ function Card({ project, title, result, summary }: (typeof highlights)[number]) 
         </motion.div>
       </div>
       <p className="meta">
-        {project.year} · {project.company}
+        {skill} · {project.year}
       </p>
       <h3>{title}</h3>
       <p>
@@ -329,7 +315,7 @@ function Entry({
       <div className="entry-meta">
         <span className="org-mark" data-logo={item.logo} aria-hidden="true">
           {item.logo ? (
-            <img src={`/organisations/${item.logo}`} width="40" height="40" alt="" />
+            <img src={`/organisations/${item.logo}`} loading="lazy" width="40" height="40" alt="" />
           ) : (
             <svg
               width="23"
@@ -348,6 +334,7 @@ function Entry({
           {'partnerLogo' in item && item.partnerLogo && (
             <img
               className="org-partner"
+              loading="lazy"
               src={`/organisations/${item.partnerLogo}`}
               width="18"
               height="18"
@@ -489,9 +476,18 @@ function SkillsAndContact() {
         </div>
         <div className="ruled index-grid" id="contact">
           <motion.h2 {...appear}>
-            {t('Parlons de vos enjeux de paiement.', 'Let’s talk about your payment challenges.')}
+            {t('Travailler ensemble à distance', 'Working together remotely')}
           </motion.h2>
           <div className="flex flex-col gap-[24px]">
+            <motion.p {...appear} className="body-copy remote-work">
+              {t(
+                'Je décris dans Jira le problème, le résultat attendu et les tests à effectuer. Même avec le décalage horaire, l’équipe peut avancer sans attendre une réunion.',
+                'I document the issue, expected behaviour and test cases in Jira. Teammates in other time zones can pick up the work without waiting for a meeting.',
+              )}
+              <a href={localize(receipt.href + '#spec')}>
+                {t('Voir un exemple sur les reçus de paiement', 'See a payment receipt example')}
+              </a>
+            </motion.p>
             <motion.div {...appear} className="contact-row flex justify-between items-center">
               <div className="contact-info">
                 <Links />

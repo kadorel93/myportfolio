@@ -115,6 +115,94 @@
   inset: 0 0 0 auto;
   width: 46%;
   height: 100%;
+  overflow: hidden;
+}
+.cotonou,
+.local-info,
+.cotonou a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.cotonou {
+  position: absolute;
+  inset: auto 0 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: white;
+  background: linear-gradient(transparent, rgb(0 0 0 / 68%) 76%);
+  padding: 64px clamp(18px, 2.4vw, 36px) 18px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cotonou a {
+  min-height: 36px;
+}
+.cotonou a:focus-visible {
+  outline-color: white;
+}
+.cotonou .weather {
+  gap: 5px;
+  margin-left: 6px;
+}
+.cotonou .discover,
+.cotonou .weather:hover,
+.remote-work a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 4px;
+}
+.cotonou a:hover,
+.remote-work a:hover {
+  text-decoration-color: currentColor;
+}
+.benin-flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 1px;
+  background: linear-gradient(to right, #008751 40%, transparent 40%),
+    linear-gradient(#fcd116 50%, #e8112d 50%);
+}
+.remote-work {
+  max-width: 68ch;
+}
+.remote-work a {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--accent);
+}
+@media (810px <= width < 1000px), (width < 480px) {
+  .cotonou {
+    font-size: 13px;
+    padding: 44px 18px 8px;
+  }
+  .cotonou .utc-offset {
+    display: none;
+  }
+  .cotonou .weather {
+    margin-left: 2px;
+  }
+  .local-info {
+    gap: 6px;
+  }
+}
+@media (width < 360px) {
+  .cotonou {
+    font-size: 12.5px;
+    padding-inline: 10px;
+    column-gap: 4px;
+  }
+  .cotonou .weather {
+    gap: 3px;
+  }
+  .cotonou .discover {
+    gap: 5px;
+  }
+  .local-info {
+    gap: 4px;
+  }
 }
 
 .hero {
@@ -447,7 +535,7 @@
     --col: 224px;
   }
 }
-@media (width >= 810px) and (height < 830px) {
+@media (width >= 810px) and (height < 880px) {
   .hero {
     padding-block: 32px 56px;
   }
@@ -456,6 +544,14 @@
   }
   .hero-actions {
     margin-top: 8px;
+  }
+}
+@media (width >= 810px) and (height < 780px) {
+  .hero {
+    padding-block: 28px 32px;
+  }
+  .hero h1 {
+    font-size: min(var(--name), 18svh);
   }
 }
 @media (width < 940px) {
@@ -486,6 +582,8 @@
     position: relative;
     width: 100%;
     height: clamp(min(65vw, 460px), 43svh, 460px);
+  }
+  .portrait img {
     transform: none !important;
   }
   .hero .socials a {

@@ -25,6 +25,13 @@ const policies = [
     ),
   },
   {
+    heading: t('Météo à Cotonou', 'Weather in Cotonou'),
+    text: t(
+      'Pour afficher la météo, votre navigateur contacte Open-Meteo avec les coordonnées fixes de Cotonou. Open-Meteo reçoit votre adresse IP. Le site ne demande pas votre position.',
+      'To display the weather, your browser contacts Open-Meteo using fixed coordinates for Cotonou. Open-Meteo receives your IP address. This site does not request your location.',
+    ),
+  },
+  {
     heading: t('Mesure d’audience', 'Analytics'),
     text: t(
       'ChatGPT Sites héberge ce portfolio et comptabilise automatiquement les visiteurs uniques et les pages vues. Je peux consulter ces statistiques dans mon tableau de bord. Je n’ai ajouté aucun traceur publicitaire.',

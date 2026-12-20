@@ -7,23 +7,23 @@ export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: title.split(' — ')[1],
   intro: t(
-    'Chez Julaya, je pilote le support B2B au Bénin et au Togo. J’analyse les échecs de paiement Mobile Money et je coordonne les correctifs avec les développeurs.',
-    'I lead B2B support at Julaya in Benin and Togo. I investigate failed mobile money payments and work with engineers to fix the underlying issues.',
+    'Je pilote le support B2B au Bénin et au Togo. Quand un paiement échoue, j’en cherche la cause et je coordonne le correctif avec les développeurs.',
+    'I lead B2B support in Benin and Togo. When a payment fails, I trace the cause and work with engineers to fix it.',
   ),
   summary: t(
-    'Je pilote le support B2B de Julaya sur deux marchés. J’analyse les échecs de paiement et coordonne les correctifs avec les développeurs.',
-    'Lead B2B support across two markets at Julaya. Investigate failed payments and coordinate fixes with engineers and payment providers.',
+    'Je pilote le support B2B au Bénin et au Togo. J’analyse les échecs de paiement, documente les incidents dans Jira et coordonne les correctifs avec les développeurs.',
+    'I lead B2B support in Benin and Togo. I investigate payment failures, document issues in Jira and work with engineers and payment providers to resolve them.',
   ),
   signature: t(
     'Je transforme les problèmes rencontrés sur le terrain en améliorations concrètes pour les produits financiers.',
     'I turn the problems customers encounter into practical improvements to financial products.',
   ),
-  mobility: t("Ouvert au télétravail à l'international", 'Open to remote roles worldwide'),
+  mobility: t('Cotonou, Bénin · Télétravail', 'Cotonou, Benin · Remote'),
   email: 'mrkpatinde@gmail.com',
   linkedin: 'https://www.linkedin.com/in/adonis-kpatinde',
   photo: '/ma-photo.jpg',
   pdf: t('/cv/Adonis-Kpatinde-CV.pdf', '/en/cv/Adonis-Kpatinde-CV-EN.pdf'),
-  availability: t('Ouvert aux opportunités', 'Open to opportunities'),
+  availability: t('Ouvert au télétravail à l’international', 'Open to remote roles worldwide'),
 }
 
 export const targetRoles = [
