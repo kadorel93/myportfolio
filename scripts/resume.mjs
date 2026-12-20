@@ -9,7 +9,7 @@ let browser
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   const files = []
-  for (const path of ['/cv/', '/en/cv/']) {
+  for (const path of ['/cv/', '/en/cv/', '/es/cv/', '/pt/cv/']) {
     const page = await browser.newPage({
       baseURL,
       reducedMotion: 'reduce',

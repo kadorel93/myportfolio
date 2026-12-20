@@ -1,0 +1,159 @@
+<svg lang="pt" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+<title>Teste do simulador de tarifas do PI-SPI</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#ffe2b7"/>
+<stop offset="1" stop-color="#ef7435"/>
+</linearGradient>
+<linearGradient id="sheen" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#f5f8fb"/>
+</linearGradient>
+<radialGradient id="light" cx=".9" cy=".15" r=".88">
+<stop stop-color="#fff5d3" stop-opacity=".94"/>
+<stop offset="1" stop-color="#fff5d3" stop-opacity="0"/>
+</radialGradient>
+<filter id="lift" x="-60%" width="220%" y="-60%" height="240%">
+<feDropShadow dx="0" dy="20" stdDeviation="21" flood-color="#722a07" flood-opacity=".26"/>
+<feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#722a07" flood-opacity=".1"/>
+</filter>
+<filter id="soft" x="-60%" width="220%" y="-70%" height="260%">
+<feDropShadow dx="0" dy="13" stdDeviation="15" flood-color="#722a07" flood-opacity=".19"/>
+<feDropShadow dx="0" dy="1.3" stdDeviation="1.5" flood-color="#722a07" flood-opacity=".14"/>
+</filter>
+<pattern id="hatch" width="12" height="12" patternTransform="rotate(36)" patternUnits="userSpaceOnUse">
+<rect width="12" height="12" fill="#e4eeeb"/>
+<rect width="4" height="12" fill="#c2d5d0"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="800" height="600" rx="0" fill="url(#bg)" />
+<rect x="0" y="0" width="800" height="600" rx="0" fill="url(#light)" />
+<g opacity="0.28" transform="translate(36 -190) rotate(32)">
+<defs>
+<ellipse id="orbit197" rx="197" ry="132" fill="none" stroke="white" stroke-width="1.4"/>
+</defs>
+<use href="#orbit197" transform="scale(1 1)"/>
+<use href="#orbit197" transform="scale(1.069 1.069)"/>
+<use href="#orbit197" transform="scale(1.138 1.138)"/>
+<use href="#orbit197" transform="scale(1.207 1.207)"/>
+<use href="#orbit197" transform="scale(1.276 1.276)"/>
+<use href="#orbit197" transform="scale(1.345 1.345)"/>
+<use href="#orbit197" transform="scale(1.4140000000000001 1.4140000000000001)"/>
+<use href="#orbit197" transform="scale(1.483 1.483)"/>
+<use href="#orbit197" transform="scale(1.552 1.552)"/>
+<use href="#orbit197" transform="scale(1.621 1.621)"/>
+<use href="#orbit197" transform="scale(1.69 1.69)"/>
+<use href="#orbit197" transform="scale(1.7590000000000001 1.7590000000000001)"/>
+<use href="#orbit197" transform="scale(1.828 1.828)"/>
+<use href="#orbit197" transform="scale(1.897 1.897)"/>
+<use href="#orbit197" transform="scale(1.9660000000000002 1.9660000000000002)"/>
+<use href="#orbit197" transform="scale(2.035 2.035)"/>
+<use href="#orbit197" transform="scale(2.104 2.104)"/>
+<use href="#orbit197" transform="scale(2.173 2.173)"/>
+<use href="#orbit197" transform="scale(2.242 2.242)"/>
+<use href="#orbit197" transform="scale(2.311 2.311)"/>
+<use href="#orbit197" transform="scale(2.38 2.38)"/>
+<use href="#orbit197" transform="scale(2.449 2.449)"/>
+<use href="#orbit197" transform="scale(2.5180000000000002 2.5180000000000002)"/>
+<use href="#orbit197" transform="scale(2.587 2.587)"/>
+<use href="#orbit197" transform="scale(2.656 2.656)"/>
+<use href="#orbit197" transform="scale(2.725 2.725)"/>
+<use href="#orbit197" transform="scale(2.794 2.794)"/>
+<use href="#orbit197" transform="scale(2.8630000000000004 2.8630000000000004)"/>
+<use href="#orbit197" transform="scale(2.9320000000000004 2.9320000000000004)"/>
+<use href="#orbit197" transform="scale(3.0010000000000003 3.0010000000000003)"/>
+<use href="#orbit197" transform="scale(3.0700000000000003 3.0700000000000003)"/>
+<use href="#orbit197" transform="scale(3.1390000000000002 3.1390000000000002)"/>
+<use href="#orbit197" transform="scale(3.208 3.208)"/>
+<use href="#orbit197" transform="scale(3.277 3.277)"/>
+<use href="#orbit197" transform="scale(3.346 3.346)"/>
+<use href="#orbit197" transform="scale(3.415 3.415)"/>
+<use href="#orbit197" transform="scale(3.484 3.484)"/>
+<use href="#orbit197" transform="scale(3.5530000000000004 3.5530000000000004)"/>
+<use href="#orbit197" transform="scale(3.6220000000000003 3.6220000000000003)"/>
+<use href="#orbit197" transform="scale(3.6910000000000003 3.6910000000000003)"/>
+<use href="#orbit197" transform="scale(3.7600000000000002 3.7600000000000002)"/>
+<use href="#orbit197" transform="scale(3.829 3.829)"/>
+<use href="#orbit197" transform="scale(3.898 3.898)"/>
+<use href="#orbit197" transform="scale(3.967 3.967)"/>
+</g>
+<defs>
+<linearGradient id="orange" x2="0" y2="1">
+<stop stop-color="#ffa95c"/>
+<stop offset="1" stop-color="#ed5610"/>
+</linearGradient>
+</defs>
+<g filter="url(#soft)">
+<rect x="71" y="94" width="550" height="395" rx="26" fill="#fffefa" />
+<circle cx="113" cy="131" r="6" fill="#ec925c" />
+<circle cx="135" cy="131" r="6" fill="#f1bb72" />
+<circle cx="157" cy="131" r="6" fill="#ffd9a4" />
+<path d="M72 165h547" stroke="#f1e8e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="114" y="231" fill="#392c26" font-size="36" font-weight="700" text-anchor="start" letter-spacing="-0.85" >Simulador PI-SPI</text>
+<text x="114" y="286" fill="#6c5d50" font-size="26" font-weight="500" text-anchor="start" letter-spacing="-0.24" >Período de cálculo</text>
+<rect x="114" y="307" width="311" height="68" rx="13" fill="#fffefa" stroke="#ded6cf" stroke-width="2"/>
+<text x="138" y="350" fill="#463c34" font-size="26" font-weight="600" text-anchor="start" letter-spacing="-0.24" >Anual</text>
+<path d="M380 337l9 9 9-9" stroke="#5b493d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<rect x="114" y="400" width="311" height="58" rx="12" fill="#ffebd9" />
+<path d="M143 415L128 441h30z M143 424v6m0 6v.2" stroke="#c95113" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="175" y="437" fill="#963807" font-size="26" font-weight="700" text-anchor="start" letter-spacing="-0.24" >Divergência</text>
+</g>
+<g filter="url(#lift)">
+<g transform="rotate(9 590 310)">
+<rect x="474" y="148" width="239" height="362" rx="30" fill="#803314" />
+<rect x="475" y="141" width="238" height="365" rx="29" fill="#dd6925" />
+<rect x="474" y="136" width="239" height="363" rx="30" fill="url(#orange)" stroke="#ffbb86" stroke-width="2.5"/>
+<rect x="495" y="159" width="197" height="72" rx="13" fill="#c64610" />
+<rect x="495" y="162" width="197" height="72" rx="13" fill="#402317" />
+<text x="675" y="216" fill="#fff7ec" font-size="52" font-weight="500" text-anchor="end" letter-spacing="-0.85" font-family="monospace">0</text>
+<rect x="495" y="259" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="495" y="254" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="516" y="284" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >7</text>
+<rect x="546" y="259" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="546" y="254" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="567" y="284" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >8</text>
+<rect x="597" y="259" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="597" y="254" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="618" y="284" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >9</text>
+<rect x="648" y="259" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="648" y="254" width="43" height="43" rx="12" fill="#ffd1a2" />
+<text x="669" y="284" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >÷</text>
+<rect x="495" y="315" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="495" y="310" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="516" y="340" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >4</text>
+<rect x="546" y="315" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="546" y="310" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="567" y="340" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >5</text>
+<rect x="597" y="315" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="597" y="310" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="618" y="340" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >6</text>
+<rect x="648" y="315" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="648" y="310" width="43" height="43" rx="12" fill="#ffd1a2" />
+<text x="669" y="340" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >×</text>
+<rect x="495" y="371" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="495" y="366" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="516" y="396" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >1</text>
+<rect x="546" y="371" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="546" y="366" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="567" y="396" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >2</text>
+<rect x="597" y="371" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="597" y="366" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="618" y="396" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >3</text>
+<rect x="648" y="371" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="648" y="366" width="43" height="43" rx="12" fill="#ffd1a2" />
+<text x="669" y="396" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >−</text>
+<rect x="495" y="427" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="495" y="422" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="516" y="452" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >0</text>
+<rect x="546" y="427" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="546" y="422" width="43" height="43" rx="12" fill="#fff8ed" />
+<text x="567" y="452" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >,</text>
+<rect x="597" y="427" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="597" y="422" width="43" height="43" rx="12" fill="#42271f" />
+<text x="618" y="452" fill="#fff" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >=</text>
+<rect x="648" y="427" width="43" height="43" rx="12" fill="#b34811" />
+<rect x="648" y="422" width="43" height="43" rx="12" fill="#ffd1a2" />
+<text x="669" y="452" fill="#653115" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-0.24" >+</text>
+</g>
+</g>
+</svg>

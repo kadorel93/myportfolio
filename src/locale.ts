@@ -1,30 +1,40 @@
 import routes from './routes.json'
 
-// URLs determine the language, so links can be opened directly and shared.
+export const languages = ['fr', 'en', 'es', 'pt'] as const
+export type Language = (typeof languages)[number]
+
 const pathname = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'
-export const en = pathname === '/en' || pathname.startsWith('/en/')
-export const t = (fr: string, english: string) => (en ? english : fr)
-const pagePaths: Record<string, string> = routes
-const anchors: Record<string, string> = { outils: 'tools', formation: 'education', competences: 'skills' }
+export const lang: Language = languages.find((code) => pathname.split('/')[1] === code) ?? 'fr'
+export const t = (fr: string, en: string, es: string, pt: string) => ({ fr, en, es, pt })[lang]
 
-function untranslate(map: Record<string, string>, value: string) {
-  return Object.keys(map).find((key) => map[key] === value) ?? value
+// French paths and anchors are the internal keys, regardless of the active language.
+type PathMap = Record<string, Record<Exclude<Language, 'fr'>, string>>
+const pagePaths: PathMap = routes
+const anchors: PathMap = {
+  outils: { en: 'tools', es: 'herramientas', pt: 'ferramentas' },
+  formation: { en: 'education', es: 'formacion', pt: 'formacao' },
+  competences: { en: 'skills', es: 'competencias', pt: 'competencias' },
 }
-export const canonicalPath = en
-  ? untranslate(pagePaths, pathname === '/en' ? '/en/' : pathname)
-  : pathname
-export const illustration = (name: string) => '/details/' + (en ? 'en/' : '') + name + '.svg'
 
-export function localize(href: string, english = en) {
+function original(map: PathMap, value: string) {
+  if (lang === 'fr') return value
+  return Object.keys(map).find((key) => map[key][lang] === value) ?? value
+}
+
+export const canonicalPath = original(pagePaths, pathname === '/' + lang ? pathname + '/' : pathname)
+export const illustration = (name: string) =>
+  '/details/' + (lang === 'fr' ? '' : lang + '/') + name + '.svg'
+
+export function localize(href: string, target: Language = lang) {
+  if (target === 'fr') return href
   const [path, id] = href.split('#')
-  const route = english ? (pagePaths[path] ?? path) : path
-  const anchor = english ? (anchors[id] ?? id) : id
+  const route = pagePaths[path]?.[target] ?? path
+  const anchor = anchors[id]?.[target] ?? id
   return route + (anchor ? '#' + anchor : '')
 }
 
-export function languageHref(english: boolean, hash: string, query = location.search) {
-  const anchor = untranslate(anchors, hash.slice(1))
-  const target = localize(canonicalPath + (anchor ? '#' + anchor : ''), english)
-  const [path, id] = target.split('#')
+export function languageHref(target: Language, hash: string, query = location.search) {
+  const anchor = original(anchors, hash.slice(1))
+  const [path, id] = localize(canonicalPath + (anchor ? '#' + anchor : ''), target).split('#')
   return path + query + (id ? '#' + id : '')
 }

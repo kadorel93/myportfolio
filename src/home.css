@@ -9,8 +9,8 @@
   --text: 17px;
   --h2: 32px;
   --h3: 20px;
-  --name: min(162px, calc((54vw - 68px) / 4.15));
-  --intro: 26px;
+  --name: min(134px, calc((54vw - 68px) / 4.7));
+  --intro: 24px;
   font-size: 15px;
   line-height: 1.5em;
 }
@@ -206,20 +206,51 @@
 }
 
 .hero {
-  padding: 72px var(--gutter) 96px;
+  padding: 52px var(--gutter) 64px;
 }
 .profession {
-  font: 400 var(--label) / 1.3 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font: 600 20px / 1.3 var(--sans);
+  letter-spacing: -.025em;
+  color: var(--accent);
+}
+.payment-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 24px;
+}
+.payment-results a {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.payment-results strong {
+  font: 600 clamp(21px, 2vw, 30px) / 1.1 var(--sans);
+  letter-spacing: -.035em;
+}
+.payment-results span {
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: var(--secondary);
+  max-width: 29ch;
+}
+.payment-results a:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.payment-results a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .status {
   font-size: 15px;
   line-height: 1.5;
 }
 .hero-actions {
-  margin-top: 16px;
+  margin-top: 0;
 }
 .socials a {
   white-space: nowrap;
@@ -493,15 +524,15 @@
 @media (width < 1200px) {
   .home,
   .site-foot {
-    --name: min(111px, calc((54vw - 54px) / 4.15));
-    --intro: 23px;
+    --name: min(108px, calc((54vw - 54px) / 4.45));
+    --intro: 21px;
     --h2: 28px;
     --gutter: 32px;
     --col: 244px;
     --section-gap: 104px;
   }
   .hero {
-    padding-block: 56px 80px;
+    padding-block: 42px 54px;
   }
   .work-layout,
   .index-grid {
@@ -542,16 +573,14 @@
   .hero-text {
     gap: 14px;
   }
-  .hero-actions {
-    margin-top: 8px;
-  }
+  .hero-actions { margin-top: 0; }
 }
 @media (width >= 810px) and (height < 780px) {
   .hero {
-    padding-block: 28px 32px;
+    padding-block: 22px 26px;
   }
   .hero h1 {
-    font-size: min(var(--name), 18svh);
+    font-size: min(var(--name), 14.5svh);
   }
 }
 @media (width < 940px) {
@@ -564,7 +593,7 @@
   .home,
   .site-foot {
     --name: min(75px, calc((100vw - 40px) / 7.58));
-    --intro: 20px;
+    --intro: 18px;
     --h2: 24px;
     --h3: 18px;
     --label: 11px;
@@ -581,7 +610,7 @@
   .portrait {
     position: relative;
     width: 100%;
-    height: clamp(min(65vw, 460px), 43svh, 460px);
+    height: clamp(min(62vw, 440px), 36svh, 440px);
   }
   .portrait img {
     transform: none !important;
@@ -591,7 +620,16 @@
     margin-block: -10px;
   }
   .hero-inner {
-    padding: 24px var(--gutter) 0;
+    padding: 18px var(--gutter) 0;
+  }
+  .profession {
+    font-size: 16px;
+  }
+  .payment-results {
+    gap: 14px;
+  }
+  .payment-results a {
+    padding-top: 9px;
   }
   .hero-text {
     gap: 14px;
@@ -604,7 +642,7 @@
     min-height: 44px;
   }
   .hero-actions {
-    margin-top: 6px;
+    margin-top: 0;
   }
   .section-title {
     position: static;

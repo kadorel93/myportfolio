@@ -1,4 +1,4 @@
-// Render the bilingual link cards locally, using the exact photo, type and titles of the portfolio.
+// Render the localized link cards locally, using the exact photo, type and titles of the portfolio.
 import { chromium } from 'playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 

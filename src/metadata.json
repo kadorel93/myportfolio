@@ -1,12 +1,20 @@
 {
   "/": {
     "fr": [
-      "Adonis Kpatindé — Product Operations | Paiements & Expérience client",
-      "Adonis Kpatindé, Product & Payment Ops à Cotonou, au Bénin. Support B2B et résolution d’incidents de paiement en Afrique de l’Ouest. Ouvert au télétravail."
+      "Adonis Kpatindé — Product Operations | Paiements & Mobile Money",
+      "Product Ops à Cotonou. J’ai cartographié 54 préfixes sur 5 réseaux Mobile Money pour corriger le routage des paiements au Bénin et au Togo."
     ],
     "en": [
-      "Adonis Kpatindé — Product Operations | Payments & Customer Experience",
-      "Adonis Kpatindé, Product & Payment Ops in Cotonou, Benin. B2B support and payment operations in West Africa. Open to remote roles worldwide."
+      "Adonis Kpatindé — Product Operations | Payments & Mobile Money",
+      "Product Ops in Cotonou. I mapped 54 prefixes across 5 mobile money networks to help fix payment routing in Benin and Togo."
+    ],
+    "es": [
+      "Adonis Kpatindé — Product Operations | Pagos y dinero móvil",
+      "Product Ops en Cotonou. Identifiqué 54 prefijos de 5 redes de dinero móvil para corregir el enrutamiento de pagos en Benín y Togo."
+    ],
+    "pt": [
+      "Adonis Kpatindé — Product Operations | Pagamentos e dinheiro móvel",
+      "Product Ops em Cotonou. Mapeei 54 prefixos de 5 redes de dinheiro móvel para corrigir o roteamento de pagamentos no Benim e no Togo."
     ]
   },
   "/tableau-de-bord": {
@@ -17,16 +25,32 @@
     "en": [
       "Payments dashboard — Adonis Kpatindé",
       "Explore 28 days of simulated payments, compare success rates by market and network and decide which incident to investigate first."
+    ],
+    "es": [
+      "Panel de pagos | Adonis Kpatindé",
+      "Explora 28 días de datos ficticios, compara la tasa de éxito por mercado y red y elige qué incidente investigar primero."
+    ],
+    "pt": [
+      "Painel de pagamentos | Adonis Kpatindé",
+      "Explore 28 dias de dados fictícios, compare as taxas de sucesso por mercado e por rede e decida qual incidente investigar primeiro."
     ]
   },
   "/cv": {
     "fr": [
-      "Adonis Kpatindé — CV · Product Operations | Paiements & Expérience client",
+      "Adonis Kpatindé | CV · Product Ops & Paiements",
       "Mon CV sur une page A4, trois études de cas et un tableau de bord interactif sur les paiements avec des données fictives."
     ],
     "en": [
-      "Adonis Kpatindé | Resume",
+      "Adonis Kpatindé | Resume · Product Ops & Payments",
       "One-page resume with three case studies and an interactive payments dashboard using simulated data."
+    ],
+    "es": [
+      "CV · Product Ops y pagos | Adonis Kpatindé",
+      "Mi CV en una página A4, tres casos prácticos y un panel interactivo de pagos con datos ficticios."
+    ],
+    "pt": [
+      "Currículo · Product Ops e pagamentos | Adonis Kpatindé",
+      "Meu currículo em uma página A4, três estudos de caso e um painel interativo de pagamentos com dados fictícios."
     ]
   },
   "/privacy": {
@@ -37,6 +61,14 @@
     "en": [
       "Privacy — Adonis Kpatindé",
       "How this portfolio handles your messages and display preferences."
+    ],
+    "es": [
+      "Privacidad | Adonis Kpatindé",
+      "Cómo se tratan tus mensajes y preferencias de visualización en este sitio."
+    ],
+    "pt": [
+      "Privacidade | Adonis Kpatindé",
+      "Como este site trata suas mensagens e preferências de exibição."
     ]
   },
   "/work/routage-mobile-money": {
@@ -47,6 +79,14 @@
     "en": [
       "Fixing mobile money routing — Adonis Kpatindé",
       "I mapped 54 prefixes across 5 mobile money networks. Engineering rolled out routing fixes in two markets. Explore the case and try three sample scenarios."
+    ],
+    "es": [
+      "Corregir el enrutamiento de dinero móvil | Adonis Kpatindé",
+      "Identifiqué 54 prefijos de 5 redes de dinero móvil. El equipo técnico corrigió el enrutamiento en dos mercados. Prueba tres escenarios ficticios."
+    ],
+    "pt": [
+      "Corrigir o roteamento de dinheiro móvel | Adonis Kpatindé",
+      "Mapeei 54 prefixos de 5 redes de dinheiro móvel. A equipe técnica corrigiu o roteamento em dois mercados. Teste três cenários fictícios."
     ]
   },
   "/work/alias-pi-spi": {
@@ -57,6 +97,14 @@
     "en": [
       "Helping businesses use PI-SPI — Adonis Kpatindé",
       "Two tutorials to help businesses create and delete PI-SPI payment aliases."
+    ],
+    "es": [
+      "Ayudar a las empresas a usar PI-SPI | Adonis Kpatindé",
+      "Dos tutoriales para crear y eliminar alias de pago en PI-SPI."
+    ],
+    "pt": [
+      "Ajudar empresas a usar o PI-SPI | Adonis Kpatindé",
+      "Dois tutoriais para criar e excluir identificadores de pagamento no PI-SPI."
     ]
   },
   "/work/tarifs-virements": {
@@ -67,6 +115,14 @@
     "en": [
       "Revising outgoing transfer fees — Adonis Kpatindé",
       "I compared bank transfer and mobile money fees, proposed new rates in a contract amendment and adjusted charges from the agreed date."
+    ],
+    "es": [
+      "Revisar las comisiones por transferencias salientes | Adonis Kpatindé",
+      "Comparé las comisiones bancarias con las de dinero móvil, propuse nuevas tarifas y ajusté los cargos desde la fecha acordada."
+    ],
+    "pt": [
+      "Revisão das tarifas de transferências enviadas | Adonis Kpatindé",
+      "Comparei as tarifas bancárias com as de dinheiro móvel, propus novos valores e ajustei as cobranças a partir da data acordada."
     ]
   },
   "/work/processus-support": {
@@ -77,6 +133,14 @@
     "en": [
       "Preparing to switch support platforms — Adonis Kpatindé",
       "How I mapped support workflows to prepare for the move from HubSpot to Intercom."
+    ],
+    "es": [
+      "Preparar la migración del soporte | Adonis Kpatindé",
+      "Cómo documenté el proceso de atención al cliente para preparar la migración de HubSpot a Intercom."
+    ],
+    "pt": [
+      "Preparação da migração do suporte | Adonis Kpatindé",
+      "Como mapeei o atendimento ao cliente para preparar a migração do HubSpot para o Intercom."
     ]
   },
   "/work/couts-appels": {
@@ -87,6 +151,14 @@
     "en": [
       "Comparing support call costs — Adonis Kpatindé",
       "A common way to collect call data and a quarterly report to compare customer support costs across markets."
+    ],
+    "es": [
+      "Comparar el coste de las llamadas de soporte | Adonis Kpatindé",
+      "Un método común de recopilación de datos y un informe trimestral para comparar costes entre mercados."
+    ],
+    "pt": [
+      "Comparação dos custos das chamadas de suporte | Adonis Kpatindé",
+      "Um método comum de coleta de dados e um relatório trimestral para comparar os custos entre mercados."
     ]
   },
   "/work/remboursements": {
@@ -97,6 +169,14 @@
     "en": [
       "Tracking pending refunds — Adonis Kpatindé",
       "I followed up with payment providers and checked with Finance that customers had received their refunds."
+    ],
+    "es": [
+      "Seguimiento de reembolsos pendientes | Adonis Kpatindé",
+      "Hice el seguimiento con los operadores y confirmé con el equipo de finanzas que los clientes habían recibido sus reembolsos."
+    ],
+    "pt": [
+      "Acompanhamento de reembolsos pendentes | Adonis Kpatindé",
+      "Acompanhei os casos com as operadoras e confirmei com a equipe financeira que os clientes receberam os reembolsos."
     ]
   },
   "/work/simulateur-pi-spi": {
@@ -107,6 +187,14 @@
     "en": [
       "Testing the PI-SPI fee simulator — Adonis Kpatindé",
       "While testing the simulator across three markets, I spotted a discrepancy in one annual estimate and flagged it before the campaign."
+    ],
+    "es": [
+      "Pruebas del simulador de comisiones PI-SPI | Adonis Kpatindé",
+      "Al probar el simulador en tres mercados, detecté una diferencia en una proyección anual y la comuniqué antes de la campaña."
+    ],
+    "pt": [
+      "Testes do simulador de tarifas do PI-SPI | Adonis Kpatindé",
+      "Ao testar o simulador em três mercados, identifiquei uma divergência na projeção anual e comuniquei o problema antes da campanha."
     ]
   },
   "/work/validation-recus": {
@@ -117,6 +205,14 @@
     "en": [
       "Tracing payment approvals — Adonis Kpatindé",
       "I documented a signature mismatch in Jira. The fix lets users verify the date and time of each approval."
+    ],
+    "es": [
+      "Rastrear las aprobaciones de un pago | Adonis Kpatindé",
+      "Documenté una discrepancia en las firmas en Jira. La corrección permite verificar la fecha y la hora de cada aprobación."
+    ],
+    "pt": [
+      "Histórico de aprovações de um pagamento | Adonis Kpatindé",
+      "Registrei no Jira uma divergência nas assinaturas. A correção permite verificar a data e a hora de cada aprovação."
     ]
   },
   "/work/sigma": {
@@ -127,6 +223,14 @@
     "en": [
       "Writing specifications and testing SIGMA — Adonis Kpatindé",
       "At Advanced Digital Services, I wrote specifications for SIGMA, a microloan tracking platform, and tested changes with developers before release."
+    ],
+    "es": [
+      "Especificaciones y pruebas de SIGMA | Adonis Kpatindé",
+      "En Advanced Digital Services redacté las especificaciones de SIGMA, una plataforma de microcréditos, y probé los cambios con el equipo de desarrollo."
+    ],
+    "pt": [
+      "Especificações e testes do SIGMA | Adonis Kpatindé",
+      "Na Advanced Digital Services, escrevi as especificações do SIGMA, uma plataforma de microcrédito, e testei as alterações com a equipe de desenvolvimento."
     ]
   }
 }

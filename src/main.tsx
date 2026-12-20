@@ -1,4 +1,4 @@
-import { canonicalPath, t, en } from './locale'
+import { canonicalPath, lang } from './locale'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'motion/react'
 import './global.css'
@@ -8,11 +8,11 @@ import { Page } from './Page'
 import './print.css'
 
 const path = canonicalPath
-document.documentElement.lang = t('fr', 'en')
+document.documentElement.lang = lang
 if (import.meta.env.DEV) {
   import('./metadata.json').then(({ default: metadata }) => {
     const entry = metadata[path as keyof typeof metadata] ?? metadata['/']
-    const [title, summary] = en ? entry.en : entry.fr
+    const [title, summary] = entry[lang]
     if (path !== '/') document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', summary)
   })

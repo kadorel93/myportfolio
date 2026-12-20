@@ -1,0 +1,129 @@
+<svg lang="pt" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+<title>Prazo mediano de reembolso</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#044d45"/>
+<stop offset="1" stop-color="#099478"/>
+</linearGradient>
+<linearGradient id="sheen" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#f5f8fb"/>
+</linearGradient>
+<radialGradient id="light" cx=".9" cy=".15" r=".88">
+<stop stop-color="#8ce6c9" stop-opacity=".94"/>
+<stop offset="1" stop-color="#8ce6c9" stop-opacity="0"/>
+</radialGradient>
+<filter id="lift" x="-60%" width="220%" y="-60%" height="240%">
+<feDropShadow dx="0" dy="20" stdDeviation="21" flood-color="#003f32" flood-opacity=".26"/>
+<feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#003f32" flood-opacity=".1"/>
+</filter>
+<filter id="soft" x="-60%" width="220%" y="-70%" height="260%">
+<feDropShadow dx="0" dy="13" stdDeviation="15" flood-color="#003f32" flood-opacity=".19"/>
+<feDropShadow dx="0" dy="1.3" stdDeviation="1.5" flood-color="#003f32" flood-opacity=".14"/>
+</filter>
+<pattern id="hatch" width="12" height="12" patternTransform="rotate(36)" patternUnits="userSpaceOnUse">
+<rect width="12" height="12" fill="#e4eeeb"/>
+<rect width="4" height="12" fill="#c2d5d0"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="800" height="600" rx="0" fill="url(#bg)" />
+<rect x="0" y="0" width="800" height="600" rx="0" fill="url(#light)" />
+<g opacity="0.21" transform="translate(804 630) rotate(-41)">
+<defs>
+<ellipse id="orbit220" rx="220" ry="135" fill="none" stroke="white" stroke-width="1.4"/>
+</defs>
+<use href="#orbit220" transform="scale(1 1)"/>
+<use href="#orbit220" transform="scale(1.054 1.054)"/>
+<use href="#orbit220" transform="scale(1.108 1.108)"/>
+<use href="#orbit220" transform="scale(1.162 1.162)"/>
+<use href="#orbit220" transform="scale(1.216 1.216)"/>
+<use href="#orbit220" transform="scale(1.27 1.27)"/>
+<use href="#orbit220" transform="scale(1.324 1.324)"/>
+<use href="#orbit220" transform="scale(1.3780000000000001 1.3780000000000001)"/>
+<use href="#orbit220" transform="scale(1.432 1.432)"/>
+<use href="#orbit220" transform="scale(1.486 1.486)"/>
+<use href="#orbit220" transform="scale(1.54 1.54)"/>
+<use href="#orbit220" transform="scale(1.5939999999999999 1.5939999999999999)"/>
+<use href="#orbit220" transform="scale(1.6480000000000001 1.6480000000000001)"/>
+<use href="#orbit220" transform="scale(1.702 1.702)"/>
+<use href="#orbit220" transform="scale(1.756 1.756)"/>
+<use href="#orbit220" transform="scale(1.81 1.81)"/>
+<use href="#orbit220" transform="scale(1.8639999999999999 1.8639999999999999)"/>
+<use href="#orbit220" transform="scale(1.9180000000000001 1.9180000000000001)"/>
+<use href="#orbit220" transform="scale(1.972 1.972)"/>
+<use href="#orbit220" transform="scale(2.026 2.026)"/>
+<use href="#orbit220" transform="scale(2.08 2.08)"/>
+<use href="#orbit220" transform="scale(2.134 2.134)"/>
+<use href="#orbit220" transform="scale(2.1879999999999997 2.1879999999999997)"/>
+<use href="#orbit220" transform="scale(2.242 2.242)"/>
+<use href="#orbit220" transform="scale(2.2960000000000003 2.2960000000000003)"/>
+<use href="#orbit220" transform="scale(2.35 2.35)"/>
+<use href="#orbit220" transform="scale(2.404 2.404)"/>
+<use href="#orbit220" transform="scale(2.458 2.458)"/>
+<use href="#orbit220" transform="scale(2.512 2.512)"/>
+<use href="#orbit220" transform="scale(2.566 2.566)"/>
+<use href="#orbit220" transform="scale(2.62 2.62)"/>
+<use href="#orbit220" transform="scale(2.674 2.674)"/>
+<use href="#orbit220" transform="scale(2.7279999999999998 2.7279999999999998)"/>
+<use href="#orbit220" transform="scale(2.782 2.782)"/>
+<use href="#orbit220" transform="scale(2.8360000000000003 2.8360000000000003)"/>
+<use href="#orbit220" transform="scale(2.8899999999999997 2.8899999999999997)"/>
+<use href="#orbit220" transform="scale(2.944 2.944)"/>
+<use href="#orbit220" transform="scale(2.998 2.998)"/>
+<use href="#orbit220" transform="scale(3.052 3.052)"/>
+<use href="#orbit220" transform="scale(3.106 3.106)"/>
+<use href="#orbit220" transform="scale(3.16 3.16)"/>
+<use href="#orbit220" transform="scale(3.214 3.214)"/>
+<use href="#orbit220" transform="scale(3.268 3.268)"/>
+</g>
+<g opacity="0.12" transform="translate(-65 -126) rotate(-40)">
+<defs>
+<ellipse id="orbit211" rx="211" ry="112" fill="none" stroke="white" stroke-width="1.4"/>
+</defs>
+<use href="#orbit211" transform="scale(1 1)"/>
+<use href="#orbit211" transform="scale(1.068 1.068)"/>
+<use href="#orbit211" transform="scale(1.1360000000000001 1.1360000000000001)"/>
+<use href="#orbit211" transform="scale(1.204 1.204)"/>
+<use href="#orbit211" transform="scale(1.272 1.272)"/>
+<use href="#orbit211" transform="scale(1.34 1.34)"/>
+<use href="#orbit211" transform="scale(1.408 1.408)"/>
+<use href="#orbit211" transform="scale(1.476 1.476)"/>
+<use href="#orbit211" transform="scale(1.544 1.544)"/>
+<use href="#orbit211" transform="scale(1.612 1.612)"/>
+<use href="#orbit211" transform="scale(1.6800000000000002 1.6800000000000002)"/>
+<use href="#orbit211" transform="scale(1.748 1.748)"/>
+<use href="#orbit211" transform="scale(1.816 1.816)"/>
+<use href="#orbit211" transform="scale(1.8840000000000001 1.8840000000000001)"/>
+<use href="#orbit211" transform="scale(1.952 1.952)"/>
+<use href="#orbit211" transform="scale(2.02 2.02)"/>
+<use href="#orbit211" transform="scale(2.088 2.088)"/>
+<use href="#orbit211" transform="scale(2.156 2.156)"/>
+<use href="#orbit211" transform="scale(2.224 2.224)"/>
+<use href="#orbit211" transform="scale(2.292 2.292)"/>
+<use href="#orbit211" transform="scale(2.3600000000000003 2.3600000000000003)"/>
+<use href="#orbit211" transform="scale(2.428 2.428)"/>
+<use href="#orbit211" transform="scale(2.496 2.496)"/>
+<use href="#orbit211" transform="scale(2.564 2.564)"/>
+</g>
+<rect x="83" y="78" width="600" height="406" rx="26" fill="#fff" filter="url(#lift)"/>
+<rect x="118" y="112" width="51" height="51" rx="15" fill="#d9f4eb" />
+<path d="M132 137a12 12 0 1 0 4-8l-5 5m0-9v10h10m3-3v7l5 3" stroke="#007358" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="185" y="147" fill="#11202b" font-size="32" font-weight="700" text-anchor="start" letter-spacing="-0.85" >Reembolsos</text>
+<circle cx="605" cy="137" r="3.5" fill="#64756f" />
+<circle cx="619" cy="137" r="3.5" fill="#64756f" />
+<circle cx="633" cy="137" r="3.5" fill="#64756f" />
+<path d="M119 188h528" stroke="#e0e8e5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="119" y="233" fill="#465a69" font-size="26" font-weight="500" text-anchor="start" letter-spacing="-0.24" >Prazo mediano</text>
+<text x="122" y="286" fill="#11202b" font-size="26" font-weight="600" text-anchor="start" letter-spacing="-0.24" >2025</text>
+<rect x="120" y="305" width="389" height="32" rx="8" fill="url(#hatch)" />
+<text x="528" y="332" fill="#11202b" font-size="31" font-weight="700" text-anchor="start" letter-spacing="-0.85" >3 dias</text>
+<text x="122" y="390" fill="#11202b" font-size="26" font-weight="600" text-anchor="start" letter-spacing="-0.24" >Jan. – set. 2026</text>
+<rect x="120" y="409" width="129.67" height="32" rx="8" fill="#007358" />
+<text x="267" y="436" fill="#007358" font-size="31" font-weight="700" text-anchor="start" letter-spacing="-0.85" >1 dia</text>
+<g filter="url(#lift)">
+<rect x="414" y="418" width="315" height="101" rx="20" fill="#fafffd" />
+<circle cx="467" cy="469" r="27" fill="#007358" />
+<path d="M455 469 l7.699999999999999 7.699999999999999 l15.399999999999999 -15.95" stroke="#fff" stroke-width="3.74" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="512" y="478" fill="#074c3d" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.24" >Crédito validado</text>
+</g>
+</svg>

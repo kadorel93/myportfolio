@@ -11,7 +11,7 @@ const origin = new URL(process.env.SITE_URL || 'https://adoniskpatinde.com').ori
 const pageUrl = (path) => origin + path.replace(/\/$/, '') + '/'
 // A new image URL lets social clients refresh their thumbnail after a title change.
 const cards = {}
-for (const lang of ['fr', 'en']) {
+for (const lang of Object.keys(metadata['/'])) {
   const path = '/share/adonis-kpatinde-' + lang + '.jpg'
   const hash = createHash('sha256')
     .update(await readFile('dist' + path))
@@ -22,6 +22,8 @@ for (const lang of ['fr', 'en']) {
 const portrait = {
   fr: 'Portrait en noir et blanc',
   en: 'Black and white portrait',
+  es: 'Retrato en blanco y negro',
+  pt: 'Retrato em preto e branco',
 }
 const encode = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
@@ -36,11 +38,12 @@ await build({
   },
 })
 const entry = pathToFileURL('node_modules/.cache/static/page.mjs')
-for (const [fr, en] of Object.entries(routes)) {
-  for (const [lang, path] of [
-    ['fr', fr],
-    ['en', en],
-  ]) {
+for (const [fr, translations] of Object.entries(routes)) {
+  const pages = Object.entries({ fr, ...translations })
+  const alternates = pages.map(([code, route]) =>
+    `<link rel="alternate" hreflang="${code}" href="${pageUrl(route)}" />`
+  ).join('\n    ')
+  for (const [lang, path] of pages) {
     const folder = 'dist' + path.replace(/\/$/, '')
     const [title, description] = metadata[fr][lang].map(encode)
     // Link preview crawlers read the original HTML without running React.
@@ -48,8 +51,7 @@ for (const [fr, en] of Object.entries(routes)) {
     const image = cards[lang]
     const alt = encode(`${portrait[lang]} · ${metadata['/'][lang][0]}`)
     const head = `<link rel="canonical" href="${url}" />
-    <link rel="alternate" hreflang="fr" href="${pageUrl(fr)}" />
-    <link rel="alternate" hreflang="en" href="${pageUrl(en)}" />
+    ${alternates}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Adonis Kpatindé" />
     <meta property="og:url" content="${url}" />

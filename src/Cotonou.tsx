@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { t } from './locale'
+import { lang, t } from './locale'
 
-const clock = new Intl.DateTimeFormat(t('fr', 'en'), {
+const clock = new Intl.DateTimeFormat(lang, {
   timeZone: 'Africa/Porto-Novo',
   hourCycle: 'h23',
   hour: '2-digit',
@@ -48,14 +48,14 @@ function condition(code: number, day: boolean) {
 }
 
 const labels = {
-  sun: t('Ensoleillé', 'Sunny'),
-  moon: t('Ciel dégagé', 'Clear night'),
-  partial: t('Ciel peu nuageux', 'Partly cloudy'),
-  cloud: t('Ciel couvert', 'Overcast'),
-  fog: t('Brouillard', 'Fog'),
-  storm: t('Orage', 'Thunderstorm'),
-  rain: t('Pluie', 'Rain'),
-  temperature: t('Température', 'Temperature'),
+  sun: t('Ensoleillé', 'Sunny', 'Soleado', 'Ensolarado'),
+  moon: t('Ciel dégagé', 'Clear night', 'Noche despejada', 'Noite de céu limpo'),
+  partial: t('Ciel peu nuageux', 'Partly cloudy', 'Parcialmente nublado', 'Parcialmente nublado'),
+  cloud: t('Ciel couvert', 'Overcast', 'Cubierto', 'Céu encoberto'),
+  fog: t('Brouillard', 'Fog', 'Niebla', 'Neblina'),
+  storm: t('Orage', 'Thunderstorm', 'Tormenta', 'Trovoada'),
+  rain: t('Pluie', 'Rain', 'Lluvia', 'Chuva'),
+  temperature: t('Température', 'Temperature', 'Temperatura', 'Temperatura'),
 }
 type Observation = { degrees: number; sky: keyof typeof labels; day: boolean }
 
@@ -144,9 +144,9 @@ export function CotonouCaption() {
         <Weather />
       </span>
       <a className="discover" target="_blank" rel="noopener noreferrer"
-        href={t('https://benintourisme.bj/', 'https://benintourisme.bj/en/')}>
+        href={lang === 'fr' ? 'https://benintourisme.bj/' : `https://benintourisme.bj/${lang}/`}>
         <span className="benin-flag" aria-hidden="true" />
-        {t('Découvrir le Bénin', 'Discover Benin')}
+        {t('Découvrir le Bénin', 'Discover Benin', 'Descubre Benín', 'Conheça o Benim')}
       </a>
     </figcaption>
   )

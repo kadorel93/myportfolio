@@ -1,13 +1,13 @@
-import { t, en, localize, languageHref, canonicalPath } from './locale'
+import { t, lang, languages, localize, languageHref, canonicalPath } from './locale'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
 import './nav.css'
 
 const links = [
-  ['Portfolio', '/#work'],
-  [t('Mon CV', 'My Resume'), '/cv'],
-  ['Contact', '/#contact'],
+  [t('Portfolio', 'Portfolio', 'Portafolio', 'Portfólio'), '/#work'],
+  [t('Mon CV', 'My Resume', 'Mi CV', 'Currículo'), '/cv'],
+  [t('Contact', 'Contact', 'Contacto', 'Contato'), '/#contact'],
 ]
 
 function initialTheme() {
@@ -26,8 +26,13 @@ function ThemeButton() {
   const next = theme === 'light' ? 'dark' : 'light'
   const title =
     next === 'dark'
-      ? t('Passer au thème sombre', 'Switch to dark mode')
-      : t('Passer au thème clair', 'Switch to light mode')
+      ? t(
+        'Passer au thème sombre',
+        'Switch to dark mode',
+        'Activar el modo oscuro',
+        'Ativar modo escuro',
+      )
+      : t('Passer au thème clair', 'Switch to light mode', 'Activar el modo claro', 'Ativar modo claro')
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -54,6 +59,91 @@ function ThemeButton() {
 
 export function AvailabilityDot() {
   return <span className="availability-dot" aria-hidden="true" />
+}
+
+const languageNames = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
+
+function LanguageMenu({ hash, query, onOpen }: { hash: string; query: string; onOpen: () => void }) {
+  const menu = useRef<HTMLDetailsElement>(null)
+  const hoverOnly = useRef(false)
+  const label = t('Langue', 'Language', 'Idioma', 'Idioma')
+
+  useEffect(() => {
+    const node = menu.current!
+    const dismiss = (event: PointerEvent) => {
+      if (!node.contains(event.target as Node)) node.open = false
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !node.open) return
+      node.open = false
+      node.querySelector('summary')?.focus()
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [])
+
+  return (
+    <details
+      className="nav-language"
+      ref={menu}
+      onToggle={(event) => {
+        if (event.currentTarget.open) onOpen()
+        else hoverOnly.current = false
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+          event.currentTarget.open = false
+      }}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== 'mouse' || event.currentTarget.open) return
+        hoverOnly.current = true
+        event.currentTarget.open = true
+      }}
+      onPointerLeave={(event) => {
+        if (hoverOnly.current && !event.currentTarget.contains(document.activeElement))
+          event.currentTarget.open = false
+      }}
+      onKeyDown={(event) => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
+        event.preventDefault()
+        const node = event.currentTarget
+        node.open = true
+        hoverOnly.current = false
+        const links = Array.from(node.querySelectorAll('a'))
+        const index = links.findIndex((link) => link === document.activeElement)
+        const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? 0 : index) - 1
+        links[(next + links.length) % links.length].focus()
+      }}
+    >
+      <summary
+        aria-label={label + ' · ' + languageNames[lang]}
+        onClick={(event) => {
+          if (hoverOnly.current && menu.current?.open) event.preventDefault()
+          hoverOnly.current = false
+        }}
+      >
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+          strokeWidth="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" />
+          <path d="M3 12h18M12 2.8C6.9 8 6.9 16 12 21.2C17.1 16 17.1 8 12 2.8Z" />
+        </svg>
+      </summary>
+      <nav aria-label={label}>
+        {languages.map((code) => (
+          <a key={code} lang={code} hrefLang={code}
+            aria-current={lang === code ? 'page' : undefined}
+            href={languageHref(code, hash, query)}
+            onClick={() => { if (menu.current) menu.current.open = false }}>
+            {languageNames[code]}
+          </a>
+        ))}
+      </nav>
+    </details>
+  )
 }
 
 export function Header() {
@@ -146,30 +236,10 @@ export function Header() {
         <a className="nav-brand" onClick={() => setExpanded(false)} href={localize('/')}>
           {profile.name}
         </a>
-        <nav className="nav-links" aria-label={t('Navigation principale', 'Main navigation')}>
+        <nav className="nav-links" aria-label={t('Navigation principale', 'Main navigation', 'Navegación principal', 'Navegação principal')}>
           {items}
         </nav>
-        <nav className="nav-language" aria-label={t('Langue', 'Language')}>
-          <a
-            hrefLang="fr"
-            lang="fr"
-            aria-label="Français"
-            aria-current={!en ? 'true' : undefined}
-            href={languageHref(false, hash, query)}
-          >
-            FR
-          </a>
-          <span aria-hidden="true">/</span>
-          <a
-            hrefLang="en"
-            lang="en"
-            aria-label="English"
-            aria-current={en ? 'true' : undefined}
-            href={languageHref(true, hash, query)}
-          >
-            EN
-          </a>
-        </nav>
+        <LanguageMenu hash={hash} query={query} onOpen={() => setExpanded(false)} />
         <ThemeButton />
         <button
           ref={menuButton}
@@ -177,7 +247,7 @@ export function Header() {
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          aria-label={expanded ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')}
+          aria-label={expanded ? t('Fermer le menu', 'Close menu', 'Cerrar el menú', 'Fechar menu') : t('Ouvrir le menu', 'Open menu', 'Abrir el menú', 'Abrir menu')}
         >
           <svg
             width="20"
@@ -202,7 +272,7 @@ export function Header() {
       {expanded && (
         <motion.nav
           className="nav-drawer"
-          aria-label={t('Navigation principale', 'Main navigation')}
+          aria-label={t('Navigation principale', 'Main navigation', 'Navegación principal', 'Navegação principal')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
@@ -223,7 +293,7 @@ function draftMessage(event: FormEvent<HTMLFormElement>) {
   const data = new FormData(event.currentTarget)
   const sender = [data.get('name'), data.get('company'), data.get('email')].filter(Boolean).join('\r\n')
   const body = `${data.get('message')}\r\n\r\n${sender}`
-  window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(t('Message de ', 'Message from ') + data.get('name'))}&body=${encodeURIComponent(body)}`
+  window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(t('Message de ', 'Message from ', 'Mensaje de ', 'Mensagem de ') + data.get('name'))}&body=${encodeURIComponent(body)}`
 }
 
 function ContactDialog({ close }: { close: () => void }) {
@@ -232,9 +302,14 @@ function ContactDialog({ close }: { close: () => void }) {
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopyStatus(t('Adresse copiée.', 'Address copied.'))
+      setCopyStatus(t('Adresse copiée.', 'Address copied.', 'Dirección copiada.', 'Endereço copiado.'))
     } catch {
-      setCopyStatus(t('Sélectionnez et copiez l’adresse ci-dessus.', 'Select and copy the address above.'))
+      setCopyStatus(t(
+        'Sélectionnez et copiez l’adresse ci-dessus.',
+        'Select and copy the address above.',
+        'Selecciona y copia la dirección de arriba.',
+        'Selecione e copie o endereço acima.',
+      ))
     }
   }
   const reduceMotion = useReducedMotion()
@@ -269,9 +344,9 @@ function ContactDialog({ close }: { close: () => void }) {
     >
       <div className="message-panel">
         <div className="message-head">
-          <h3 id="message-title">{t('Écrire un message', 'Write a message')}</h3>
+          <h3 id="message-title">{t('Écrire un message', 'Write a message', 'Escribir un mensaje', 'Escrever uma mensagem')}</h3>
           <button type="button" onClick={close}>
-            {t('Fermer', 'Close')}
+            {t('Fermer', 'Close', 'Cerrar', 'Fechar')}
           </button>
         </div>
         <motion.p
@@ -283,54 +358,73 @@ function ContactDialog({ close }: { close: () => void }) {
           {t(
             'Votre messagerie s’ouvrira avec un brouillon. Vous pourrez le relire avant de l’envoyer.',
             'Your email app will open a draft. You can review it before sending.',
+            'Tu aplicación de correo abrirá un borrador que podrás revisar antes de enviarlo.',
+            'Seu aplicativo de e-mail abrirá um rascunho. Você poderá revisá-lo antes de enviar.',
           )}
         </motion.p>
         <div className="email-fallback">
-          <p>{t('Vous utilisez un webmail ?', 'Using webmail?')}</p>
+          <p>{t(
+            'Vous utilisez un webmail ?',
+            'Using webmail?',
+            '¿Usas el correo en el navegador?',
+            'Usa o e-mail no navegador?',
+          )}</p>
           <span>{profile.email}</span>{' '}
-          <button type="button" onClick={copyAddress}>{t('Copier l’adresse', 'Copy address')}</button>
+          <button type="button" onClick={copyAddress}>{t('Copier l’adresse', 'Copy address', 'Copiar dirección', 'Copiar endereço')}</button>
           <p role="status">{copyStatus}</p>
         </div>
         <form onSubmit={draftMessage}>
           <div className="message-row">
             <label>
-              {t('Nom', 'Name')}
+              {t('Nom', 'Name', 'Nombre', 'Nome')}
               <input type="text" name="name" autoComplete="name" required />
             </label>
             <label>
-              {t('Adresse e-mail', 'Email address')}
+              {t('Adresse e-mail', 'Email address', 'Correo electrónico', 'E-mail')}
               <input type="email" name="email" autoComplete="email" required />
             </label>
           </div>
           <label>
-            {t('Entreprise', 'Company')}
+            {t('Entreprise', 'Company', 'Empresa', 'Empresa')}
             <input
               type="text"
               name="company"
               autoComplete="organization"
-              placeholder={t('Facultatif', 'Optional')}
+              placeholder={t('Facultatif', 'Optional', 'Opcional', 'Opcional')}
             />
           </label>
           <label>
-            Message
+            {t('Message', 'Message', 'Mensaje', 'Mensagem')}
             <textarea
               name="message"
-              placeholder={t('De quoi souhaitez-vous discuter ?', 'What would you like to discuss?')}
+              placeholder={t(
+                'De quoi souhaitez-vous discuter ?',
+                'What would you like to discuss?',
+                '¿De qué te gustaría hablar?',
+                'Sobre o que você gostaria de conversar?',
+              )}
               required
             />
           </label>
           <p className="message-privacy">
-            {t('Consultez la', 'Read the')}{' '}
-            <a href={localize('/privacy')}>{t('politique de confidentialité', 'privacy policy')}</a>.
+            {t('Consultez la', 'Read the', 'Consulta la', 'Leia a')}{' '}
+            <a href={localize('/privacy')}>{t(
+              'politique de confidentialité',
+              'privacy policy',
+              'política de privacidad',
+              'política de privacidade',
+            )}</a>.
           </p>
           <p className="message-notice">
             {t(
               'Merci de ne pas inclure d’informations confidentielles.',
               'Please leave out any confidential information.',
+              'No incluyas información confidencial.',
+              'Evite incluir informações confidenciais.',
             )}
           </p>
           <motion.button type="submit" whileTap={{ scale: 0.98 }} className="message-send">
-            {t('Ouvrir ma messagerie', 'Open my email app')}
+            {t('Ouvrir ma messagerie', 'Open my email app', 'Abrir mi correo', 'Abrir meu e-mail')}
           </motion.button>
         </form>
       </div>

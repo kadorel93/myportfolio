@@ -1,11 +1,17 @@
 // Run after npm run build.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import routes from '../src/routes.json' with { type: 'json' }
 
-for (const [fr, en] of Object.entries(routes)) {
-  for (const [lang, path] of [['fr', fr], ['en', en]]) {
+const labels = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
+const privacy = { fr: 'Confidentialité', en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }
+const availability = { fr: 'télétravail', en: 'remote roles', es: 'en remoto', pt: 'trabalho remoto' }
+
+for (const [fr, translations] of Object.entries(routes)) {
+  const pages = { fr, ...translations }
+  for (const [lang, path] of Object.entries(pages)) {
+    const localized = (route) => lang === 'fr' ? route : routes[route][lang]
     test('Readable static page ' + path, async () => {
       const html = await readFile('dist' + path.replace(/\/$/, '') + '/index.html', 'utf8')
       assert.ok(html.includes('<html lang="' + lang + '"'))
@@ -14,23 +20,39 @@ for (const [fr, en] of Object.entries(routes)) {
       assert.ok(!html.includes('style="opacity:0;'))
       assert.ok(!html.includes('id="resume-print"'))
       assert.ok(html.includes('href="mailto:'))
-      assert.ok(html.includes(lang === 'fr' ? 'Confidentialité' : 'Privacy'))
+      assert.ok(html.includes(privacy[lang]))
+      const menu = html.split('<details class="nav-language">')[1].split('</details>')[0]
+      for (const [code, label] of Object.entries(labels)) {
+        const current = code === lang ? ' aria-current="page"' : ''
+        assert.ok(menu.includes('lang="' + code + '" hrefLang="' + code + '"' + current +
+          ' href="' + pages[code] + '">' + label + '</a>'))
+        assert.ok(html.includes('rel="alternate" hreflang="' + code + '"'))
+      }
+      for (const [, asset] of html.matchAll(/(?:href|src)="(\/[^"]+\.(?:jpg|svg|png|pdf|webp|xlsx|woff2))"/g))
+        await access('dist' + asset)
       if (fr !== '/') assert.ok(!html.includes('<main class="home"'))
       if (fr === '/') {
         const [intro, experience] = html.split('<section id="experience"')
         assert.doesNotMatch(intro, /julaya/i)
         assert.match(experience, /Julaya/)
         assert.match(intro, /Cotonou/)
-        assert.match(intro, lang === 'fr' ? /télétravail/ : /remote roles/)
-        const tourism = lang === 'fr' ? 'https://benintourisme.bj/' : 'https://benintourisme.bj/en/'
+        const hero = intro.split('<section id="work"')[0]
+        assert.match(hero, /Product Ops · /)
+        assert.doesNotMatch(hero, /support|soporte|suporte/i)
+        assert.ok(hero.includes(availability[lang]))
+        for (const result of ['/work/routage-mobile-money', '/work/remboursements']) {
+          assert.ok(hero.includes('href="' + localized(result) + '"'))
+        }
+        const tourism = 'https://benintourisme.bj' + path
         assert.ok(intro.includes('href="' + tourism + '"'))
-        const example = lang === 'fr' ? '/work/validation-recus' : routes['/work/validation-recus']
+        const example = localized('/work/validation-recus')
         assert.ok(html.includes('href="' + example + '#spec"'))
         assert.doesNotMatch(html, /<time dateTime=|class="weather"/)
       }
       if (fr === '/cv') {
         assert.match(html, /class="resume-mobility">Cotonou/)
-        assert.doesNotMatch(html.split('class="resume-row"')[0], /julaya/i)
+        assert.doesNotMatch(html.split('class="resume-row"')[0], /julaya|support|soporte|suporte/i)
+        assert.match(html, /class="resume-summary">[^<]*54 [^<]*5 [^<]*3 [^<]*1/)
       }
     })
   }
