@@ -597,6 +597,7 @@ function SkillsAndContact() {
                 <PdfLink />
               </div>
             </motion.div>
+            <motion.p {...appear} className="body-copy remote-work">{profile.goal}</motion.p>
             <motion.ul
               {...appear}
               className="role-list secondary"

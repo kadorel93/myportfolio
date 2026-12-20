@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { education, selectedExperience, afroRole, moovRole, profile, skills, languageSkills, tools } from './data'
-import { flagship, pricingCase, sigmaCase } from './projects'
+import { flagship, refundsCase, pricingCase, sigmaCase } from './projects'
 import './resume.css'
 
 // Make the case link work when the PDF is opened outside the browser.
@@ -25,10 +25,10 @@ type Role = {
 }
 
 const highlights = {
-  fr: /(54 préfixes|3 j à 1 j|13 tickets Jira|révision des tarifs de virement|PI-SPI sur 3 marchés|spécifications fonctionnelles de SIGMA)/g,
-  en: /(54 phone prefixes|3 days to 1 day|13 Jira tickets|review of bank transfer fees|PI-SPI fee simulator in 3 markets|functional specifications for SIGMA)/g,
-  es: /(54 prefijos|3 días a 1 día|13 incidencias en Jira|revisión de las comisiones por transferencia|PI-SPI en 3 mercados|especificaciones funcionales de SIGMA)/g,
-  pt: /(54 prefixos|3 dias para 1 dia|13 chamados no Jira|revisão das tarifas de transferência|PI-SPI em 3 mercados|especificações funcionais do SIGMA)/g,
+  fr: /(54 préfixes sur 5 réseaux|3 jours à 1 jour|MTN, Moov et Celtiis|de nouveaux taux|PI-SPI sur 3 marchés|SIGMA)/g,
+  en: /(54 phone prefixes across 5 networks|3 days to 1 day|MTN, Moov and Celtiis|new rates|PI-SPI fee simulator across 3 markets|SIGMA)/g,
+  es: /(54 prefijos de 5 redes|3 días a 1 día|MTN, Moov y Celtiis|nuevas tarifas|PI-SPI en 3 mercados|SIGMA)/g,
+  pt: /(54 prefixos de 5 redes|3 dias para 1 dia|MTN, a Moov e a Celtiis|novas taxas|PI-SPI em 3 mercados|SIGMA)/g,
 }
 
 function Highlight({ text }: { text: string }) {
@@ -76,7 +76,7 @@ function Paper() {
           </a>
           <span className="resume-mobility">{profile.mobility}</span>
         </div>
-        <p className="resume-summary">{profile.summary}</p>
+        <p className="resume-summary"><Highlight text={profile.summary} /></p>
         <div className="resume-contact resume-meta resume-cases">
           <span>{resultsLabel}</span>
           <a href={caseURL(flagship.href)}>
@@ -86,6 +86,9 @@ function Paper() {
               'Enrutamiento de dinero móvil',
               'Roteamento de dinheiro móvel',
             )}
+          </a>
+          <a href={caseURL(refundsCase.href)}>
+            {t('Remboursements', 'Refunds', 'Reembolsos', 'Reembolsos')}
           </a>
           <a href={caseURL(pricingCase.href)}>
             {t(
@@ -122,6 +125,18 @@ function Paper() {
           </strong> · {afroRole.company} (
           {afroRole.dates}) · {moovRole.company} ({moovRole.dates})
         </p>
+      </section>
+
+      <section className="resume-focus">
+        <h2>
+          {t(
+            'Objectif professionnel',
+            'Career focus',
+            'Objetivo profesional',
+            'Objetivo profissional',
+          )}
+        </h2>
+        <p className="resume-goal">{profile.goal}</p>
       </section>
 
       <section className="resume-demo">
@@ -165,7 +180,10 @@ function Paper() {
           )}
         </h2>
         {education.map((degree) => (
-          <RoleRow key={degree.title} role={degree} />
+          <RoleRow
+            key={degree.title}
+            role={{ ...degree, title: degree.shortTitle ?? degree.title }}
+          />
         ))}
       </section>
 
@@ -187,12 +205,6 @@ function Paper() {
           <strong>{languageSkills.title}</strong> · {languageSkills.text}
         </p>
       </section>
-
-      <blockquote className="resume-signature">
-        {t('« ', '“', '«', '“')}
-        {profile.signature}
-        {t(' »', '”', '»', '”')}
-      </blockquote>
     </article>
   )
 }
@@ -248,12 +260,7 @@ export function ResumePage() {
           <p className="resume-label">{t('CV', 'Resume', 'CV', 'Currículo')}</p>
           <div>
             <motion.p {...reveal} className="resume-description">
-              {t(
-                'Mon CV tient sur une page A4. Le PDF donne accès à mes résultats sur trois projets et à mon tableau de bord interactif sur les paiements.',
-                'My one-page resume links to my results on three projects and an interactive payment dashboard.',
-                'Mi CV de una página incluye enlaces a mis resultados en tres proyectos y a mi panel interactivo de pagos.',
-                'Meu currículo de uma página inclui links para meus resultados em três projetos e para o meu painel interativo de pagamentos.',
-              )}
+              {profile.description}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">
               <button type="button" onClick={printResume}>

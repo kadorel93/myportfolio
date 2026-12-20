@@ -99,7 +99,19 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.ok(html.includes('<span>' + results[lang] + '</span>'))
         assert.match(html, /class="resume-mobility">Cotonou/)
         assert.doesNotMatch(html.split('class="resume-row"')[0], /julaya|support|soporte|suporte/i)
-        assert.match(html, /class="resume-summary">[^<]*54 [^<]*5 [^<]*3 [^<]*1/)
+        const summary = html.split('class="resume-summary">')[1].split('</p>')[0]
+        assert.match(summary, /2023.*<strong>54 .+5 .+<strong>3 .+1 .+2025.*2026/)
+        assert.match(html, /class="resume-title">Product Ops.*B2B/)
+        const goal = html.split('class="resume-goal">')[1].split('</p>')[0]
+        assert.match(goal, /startup.*venture studio/i)
+        assert.match(goal, /investment fund|fonds d’investissement|fondo de inversión|fundo de investimento/)
+        assert.match(goal, /venture capital|capital-risque|capital riesgo/i)
+        const experience = html.split('class="resume-row"')[1].split('</ul>')[0]
+        assert.match(experience, /MTN.*Moov.*Celtiis/)
+        assert.doesNotMatch(experience, /venture capital|capital-risque|capital riesgo/i)
+        for (const project of ['routage-mobile-money', 'remboursements', 'tarifs-virements', 'sigma']) {
+          assert.ok(html.includes('href="' + fullUrl(localized('/work/' + project)) + '"'))
+        }
       }
     })
   }

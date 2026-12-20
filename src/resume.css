@@ -83,7 +83,7 @@
   width: 794px;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 38px 40px;
+  padding: 34px 40px;
   min-height: 1123px;
   background: var(--paper);
   color: var(--ink);
@@ -138,10 +138,10 @@
 }
 
 .resume-paper section {
-  padding-top: 16px;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .resume-paper section > h2 {
@@ -185,13 +185,6 @@
 .resume-row li + li {
   margin-top: 3px;
 }
-.resume-signature {
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 9px;
-  font-weight: 600;
-}
-
 .resume-row ul {
   margin-top: 4px;
   list-style: none;
@@ -360,7 +353,6 @@
   }
 }
 
-.resume-paper .resume-summary,
 .resume-paper .resume-expertise,
 .resume-paper .tool-names,
 .resume-paper h3:has(.resume-detail) {
