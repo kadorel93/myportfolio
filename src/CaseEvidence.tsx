@@ -292,7 +292,6 @@ export function RoutingDecision() {
               'Descargar el registro de incidentes',
               'Baixar a planilha de incidentes',
             )}{' '}
-            <span aria-hidden="true">↓</span>
           </a>
           <span className="details-meta">
             {t(
@@ -491,20 +490,7 @@ export function SupportMap() {
           'Ao receber uma solicitação, verificar se a conta está ativa. Se estiver, conferir o pagamento. Caso contrário, revisar a ativação.',
         )}
       >
-        <defs>
-          <marker
-            id="flow-arrow"
-            viewBox="0 0 8 8"
-            refX="7"
-            refY="4"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto"
-          >
-            <path fill="var(--secondary)" d="M0 0L8 4 0 8Z" />
-          </marker>
-        </defs>
-        <g fill="none" stroke="var(--secondary)" strokeWidth="1.4" markerEnd="url(#flow-arrow)">
+        <g fill="none" stroke="var(--secondary)" strokeWidth="1.4">
           <path d="M176 24V44" />
           <path d="M176 86V108" />
           <path d="M155 129H84V170" />

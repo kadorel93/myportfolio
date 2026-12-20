@@ -567,7 +567,12 @@ export const otherProjects = [
       'Preparar la migración de la plataforma de soporte',
       'Preparar a migração da plataforma de suporte',
     ),
-    metric: 'HubSpot → Intercom',
+    metric: t(
+      'De HubSpot à Intercom',
+      'From HubSpot to Intercom',
+      'De HubSpot a Intercom',
+      'Do HubSpot para o Intercom',
+    ),
     outcome: t(
       'cartographie du traitement des demandes',
       'support workflow mapping',

@@ -63,26 +63,6 @@ function useReveal() {
   }
 }
 
-function Arrow({ back = false }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.5"
-    >
-      <path
-        d={
-          back ? 'M20.25 12H10.5M10.5 5.25L3.75 12l6.75 6.75Z' : 'M3.75 12h9.75m0-6.75L20.25 12l-6.75 6.75Z'
-        }
-      />
-    </svg>
-  )
-}
-
 function CaseNote({ index }: { index: number }) {
   const item = work[index]
   const routing = item === flagship
@@ -123,7 +103,7 @@ function CaseNote({ index }: { index: number }) {
               'Test the effective date',
               'Probar la fecha de entrada en vigor',
               'Testar a data de início da vigência',
-            )} <span aria-hidden="true">↓</span>
+            )}
           </a>
         )}
         {sigma && (
@@ -133,7 +113,7 @@ function CaseNote({ index }: { index: number }) {
               'Explore test cases',
               'Ver los casos de prueba',
               'Ver os casos de teste',
-            )} <span aria-hidden="true">↓</span>
+            )}
           </a>
         )}
         {routing && (
@@ -143,7 +123,7 @@ function CaseNote({ index }: { index: number }) {
               'Try all three scenarios',
               'Probar los tres escenarios',
               'Testar os três cenários',
-            )} <span aria-hidden="true">↓</span>
+            )}
           </a>
         )}
       </aside>
@@ -270,12 +250,10 @@ function CaseNote({ index }: { index: number }) {
             <a key={entry.href} href={localize(entry.href)}>
               <span className="details-meta">{entry.year || entry.role}</span>
               <h3>{entry.title}</h3>
-              <Arrow />
             </a>
           ))}
         </motion.nav>
         <motion.a {...reveal} href={localize('/#work')} className="details-back">
-          <Arrow back />{' '}
           {t('Toutes les réalisations', 'All projects', 'Todos los proyectos', 'Todos os projetos')}
         </motion.a>
       </article>

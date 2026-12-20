@@ -21,6 +21,7 @@ for (const [fr, translations] of Object.entries(routes)) {
       assert.ok(!html.includes('id="resume-print"'))
       assert.ok(html.includes('href="mailto:'))
       assert.ok(html.includes(privacy[lang]))
+      assert.doesNotMatch(html, /[→←↗↘↑↓]|icons\/arrow\.svg|flow-arrow/)
       const menu = html.split('<details class="nav-language">')[1].split('</details>')[0]
       for (const [code, label] of Object.entries(labels)) {
         const current = code === lang ? ' aria-current="page"' : ''
@@ -38,6 +39,7 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.match(intro, /Cotonou/)
         const hero = intro.split('<section id="work"')[0]
         assert.match(hero, /Product Ops · /)
+        assert.match(hero, /class="intro">[^<]*Cotonou[^<]*2023/)
         assert.doesNotMatch(hero, /support|soporte|suporte/i)
         assert.ok(hero.includes(availability[lang]))
         for (const result of ['/work/routage-mobile-money', '/work/remboursements']) {

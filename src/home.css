@@ -9,8 +9,8 @@
   --text: 17px;
   --h2: 32px;
   --h3: 20px;
-  --name: min(134px, calc((54vw - 68px) / 4.7));
-  --intro: 24px;
+  --name: min(123px, calc((54vw - 68px) / 4.7));
+  --intro: 21px;
   font-size: 15px;
   line-height: 1.5em;
 }
@@ -99,7 +99,7 @@
 .hero h1 {
   font: 700 var(--name) / 0.88em var(--sans);
   letter-spacing: -0.045em;
-  width: 130%;
+  width: 100%;
   /* Leave space below the descender in Kpatindé. */
   margin-bottom: 0.12em;
   text-wrap: wrap;
@@ -109,6 +109,11 @@
   font-size: var(--intro);
   line-height: 1.38em;
   letter-spacing: -0.01em;
+}
+@media screen and (width >= 810px) {
+  .hero h1 > span {
+    display: block;
+  }
 }
 .portrait {
   position: absolute;
@@ -206,7 +211,7 @@
 }
 
 .hero {
-  padding: 52px var(--gutter) 64px;
+  padding: 40px var(--gutter) 48px;
 }
 .profession {
   font: 600 20px / 1.3 var(--sans);
@@ -227,8 +232,12 @@
   gap: 5px;
 }
 .payment-results strong {
-  font: 600 clamp(21px, 2vw, 30px) / 1.1 var(--sans);
+  font: 600 clamp(18px, 1.85vw, 28px) / 1.1 var(--sans);
   letter-spacing: -.035em;
+  text-wrap: balance;
+}
+@media (width < 375px) {
+  .payment-results strong { font-size: 16px; }
 }
 .payment-results span {
   font-size: 14px;
@@ -314,7 +323,7 @@
   font-weight: 600;
 }
 .card:is(:focus-visible, :hover) h3,
-.more-row:is(:hover, :focus-visible) :is(strong, .glyph),
+.more-row:is(:hover, :focus-visible) strong,
 .entry-body a:is(:hover, :focus-visible) {
   color: var(--accent);
 }
@@ -345,10 +354,6 @@
 .more-row strong {
   font-size: var(--text);
   font-weight: 600;
-}
-.more-row .glyph {
-  flex: none;
-  transform: rotate(-45deg);
 }
 .dashboard-link svg {
   width: clamp(54px, 5.8vw, 88px);
@@ -447,11 +452,6 @@
 .foot-nav button {
   font: 600 15px/1em var(--sans);
 }
-.foot-nav .glyph {
-  width: 16px;
-  height: 16px;
-  color: inherit;
-}
 .foot-bottom .local-time {
   font-size: 13px;
   line-height: 1.45em;
@@ -510,11 +510,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.linkedin .glyph {
-  width: 15px;
-  height: 15px;
-  color: inherit;
-}
 .socials .linkedin img,
 .contact-info .linkedin img {
   width: 17px;
@@ -525,7 +520,7 @@
   .home,
   .site-foot {
     --name: min(108px, calc((54vw - 54px) / 4.45));
-    --intro: 21px;
+    --intro: 19px;
     --h2: 28px;
     --gutter: 32px;
     --col: 244px;
@@ -571,7 +566,7 @@
     padding-block: 32px 56px;
   }
   .hero-text {
-    gap: 14px;
+    gap: 12px;
   }
   .hero-actions { margin-top: 0; }
 }
@@ -580,7 +575,7 @@
     padding-block: 22px 26px;
   }
   .hero h1 {
-    font-size: min(var(--name), 14.5svh);
+    font-size: min(var(--name), 13svh);
   }
 }
 @media (width < 940px) {
@@ -593,7 +588,7 @@
   .home,
   .site-foot {
     --name: min(75px, calc((100vw - 40px) / 7.58));
-    --intro: 18px;
+    --intro: 17px;
     --h2: 24px;
     --h3: 18px;
     --label: 11px;
@@ -610,7 +605,7 @@
   .portrait {
     position: relative;
     width: 100%;
-    height: clamp(min(62vw, 440px), 36svh, 440px);
+    height: clamp(min(60vw, 415px), 32svh, 415px);
   }
   .portrait img {
     transform: none !important;
@@ -632,7 +627,7 @@
     padding-top: 9px;
   }
   .hero-text {
-    gap: 14px;
+    gap: 12px;
     width: 100%;
   }
   .hero h1 {

@@ -50,7 +50,7 @@ function LinkedIn() {
         `Perfil do LinkedIn · ${profile.name} (nova aba)`,
       )}
     >
-      <img src="/tools/linkedin.svg" width="17" height="17" alt="" /> LinkedIn <Icon name="arrow" />
+      <img src="/tools/linkedin.svg" width="17" height="17" alt="" /> LinkedIn
     </a>
   )
 }
@@ -149,7 +149,7 @@ function Hero() {
               )}</span>
             </a>
             <a href={localize(refundsCase.href)}>
-              <strong>{t('3 jours → 1 jour', '3 days → 1 day', '3 días → 1 día', '3 dias → 1 dia')}</strong>
+              <strong>{refundsCase.metric}</strong>
               <span>{t(
                 'Délai médian de remboursement sur un marché',
                 'Median refund time in one market',
@@ -204,12 +204,17 @@ const highlights = [
       'Reducir los plazos de reembolso',
       'Redução do prazo de reembolso',
     ),
-    result: t('3 j → 1 j', '3 days → 1 day', '3 días → 1 día', '3 dias → 1 dia'),
+    result: t(
+      'Le délai médian est passé de 3 jours à 1 jour',
+      'Median refund time fell from 3 days to 1',
+      'El plazo mediano bajó de 3 días a 1',
+      'O prazo mediano caiu de 3 dias para 1',
+    ),
     summary: t(
-      'pour le délai médian de remboursement grâce au suivi avec les opérateurs et la Finance.',
-      'for the median refund time after introducing joint tracking with providers and Finance.',
-      'de mediana del plazo de reembolso gracias al seguimiento con los operadores y el equipo financiero.',
-      'para o prazo mediano de reembolso após o acompanhamento com as operadoras e a equipe financeira.',
+      'sur un marché après la mise en place d’un suivi commun avec les opérateurs et l’équipe finance.',
+      'in one market after we started tracking refunds with payment providers and Finance.',
+      'en un mercado tras coordinar el seguimiento con los operadores y el equipo financiero.',
+      'em um mercado após iniciarmos o acompanhamento com as operadoras e a equipe financeira.',
     ),
   },
   {
@@ -359,7 +364,7 @@ function SelectedWork() {
                     <p className="secondary">{description}</p>
                   </div>
                   {href === '/tableau-de-bord' && <DashboardPreview />}
-                  <Icon name="arrow" />
+
                 </motion.a>
               ))}
             </div>
@@ -663,7 +668,7 @@ export function Footer() {
             ) : (
               <button className="flex items-center gap-[8px] py-[4px]" onClick={printResume}>
                 {t('Mon CV en PDF', 'Save Resume as PDF', 'Guardar CV en PDF', 'Salvar currículo em PDF')}
-                <Icon name="arrow" />
+
               </button>
             )}
             <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy', 'Privacidad', 'Privacidade')}</a>

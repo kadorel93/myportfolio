@@ -257,16 +257,6 @@ export function ResumePage() {
             </motion.p>
             <motion.div {...reveal} className="resume-actions">
               <button type="button" onClick={printResume}>
-                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                  <path
-                    d="M7 1v8M3.5 5.5 7 9l3.5-3.5M1.5 12.5h11"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
                 {t(
                   'Enregistrer en PDF',
                   'Save as PDF',
@@ -283,16 +273,6 @@ export function ResumePage() {
                 )}
               </a>
               <a href={localize('/')}>
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M20.25 12H10.5m0-6.75L3.75 12l6.75 6.75z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
                 {t(
                   'Retour au site',
                   'Back to portfolio',
