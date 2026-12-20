@@ -4,7 +4,7 @@ import { profile } from './data'
 import { PricingLab, SigmaChecks } from './PricingAndSigma'
 import { ReceiptTicket, RoutingDecision, RoutingLab, SupportMap } from './CaseEvidence'
 import { work, flagship, pricingCase, sigmaCase } from './projects'
-import { illustration, localize, t } from './locale'
+import { illustration, localize, t, resultsLabel } from './locale'
 import './Details.css'
 
 export const detailPaths = [...work.map((item) => item.href), '/privacy']
@@ -73,16 +73,7 @@ function CaseNote({ index }: { index: number }) {
   return (
     <>
       <aside className="details-meta">
-        <p className="details-label">
-          {routing || pricing
-            ? t(
-                'Étude de cas phare',
-                'Featured case study',
-                'Caso de estudio destacado',
-                'Estudo de caso em destaque',
-              ) + (pricing ? ' 02' : ' 01')
-            : t('Étude de cas', 'Case study', 'Caso de estudio', 'Estudo de caso')}
-        </p>
+        <p className="details-label">{resultsLabel}</p>
         <p>{item.role}</p>
         <p>{item.company}</p>
         {item.year && <p>{item.year}</p>}
@@ -254,7 +245,7 @@ function CaseNote({ index }: { index: number }) {
           ))}
         </motion.nav>
         <motion.a {...reveal} href={localize('/#work')} className="details-back">
-          {t('Toutes les réalisations', 'All projects', 'Todos los proyectos', 'Todos os projetos')}
+          {resultsLabel}
         </motion.a>
       </article>
     </>

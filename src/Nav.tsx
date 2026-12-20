@@ -1,11 +1,11 @@
-import { t, lang, languages, localize, languageHref, canonicalPath } from './locale'
+import { t, lang, languages, localize, languageHref, canonicalPath, resultsLabel } from './locale'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { profile } from './data'
 import './nav.css'
 
 const links = [
-  [t('Portfolio', 'Portfolio', 'Portafolio', 'Portfólio'), '/#work'],
+  [resultsLabel, '/#work'],
   [t('Mon CV', 'My Resume', 'Mi CV', 'Currículo'), '/cv'],
   [t('Contact', 'Contact', 'Contacto', 'Contato'), '/#contact'],
 ]

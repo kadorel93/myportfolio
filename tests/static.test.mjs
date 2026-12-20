@@ -5,6 +5,7 @@ import { access, readFile } from 'node:fs/promises'
 import routes from '../src/routes.json' with { type: 'json' }
 
 const labels = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
+const results = { fr: 'Mes résultats', en: 'My results', es: 'Mis resultados', pt: 'Meus resultados' }
 const privacy = { fr: 'Confidentialité', en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }
 const availability = { fr: 'télétravail', en: 'remote roles', es: 'en remoto', pt: 'trabalho remoto' }
 
@@ -37,13 +38,17 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.doesNotMatch(intro, /julaya/i)
         assert.match(experience, /Julaya/)
         assert.match(intro, /Cotonou/)
-        const hero = intro.split('<section id="work"')[0]
+        const [hero, work] = intro.split('<section id="work"')
         assert.match(hero, /Product Ops · /)
         assert.match(hero, /class="intro">[^<]*Cotonou[^<]*2023/)
         assert.doesNotMatch(hero, /support|soporte|suporte/i)
         assert.ok(hero.includes(availability[lang]))
+        assert.ok(!hero.includes('payment-results'))
+        assert.ok(work.split('</h2>')[0].includes('>' + results[lang]))
         for (const result of ['/work/routage-mobile-money', '/work/remboursements']) {
-          assert.ok(hero.includes('href="' + localized(result) + '"'))
+          const link = 'href="' + localized(result) + '"'
+          assert.ok(!hero.includes(link))
+          assert.ok(work.includes(link))
         }
         const tourism = 'https://benintourisme.bj' + path
         assert.ok(intro.includes('href="' + tourism + '"'))
@@ -52,6 +57,7 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.doesNotMatch(html, /<time dateTime=|class="weather"/)
       }
       if (fr === '/cv') {
+        assert.ok(html.includes('<span>' + results[lang] + '</span>'))
         assert.match(html, /class="resume-mobility">Cotonou/)
         assert.doesNotMatch(html.split('class="resume-row"')[0], /julaya|support|soporte|suporte/i)
         assert.match(html, /class="resume-summary">[^<]*54 [^<]*5 [^<]*3 [^<]*1/)

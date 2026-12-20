@@ -1,4 +1,4 @@
-import { lang, t, localize, illustration, canonicalPath } from './locale'
+import { lang, t, localize, illustration, canonicalPath, resultsLabel } from './locale'
 import { Tools } from './Tools'
 import {
   flagship,
@@ -138,26 +138,6 @@ function Hero() {
           <motion.p {...appear} className="intro">
             {profile.intro}
           </motion.p>
-          <motion.div {...appear} className="payment-results">
-            <a href={localize(flagship.href)}>
-              <strong>{t('2 marchés', '2 markets', '2 mercados', '2 mercados')}</strong>
-              <span>{t(
-                'Routage Mobile Money corrigé au Bénin et au Togo',
-                'Mobile money routing fixed in Benin and Togo',
-                'Enrutamiento de dinero móvil corregido en Benín y Togo',
-                'Roteamento de dinheiro móvel corrigido no Benim e no Togo',
-              )}</span>
-            </a>
-            <a href={localize(refundsCase.href)}>
-              <strong>{refundsCase.metric}</strong>
-              <span>{t(
-                'Délai médian de remboursement sur un marché',
-                'Median refund time in one market',
-                'Mediana del plazo de reembolso en un mercado',
-                'Prazo mediano de reembolso em um mercado',
-              )}</span>
-            </a>
-          </motion.div>
           <motion.div {...appear}>
             <Links />
           </motion.div>
@@ -296,7 +276,7 @@ function SelectedWork() {
     <section id="work" className="block-section">
       <div className="frame ruled work-layout">
         <motion.h2 {...appear} className="section-title" id="expertise">
-          {t('Études de cas', 'Case studies', 'Casos prácticos', 'Estudos de caso')}
+          {resultsLabel}
         </motion.h2>
         <div className="work-content">
           <div className="projects grid">
@@ -371,10 +351,10 @@ function SelectedWork() {
           </div>
           <motion.p {...appear} className="project-note meta">
             {t(
-              "Indicateurs opérationnels arrêtés au T4 2026 (détail des fenêtres d'analyse dans chaque étude de cas).",
-              'Operational metrics as of Q4 2026 (see each case study for the reporting period).',
-              'Indicadores operativos al cierre del cuarto trimestre de 2026. Cada caso detalla el período de análisis.',
-              'Indicadores operacionais do quarto trimestre de 2026. Cada estudo informa o período de análise.',
+              'Chiffres à jour au quatrième trimestre 2026. Chaque projet précise la période de mesure.',
+              'Figures as of Q4 2026. Each project lists the measurement period.',
+              'Indicadores operativos al cierre del cuarto trimestre de 2026. Cada proyecto detalla el período de análisis.',
+              'Indicadores operacionais do quarto trimestre de 2026. Cada projeto informa o período de análise.',
             )}
           </motion.p>
         </div>
@@ -489,10 +469,10 @@ function Journey() {
                   </p>
                   <a className="role-case" href={localize('/#work')}>
                     {t(
-                      'Voir les études de cas',
-                      'View case studies',
-                      'Ver los casos prácticos',
-                      'Ver estudos de caso',
+                      'Voir mes résultats',
+                      'View my results',
+                      'Ver mis resultados',
+                      'Ver meus resultados',
                     )}
                   </a>
                 </Entry>

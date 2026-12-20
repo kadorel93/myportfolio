@@ -7,6 +7,8 @@ const pathname = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/
 export const lang: Language = languages.find((code) => pathname.split('/')[1] === code) ?? 'fr'
 export const t = (fr: string, en: string, es: string, pt: string) => ({ fr, en, es, pt })[lang]
 
+export const resultsLabel = t('Mes résultats', 'My results', 'Mis resultados', 'Meus resultados')
+
 // French paths and anchors are the internal keys, regardless of the active language.
 type PathMap = Record<string, Record<Exclude<Language, 'fr'>, string>>
 const pagePaths: PathMap = routes

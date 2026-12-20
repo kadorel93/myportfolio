@@ -1,4 +1,4 @@
-import { lang, t, localize } from './locale'
+import { lang, t, localize, resultsLabel } from './locale'
 import { Tools } from './Tools'
 import { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
@@ -78,7 +78,7 @@ function Paper() {
         </div>
         <p className="resume-summary">{profile.summary}</p>
         <div className="resume-contact resume-meta resume-cases">
-          <span>{t('Études de cas', 'Case studies', 'Casos prácticos', 'Estudos de caso')}</span>
+          <span>{resultsLabel}</span>
           <a href={caseURL(flagship.href)}>
             {t(
               'Routage Mobile Money',
@@ -249,10 +249,10 @@ export function ResumePage() {
           <div>
             <motion.p {...reveal} className="resume-description">
               {t(
-                'Mon CV tient sur une page A4. Le PDF donne accès à trois études de cas et à mon tableau de bord interactif sur les paiements.',
-                'My one-page resume links to three case studies and an interactive payment dashboard.',
-                'Mi CV de una página incluye enlaces a tres casos prácticos y a mi panel interactivo de pagos.',
-                'Meu currículo de uma página inclui links para três estudos de caso e para o meu painel interativo de pagamentos.',
+                'Mon CV tient sur une page A4. Le PDF donne accès à mes résultats sur trois projets et à mon tableau de bord interactif sur les paiements.',
+                'My one-page resume links to my results on three projects and an interactive payment dashboard.',
+                'Mi CV de una página incluye enlaces a mis resultados en tres proyectos y a mi panel interactivo de pagos.',
+                'Meu currículo de uma página inclui links para meus resultados em três projetos e para o meu painel interativo de pagamentos.',
               )}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">

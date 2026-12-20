@@ -1,6 +1,6 @@
 import { useState, useLayoutEffect } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { lang, localize, t } from './locale'
+import { lang, localize, t, resultsLabel } from './locale'
 import {
   dailyRates,
   filterRows,
@@ -386,10 +386,10 @@ function Priorities() {
       </p>
       <a className="dash-link" href={localize('/work/routage-mobile-money')}>
         {t(
-          'Lire mon étude de cas sur le routage Mobile Money',
-          'Read my mobile money routing case study',
-          'Leer mi caso de estudio sobre el enrutamiento de dinero móvil',
-          'Ler meu estudo de caso sobre roteamento de dinheiro móvel',
+          'Voir mes résultats sur le routage Mobile Money',
+          'See my mobile money routing results',
+          'Ver mis resultados sobre el enrutamiento de dinero móvil',
+          'Ver meus resultados com o roteamento de dinheiro móvel',
         )}
       </a>
     </section>
@@ -601,7 +601,7 @@ export function Dashboard() {
           </details>
           <Priorities />
           <a className="dash-link" href={localize('/#work')}>
-            {t('Toutes les réalisations', 'All projects', 'Todos los proyectos', 'Todos os projetos')}
+            {resultsLabel}
           </a>
         </motion.article>
       </div>
