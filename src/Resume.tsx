@@ -127,16 +127,16 @@ function Paper() {
         </p>
       </section>
 
-      <section className="resume-portfolio">
+      <section className="resume-collaboration">
         <h2>
           {t(
-            'Pour les fonds d’investissement et les venture studios',
-            'For investors and venture studios',
-            'Para fondos de inversión y venture studios',
-            'Para fundos de investimento e venture studios',
+            'Travailler ensemble',
+            'Working together',
+            'Cómo podemos colaborar',
+            'Como podemos trabalhar juntos',
           )}
         </h2>
-        <p className="resume-contribution">{profile.portfolio}</p>
+        <p className="resume-contribution">{profile.collaboration}</p>
       </section>
 
       <section className="resume-demo">

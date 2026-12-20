@@ -564,6 +564,9 @@ function SkillsAndContact() {
           </motion.h2>
           <div className="flex flex-col gap-[24px]">
             <motion.p {...appear} className="body-copy remote-work">
+              {profile.collaboration}
+            </motion.p>
+            <motion.p {...appear} className="body-copy remote-work">
               {t(
                 'Je décris dans Jira le problème, le résultat attendu et les tests à effectuer. Même avec le décalage horaire, l’équipe peut avancer sans attendre une réunion.',
                 'I document the issue, expected behaviour and test cases in Jira. Teammates in other time zones can pick up the work without waiting for a meeting.',

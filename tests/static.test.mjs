@@ -19,7 +19,7 @@ test('English opens at / and /en/ remains a working alias', async () => {
   const home = await readFile('dist/index.html', 'utf8')
   const alias = await readFile('dist/en/index.html', 'utf8')
   assert.match(home, /<html lang="en">/)
-  assert.match(home, /class="intro">I can help the companies you back/)
+  assert.match(home, /class="intro">I work in Product Ops in Cotonou/)
   assert.ok(home.includes('href="/en/work/mobile-money-routing"'))
   assert.ok(home.includes('href="/fr/">Français</a>'))
   assert.ok(alias === home, 'English alias must share the homepage content and canonical URL')
@@ -63,6 +63,8 @@ for (const [fr, translations] of Object.entries(routes)) {
       if (fr !== '/') assert.ok(!html.includes('<main class="home"'))
       if (fr === '/' || fr === '/cv') {
         assert.ok(html.includes(languageSkills[lang]))
+        assert.match(html, /fintech.*startup.*venture studio/i)
+        assert.doesNotMatch(html, /premier paiement|first payment|primer pago|primeiro pagamento/i)
         assert.doesNotMatch(html, /Je vise un poste|I’m interested in Product Ops|Busco un puesto|Busco uma posição|resume-goal/)
         assert.doesNotMatch(html, /\b(?:fon|goun|mina)\b/i)
       }
@@ -74,9 +76,11 @@ for (const [fr, translations] of Object.entries(routes)) {
         const [hero, work] = intro.split('<section id="work"')
         assert.match(hero, /Product Ops · /)
         const pitch = hero.split('class="intro">')[1].split('</p>')[0]
-        assert.match(pitch, /votre portefeuille|companies you back|tu cartera|seu portfólio/)
-        assert.match(pitch, /premier paiement|first payment|primer pago|primeiro pagamento/)
-        assert.match(pitch, /B[eé]n[ií][nm].*Togo/)
+        assert.match(pitch, /Product Ops.*Coton(ou|ú).*2023/)
+        assert.match(pitch, /mobile money|dinero móvil|dinheiro móvel/i)
+        assert.match(pitch, /rembours|refunds|reembols/i)
+        assert.match(pitch, /frais|fees|comisiones|tarifas/i)
+        assert.doesNotMatch(pitch, /investor|fonds|venture studio|companies you back|portefeuille/i)
         assert.doesNotMatch(html, /role-list|Target roles|Postes visés/)
         assert.doesNotMatch(hero, /support|soporte|suporte/i)
         assert.ok(hero.includes(availability[lang]))
@@ -107,10 +111,7 @@ for (const [fr, translations] of Object.entries(routes)) {
         const summary = html.split('class="resume-summary">')[1].split('</p>')[0]
         assert.match(summary, /2023.*<strong>54 .+5 .+<strong>3 .+1 .+2025.*2026/)
         assert.match(html, /class="resume-title">Product Ops.*B2B/)
-        const application = html.split('class="resume-portfolio">')[1].split('</section>')[0]
-        assert.match(application, /venture studios/i)
-        assert.match(application, /fondateurs|founders|fundadores/)
-        assert.match(application, /premier paiement|first payment|primer pago|primeiro pagamento/)
+        assert.match(html, /class="resume-collaboration"/)
         const experience = html.split('class="resume-row"')[1].split('</ul>')[0]
         assert.match(experience, /MTN.*Moov.*Celtiis/)
         assert.doesNotMatch(experience, /venture capital|capital-risque|capital riesgo/i)
