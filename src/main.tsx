@@ -5,6 +5,7 @@ import './global.css'
 import { Modals } from './Nav'
 import { PrintResume } from './Resume'
 import { Page } from './Page'
+import './print.css'
 
 const path = canonicalPath
 document.documentElement.lang = t('fr', 'en')

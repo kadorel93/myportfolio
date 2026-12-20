@@ -1,0 +1,87 @@
+/* The résumé uses its own named, borderless page. */
+@page portfolio { margin: 13mm 14mm; }
+@media print {
+  #root { page: portfolio; --line: #d4d4ce; }
+  #root :is(h1, h2, h3, .details-label) { break-after: avoid; }
+  #root :is(figure, .entry, .card, .skill, .more-row, .measure-list > div,
+    tr, .evidence-grid, .evidence, .test-facts, .details-outcome, .trend, .payment-kpis, .finding, .decision, .site-foot) {
+    break-inside: avoid;
+  }
+  #root :is(.section-title, .dashboard-filters) { position: static; }
+  #root :is(.hero-actions, .contact-actions, .foot-nav, .foot-bottom, .details-back,
+    .filter-actions, .dashboard-analysis > .dash-link) { display: none; }
+  .site-foot { padding: 0; margin-top: 5mm; }
+  .site-foot .frame { padding-top: 3mm; border-top: 1px solid var(--line); }
+  .site-foot .foot-top > div { flex-direction: row; align-items: center; gap: 6mm; }
+  .site-foot .brand { font-size: 11pt; }
+
+  /* Portfolio: retain the pictures beside the copy instead of filling a sheet. */
+  .home {
+    --gutter: 0; --section-gap: 4mm; --name: 30pt; --intro: 11pt;
+    --text: 10pt; --meta: 8.5pt; --h2: 15pt; --h3: 11pt;
+    font-size: 10pt; line-height: 1.35;
+  }
+  .home .hero { padding: 0; }
+  .home .portrait { position: absolute; width: 28%; height: 100%; transform: none !important; }
+  .home .hero-inner { padding: 0; }
+  .home .hero-text { width: 69%; gap: 2mm; }
+  .hero .status { font-size: 10pt; }
+  .home > #work { margin-top: 6mm; }
+  .home .work-layout { display: block; }
+  .home .section-title { padding-block: 3mm; border-top: 1px solid var(--line); }
+  .home .work-content { padding-top: 0; }
+  .home .projects { grid-template-columns: 1fr; gap: 3mm; }
+  .home .card {
+    display: grid;
+    grid-template-columns: 37mm 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 1.5mm 5mm;
+  }
+  .home .card .cover { grid-row: 1 / 4; }
+  .home #experience { break-before: page; }
+  /* The contact section already includes the footer links. */
+  .home ~ .site-foot { display: none; }
+  .home .cover-img { transform: none !important; }
+  .home .other-projects { margin-top: 5mm; }
+  .home .other-grid { margin-top: 2mm; }
+  .home .more-row { padding: 2mm 0; }
+  .home .more-row > div { grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .home :is(.entry, .skill, #contact) {
+    grid-template-columns: 45mm 1fr; gap: 4mm; padding-block: 2mm;
+  }
+  .home .entry-meta { gap: 2mm; }
+  .home .role-case { margin-top: 1mm; font-size: 10pt; }
+  .home .role-list { flex-direction: row; }
+  .home #contact > div { gap: 2mm; }
+
+  /* Allow long articles to flow naturally across sheets. */
+  #root .details-page {
+    --title-size: 25pt; --body-size: 11pt; --lead-size: 13pt; --metric-size: 22pt;
+    --meta-size: 9pt; --h2-size: 15pt; --h3-size: 12pt;
+    padding: 0; line-height: 1.45;
+  }
+  #root .details-grid, #root .details-article, .dashboard-analysis { display: block; padding: 0; }
+  .details-grid > * + *, .details-article > * + *, .dashboard-analysis > * + * { margin-top: 5mm; }
+  .details-article .details-image { max-width: 105mm; margin-inline: auto; }
+  .details-article .details-outcome { padding-block: 3mm; }
+  .details-article .details-more a { padding-block: 2mm; break-inside: avoid; grid-template-columns: 45mm 1fr 5mm; gap: 3mm; }
+  .dashboard .dashboard-filters { grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .dashboard .period-choice { grid-column: auto; }
+  .dashboard .breakdown { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .details-grid aside.details-meta { flex-flow: row wrap; gap: 1mm 4mm; }
+  .details-grid aside .try-case { display: none; }
+  .details-more a svg { grid-area: auto; }
+  .details-more a h3 { font-size: 10pt; }
+  .details-article .evidence { padding: 4mm; }
+  .details-article .workflow { max-width: 100mm; }
+  .details-article .test-choices { margin-block: 2mm; }
+  .details-article .measure-list > div { padding-block: 2mm; }
+
+  /* Brief cases can wrap the analysis around a smaller illustration. */
+  .details-article:not(:has(.evidence)) > figure {
+    float: right; width: 66mm; margin: 4mm 0 3mm 5mm;
+  }
+  .details-article:not(:has(.evidence)) > .details-text { margin-top: 3mm; }
+  .details-article:not(:has(.evidence)) .details-text :is(p, ul) { margin-top: 1mm; }
+  .details-article > .details-label { clear: both; }
+}
