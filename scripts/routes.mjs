@@ -40,7 +40,7 @@ await build({
 const entry = pathToFileURL('node_modules/.cache/static/page.mjs')
 for (const [fr, translations] of Object.entries(routes)) {
   const pages = Object.entries({ fr, ...translations })
-  const alternates = pages.map(([code, route]) =>
+  const alternates = [...pages, ['x-default', translations.en]].map(([code, route]) =>
     `<link rel="alternate" hreflang="${code}" href="${pageUrl(route)}" />`
   ).join('\n    ')
   for (const [lang, path] of pages) {
@@ -73,8 +73,8 @@ for (const [fr, translations] of Object.entries(routes)) {
     if (!markup.includes('<main')) throw new Error('Missing content for ' + path)
     const html = template
       .replace('<div id="root"></div>', () => `<div id="root"><div class="static-page">${markup}</div></div>`)
-      .replace('lang="fr"', `lang="${lang}"`)
-      // Keep the short homepage tab title from index.html in both languages.
+      .replace('<html lang="en">', `<html lang="${lang}">`)
+      // Keep the short homepage tab title in every language.
       .replace(/<title>.*?<\/title>/, (current) => (fr === '/' ? current : `<title>${title}</title>`))
       .replace(
         /<meta\s+name="description"[^>]*>/,
@@ -83,5 +83,10 @@ for (const [fr, translations] of Object.entries(routes)) {
       .replace('</head>', () => `  ${head}\n  </head>`)
     await mkdir(folder, { recursive: true })
     await writeFile(folder + '/index.html', html)
+    if (path === '/') {
+      // Preserve old /en/ bookmarks, including queries and fragments, without a redirect.
+      await mkdir('dist/en', { recursive: true })
+      await writeFile('dist/en/index.html', html)
+    }
   }
 }

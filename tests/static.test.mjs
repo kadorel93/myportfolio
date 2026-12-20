@@ -15,10 +15,24 @@ const languageSkills = {
 const privacy = { fr: 'Confidentialité', en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }
 const availability = { fr: 'télétravail', en: 'remote roles', es: 'en remoto', pt: 'trabalho remoto' }
 
+test('English opens at / and /en/ remains a working alias', async () => {
+  const home = await readFile('dist/index.html', 'utf8')
+  const alias = await readFile('dist/en/index.html', 'utf8')
+  assert.match(home, /<html lang="en">/)
+  assert.match(home, /class="intro">I work in Product Ops in Cotonou/)
+  assert.ok(home.includes('href="/en/work/mobile-money-routing"'))
+  assert.ok(home.includes('href="/fr/">Français</a>'))
+  assert.ok(alias === home, 'English alias must share the homepage content and canonical URL')
+  const french = await readFile('dist/fr/index.html', 'utf8')
+  assert.match(french, /<html lang="fr">/)
+  assert.ok(french.includes('href="/work/routage-mobile-money"'))
+  assert.ok(french.includes('href="/">English</a>'))
+})
+
 for (const [fr, translations] of Object.entries(routes)) {
   const pages = { fr, ...translations }
   for (const [lang, path] of Object.entries(pages)) {
-    const localized = (route) => lang === 'fr' ? route : routes[route][lang]
+    const localized = (route) => routes[route][lang] ?? route
     test('Readable static page ' + path, async () => {
       const html = await readFile('dist' + path.replace(/\/$/, '') + '/index.html', 'utf8')
       assert.ok(html.includes('<html lang="' + lang + '"'))
@@ -28,13 +42,21 @@ for (const [fr, translations] of Object.entries(routes)) {
       assert.ok(!html.includes('id="resume-print"'))
       assert.ok(html.includes('href="mailto:'))
       assert.ok(html.includes(privacy[lang]))
+      const url = new URL(html.match(/<link rel="canonical" href="([^"]+)"/)[1])
+      const fullUrl = (route) => new URL(route.replace(/\/$/, '') + '/', url.origin).href
+      assert.equal(url.href, fullUrl(path))
+      assert.ok(html.includes('property="og:url" content="' + url.href + '"'))
+      assert.ok(html.includes('property="og:image" content="' + url.origin + '/share/adonis-kpatinde-' + lang + '.jpg'))
+      assert.ok(html.includes('hreflang="x-default" href="' + fullUrl(pages.en) + '"'))
+      assert.ok(html.includes('href="' + localized('/') + '#work"'))
+      assert.ok(html.includes('href="' + localized('/') + '#contact"'))
       assert.doesNotMatch(html, /[→←↗↘↑↓]|icons\/arrow\.svg|flow-arrow/)
       const menu = html.split('<details class="nav-language">')[1].split('</details>')[0]
       for (const [code, label] of Object.entries(labels)) {
         const current = code === lang ? ' aria-current="page"' : ''
         assert.ok(menu.includes('lang="' + code + '" hrefLang="' + code + '"' + current +
           ' href="' + pages[code] + '">' + label + '</a>'))
-        assert.ok(html.includes('rel="alternate" hreflang="' + code + '"'))
+        assert.ok(html.includes('rel="alternate" hreflang="' + code + '" href="' + fullUrl(pages[code]) + '"'))
       }
       for (const [, asset] of html.matchAll(/(?:href|src)="(\/[^"]+\.(?:jpg|svg|png|pdf|webp|xlsx|woff2))"/g))
         await access('dist' + asset)
@@ -67,7 +89,7 @@ for (const [fr, translations] of Object.entries(routes)) {
           assert.ok(!hero.includes(link))
           assert.ok(work.includes(link))
         }
-        const tourism = 'https://benintourisme.bj' + path
+        const tourism = 'https://benintourisme.bj/' + (lang === 'fr' ? '' : lang + '/')
         assert.ok(intro.includes('href="' + tourism + '"'))
         const example = localized('/work/validation-recus')
         assert.ok(html.includes('href="' + example + '#spec"'))

@@ -72,6 +72,24 @@ function CaseNote({ index }: { index: number }) {
   const reveal = useReveal()
   return (
     <>
+      <header className="details-article details-opening">
+        <motion.h1 {...reveal}>
+          {item.title.split(/(PI-SPI)/).map((part, i) =>
+            part === 'PI-SPI' ? (
+              <span key={i} className="whitespace-nowrap">
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
+        </motion.h1>
+        <motion.p {...reveal} className="details-lead">{item.lead}</motion.p>
+        <motion.div {...reveal} className="details-outcome">
+          <p className="details-metric">{item.metric}</p>
+          <p className="details-small">{item.outcome}</p>
+        </motion.div>
+      </header>
       <aside className="details-meta">
         <p className="details-label">{resultsLabel}</p>
         <p>{item.role}</p>
@@ -118,72 +136,28 @@ function CaseNote({ index }: { index: number }) {
           </a>
         )}
       </aside>
-      <article className="details-article">
-        <motion.h1 {...reveal}>
-          {item.title.split(/(PI-SPI)/).map((part, i) =>
-            part === 'PI-SPI' ? (
-              <span key={i} className="whitespace-nowrap">
-                {part}
-              </span>
-            ) : (
-              part
-            ),
-          )}
-        </motion.h1>
-        <motion.div {...reveal} className="details-text details-lead">
-          <h2 className="details-label">{t('Le problème', 'The problem', 'El problema', 'O problema')}</h2>
-          <p>{item.problem}</p>
+      <article className="details-article details-body">
+        <motion.div {...reveal} className="details-text">
+          <h2>{item.analysisTitle}</h2>
+          <p>{item.analysis}</p>
         </motion.div>
-        <motion.div {...reveal} className="details-outcome">
-          <p className="details-metric">{item.metric}</p>
-          <p className="details-small">{item.outcome}</p>
+        <motion.div {...reveal} className="details-text">
+          <h2>{item.resultTitle}</h2>
+          <p>{item.deliverable}</p>
         </motion.div>
         <motion.figure {...reveal}>
           <div className="details-image">
             <img alt={item.alt} width={1600} height={1200} src={illustration(item.image)} />
           </div>
-          {'topic' in item && (
-            <figcaption className="details-meta">
-              {t(
-                'Maquette illustrative, sans données client.',
-                'Illustrative mockup. No customer data is shown.',
-                'Maqueta ilustrativa sin datos de clientes.',
-                'Modelo ilustrativo sem dados de clientes.',
-              )}
-            </figcaption>
-          )}
+          <figcaption className="details-meta">
+            {t(
+              'Maquette illustrative, sans données client.',
+              'Illustrative mockup. No customer data is shown.',
+              'Maqueta ilustrativa sin datos de clientes.',
+              'Modelo ilustrativo sem dados de clientes.',
+            )}
+          </figcaption>
         </motion.figure>
-        <motion.div {...reveal} className="details-text">
-          <h2>
-            {routing
-              ? t(
-                  'Comment isoler une erreur de routage ?',
-                  'How do you isolate a routing error?',
-                  '¿Cómo aislar un error de enrutamiento?',
-                  'Como isolar um erro de roteamento?',
-                )
-              : 'analysisTitle' in item && item.analysisTitle
-                ? item.analysisTitle
-                : t('Analyse', 'Analysis', 'Análisis', 'Análise')}
-          </h2>
-          <p>{item.analysis}</p>
-        </motion.div>
-        <motion.div {...reveal} className="details-text">
-          <h2>
-            {'contributionTitle' in item && item.contributionTitle
-              ? item.contributionTitle
-              : t('Ma contribution', 'My contribution', 'Mi contribución', 'Minha contribuição')}
-          </h2>
-          <p>{item.contribution}</p>
-        </motion.div>
-        <motion.div {...reveal} className="details-text">
-          <h2>
-            {'resultTitle' in item
-              ? item.resultTitle
-              : t('Livrable', 'What I delivered', 'Lo que entregué', 'O que entreguei')}
-          </h2>
-          <p>{item.deliverable}</p>
-        </motion.div>
         {pricing && (
           <motion.div {...reveal}>
             <PricingLab />
@@ -214,24 +188,25 @@ function CaseNote({ index }: { index: number }) {
             <SupportMap />
           </motion.div>
         )}
-        {routing ? (
+        {routing && (
           <>
             <motion.div {...reveal}>
               <RoutingLab />
             </motion.div>
-            <motion.div {...reveal} className="routing-plan">
-              <RoutingDecision />
-            </motion.div>
+            <details className="routing-method">
+              <summary>
+                {t(
+                  'Exemple de suivi après un correctif',
+                  'Example of how to track a routing fix',
+                  'Ejemplo de seguimiento tras la corrección',
+                  'Exemplo de acompanhamento após uma correção',
+                )}
+              </summary>
+              <div className="routing-plan">
+                <RoutingDecision />
+              </div>
+            </details>
           </>
-        ) : (
-          <motion.div {...reveal} className="details-text">
-            <h2>{t('Ce que je mesurerais', 'What I’d measure', 'Qué mediría', 'O que eu mediria')}</h2>
-            <ul>
-              {item.indicators.map((indicator) => (
-                <li key={indicator}>{indicator}</li>
-              ))}
-            </ul>
-          </motion.div>
         )}
         <motion.p {...reveal} className="details-label">
           {moreLabel}

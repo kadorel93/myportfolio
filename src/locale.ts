@@ -4,13 +4,15 @@ export const languages = ['fr', 'en', 'es', 'pt'] as const
 export type Language = (typeof languages)[number]
 
 const pathname = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'
-export const lang: Language = languages.find((code) => pathname.split('/')[1] === code) ?? 'fr'
+// English owns the root. Existing unprefixed project and CV URLs stay French.
+const prefix = pathname.split('/')[1]
+export const lang: Language = pathname === '/' ? 'en' : languages.find((code) => prefix === code) ?? 'fr'
 export const t = (fr: string, en: string, es: string, pt: string) => ({ fr, en, es, pt })[lang]
 
 export const resultsLabel = t('Mes résultats', 'My results', 'Mis resultados', 'Meus resultados')
 
-// French paths and anchors are the internal keys, regardless of the active language.
-type PathMap = Record<string, Record<Exclude<Language, 'fr'>, string>>
+// Original French paths and anchors remain the internal keys.
+type PathMap = Record<string, Partial<Record<Language, string>>>
 const pagePaths: PathMap = routes
 const anchors: PathMap = {
   outils: { en: 'tools', es: 'herramientas', pt: 'ferramentas' },
@@ -23,12 +25,12 @@ function original(map: PathMap, value: string) {
   return Object.keys(map).find((key) => map[key][lang] === value) ?? value
 }
 
-export const canonicalPath = original(pagePaths, pathname === '/' + lang ? pathname + '/' : pathname)
+// All localized homepages, including the old /en/ address, share the same key.
+export const canonicalPath = pathname === '/' + lang ? '/' : original(pagePaths, pathname)
 export const illustration = (name: string) =>
   '/details/' + (lang === 'fr' ? '' : lang + '/') + name + '.svg'
 
 export function localize(href: string, target: Language = lang) {
-  if (target === 'fr') return href
   const [path, id] = href.split('#')
   const route = pagePaths[path]?.[target] ?? path
   const anchor = anchors[id]?.[target] ?? id

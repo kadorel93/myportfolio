@@ -1,4 +1,4 @@
-import { canonicalPath, lang } from './locale'
+import { canonicalPath, lang, localize } from './locale'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'motion/react'
 import './global.css'
@@ -9,6 +9,11 @@ import './print.css'
 
 const path = canonicalPath
 document.documentElement.lang = lang
+// Bookmarks from the French homepage can still point to /#formation, etc.
+if (path === '/' && lang === 'en' && location.hash) {
+  const hash = localize(location.hash)
+  if (hash !== location.hash) history.replaceState(history.state, '', hash)
+}
 if (import.meta.env.DEV) {
   import('./metadata.json').then(({ default: metadata }) => {
     const entry = metadata[path as keyof typeof metadata] ?? metadata['/']

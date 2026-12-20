@@ -79,10 +79,7 @@
   .details-article .test-choices { margin-block: 2mm; }
   .details-article .measure-list > div { padding-block: 2mm; }
 
-  /* Brief cases can wrap the analysis around a smaller illustration. */
-  .details-article:not(:has(.evidence)) > figure {
-    float: right; width: 66mm; margin: 4mm 0 3mm 5mm;
-  }
+  .details-article figure { break-inside: avoid; }
   .details-article:not(:has(.evidence)) > .details-text { margin-top: 3mm; }
   .details-article:not(:has(.evidence)) .details-text :is(p, ul) { margin-top: 1mm; }
   .details-article > .details-label { clear: both; }
