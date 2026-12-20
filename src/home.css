@@ -283,8 +283,8 @@
 .card h3 {
   text-wrap: balance;
 }
-.card strong {
-  font-weight: 600;
+.card p {
+  text-wrap: pretty;
 }
 .card:is(:focus-visible, :hover) h3,
 .more-row:is(:hover, :focus-visible) strong,

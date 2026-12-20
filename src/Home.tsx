@@ -160,80 +160,67 @@ function Hero() {
 const highlights = [
   {
     project: flagship,
-    skill: t('Diagnostic technique', 'Troubleshooting', 'Diagnóstico técnico', 'Diagnóstico técnico'),
     title: t(
-      'Routage Mobile Money',
-      'Mobile money routing',
-      'Enrutamiento de dinero móvil',
-      'Roteamento de dinheiro móvel',
+      'Fiabiliser les paiements Mobile Money',
+      'Making mobile money payments more reliable',
+      'Mejorar la fiabilidad de los pagos con dinero móvil',
+      'Tornar os pagamentos com dinheiro móvel mais confiáveis',
     ),
-    result: flagship.metric,
     summary: t(
-      'cartographiés pour corriger le routage au Bénin et au Togo.',
-      'mapped to fix routing in Benin and Togo.',
-      'identificados para corregir el enrutamiento en Benín y Togo.',
-      'mapeados para corrigir o roteamento no Benim e no Togo.',
+      'J’ai cartographié 54 préfixes sur 5 réseaux pour identifier les erreurs de routage. Ce travail a permis à l’équipe technique de déployer des correctifs au Bénin et au Togo.',
+      'I mapped 54 phone prefixes across 5 networks to pinpoint routing errors. The engineering team used that work to roll out fixes in Benin and Togo.',
+      'Elaboré un mapa de 54 prefijos telefónicos de 5 redes para detectar errores de enrutamiento. Con esa información, el equipo técnico pudo aplicar las correcciones en Benín y Togo.',
+      'Mapeei 54 prefixos telefônicos em 5 redes para identificar erros de roteamento. Com esse levantamento, a equipe técnica pôde implementar as correções no Benim e no Togo.',
     ),
   },
   {
     project: refundsCase,
-    skill: t('Suivi opérationnel', 'Operations', 'Seguimiento operativo', 'Operações'),
     title: t(
       'Réduire les délais de remboursement',
       'Reducing refund times',
       'Reducir los plazos de reembolso',
-      'Redução do prazo de reembolso',
-    ),
-    result: t(
-      'Le délai médian est passé de 3 jours à 1 jour',
-      'Median refund time fell from 3 days to 1',
-      'El plazo mediano bajó de 3 días a 1',
-      'O prazo mediano caiu de 3 dias para 1',
+      'Reduzir os prazos de reembolso',
     ),
     summary: t(
-      'sur un marché après la mise en place d’un suivi commun avec les opérateurs et l’équipe finance.',
-      'in one market after we started tracking refunds with payment providers and Finance.',
-      'en un mercado tras coordinar el seguimiento con los operadores y el equipo financiero.',
-      'em um mercado após iniciarmos o acompanhamento com as operadoras e a equipe financeira.',
+      'J’ai coordonné le suivi des remboursements avec les opérateurs et l’équipe Finance. Sur un marché, nous avons ramené le délai médian de 3 jours à 1 jour.',
+      'I coordinated refund tracking with payment providers and our finance team. In one market, we cut the median refund time from 3 days to 1 day.',
+      'Coordiné el seguimiento de los reembolsos con los operadores y el equipo de finanzas. En uno de nuestros mercados, redujimos la mediana del plazo de reembolso de 3 días a 1 día.',
+      'Coordenei o acompanhamento dos reembolsos com as operadoras e a equipe financeira. Em um dos nossos mercados, reduzimos o prazo mediano de reembolso de 3 dias para 1 dia.',
     ),
   },
   {
     project: pricingCase,
-    skill: t('Analyse tarifaire', 'Pricing analysis', 'Análisis de tarifas', 'Análise de tarifas'),
     title: t(
-      'Revoir les tarifs des virements sortants',
-      'Revising outgoing transfer fees',
-      'Revisar las comisiones por transferencias salientes',
-      'Revisão das tarifas de transferências enviadas',
+      'Repenser la tarification des virements',
+      'Rethinking bank transfer fees',
+      'Replantear las tarifas de las transferencias bancarias',
+      'Repensar as tarifas das transferências bancárias',
     ),
-    result: pricingCase.metric,
     summary: t(
-      'à compter de la date d’effet de l’avenant.',
-      'from the effective date of the contract amendment.',
-      'a partir de la entrada en vigor de la adenda.',
-      'a partir da data de vigência do aditivo.',
+      'En comparant le coût des virements à celui du Mobile Money, j’ai initié une révision tarifaire, proposé de nouveaux taux et régularisé les frais facturés.',
+      'I compared what businesses paid for bank transfers and mobile money payments. I then initiated a pricing review, proposed new rates and adjusted the fees already charged.',
+      'Tras comparar el coste de las transferencias bancarias con el de los pagos con dinero móvil, inicié una revisión de las tarifas, propuse nuevas tasas y ajusté las comisiones cobradas.',
+      'Ao comparar o custo das transferências bancárias com o dos pagamentos com dinheiro móvel, iniciei uma revisão das tarifas, propus novas taxas e ajustei os valores cobrados.',
     ),
   },
   {
     project: sigmaCase,
-    skill: t('Analyse fonctionnelle', 'Functional analysis', 'Análisis funcional', 'Análise funcional'),
     title: t(
-      'SIGMA · Suivi des microcrédits',
-      'SIGMA · Microloan tracking',
-      'SIGMA · Seguimiento de microcréditos',
-      'SIGMA · Acompanhamento de microcréditos',
+      'Faire évoluer une plateforme de microcrédit',
+      'Improving a microcredit platform',
+      'Mejorar una plataforma de microcréditos',
+      'Aprimorar uma plataforma de microcrédito',
     ),
-    result: sigmaCase.metric,
     summary: t(
-      'fonctionnels avec les développeurs avant la mise en production.',
-      'with engineers before the platform went live.',
-      'con el equipo de desarrollo antes del lanzamiento.',
-      'com a equipe de desenvolvimento antes do lançamento.',
+      'J’ai traduit les besoins métier en spécifications fonctionnelles et testé les évolutions de SIGMA avec les développeurs avant leur mise en production.',
+      'I turned business requirements into functional specifications and tested changes to SIGMA with the developers before release.',
+      'Traduje las necesidades del negocio en especificaciones funcionales y probé los cambios en SIGMA con los desarrolladores antes de su puesta en producción.',
+      'Traduzi as necessidades do negócio em especificações funcionais e testei as alterações no SIGMA com os desenvolvedores antes de colocá-las em produção.',
     ),
   },
 ]
 
-function Card({ project, skill, title, result, summary }: (typeof highlights)[number]) {
+function Card({ project, title, summary }: (typeof highlights)[number]) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1])
@@ -260,13 +247,8 @@ function Card({ project, skill, title, result, summary }: (typeof highlights)[nu
           />
         </motion.div>
       </div>
-      <p className="meta">
-        {skill} · {project.year}
-      </p>
       <h3>{title}</h3>
-      <p>
-        <strong>{result}</strong> <span className="secondary">{summary}</span>
-      </p>
+      <p>{summary}</p>
     </motion.a>
   )
 }

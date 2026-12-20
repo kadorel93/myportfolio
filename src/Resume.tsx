@@ -3,7 +3,7 @@ import { Tools } from './Tools'
 import { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { education, selectedExperience, afroRole, moovRole, profile, skills, tools } from './data'
+import { education, selectedExperience, afroRole, moovRole, profile, skills, languageSkills, tools } from './data'
 import { flagship, pricingCase, sigmaCase } from './projects'
 import './resume.css'
 
@@ -184,7 +184,7 @@ function Paper() {
           <Tools />
         </div>
         <p>
-          <strong>{t('Langues', 'Languages', 'Idiomas', 'Idiomas')}</strong> — {skills.at(-1)?.text}
+          <strong>{languageSkills.title}</strong> · {languageSkills.text}
         </p>
       </section>
 

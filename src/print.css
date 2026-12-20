@@ -37,10 +37,10 @@
   .home .card {
     display: grid;
     grid-template-columns: 37mm 1fr;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr;
     gap: 1.5mm 5mm;
   }
-  .home .card .cover { grid-row: 1 / 4; }
+  .home .card .cover { grid-row: 1 / 3; }
   .home #experience { break-before: page; }
   /* The contact section already includes the footer links. */
   .home ~ .site-foot { display: none; }

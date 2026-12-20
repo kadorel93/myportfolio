@@ -270,7 +270,22 @@ export const tools = [
   ['jira', 'Jira'],
 ] as const
 
-export const skills = [
+export const languageSkills = {
+  title: t(
+    'Langues parlées et écrites',
+    'Spoken and written languages',
+    'Idiomas hablados y escritos',
+    'Idiomas falados e escritos',
+  ),
+  text: t(
+    'Français courant · Anglais intermédiaire',
+    'Fluent French · Intermediate English',
+    'Francés fluido · Inglés intermedio',
+    'Francês fluente · Inglês intermediário',
+  ),
+}
+
+export const skills: { title: string; text?: string }[] = [
   {
     title: t('Compétences', 'Skills', 'Competencias', 'Competências'),
     text: t(
@@ -281,13 +296,5 @@ export const skills = [
     ),
   },
   { title: t('Outils', 'Tools', 'Herramientas', 'Ferramentas') },
-  {
-    title: t('Langues', 'Languages', 'Idiomas', 'Idiomas'),
-    text: t(
-      'Français courant · Anglais intermédiaire · Fon, goun et mina courants à l’oral',
-      'Fluent French · Intermediate English · Fluent in spoken Fon, Goun and Mina',
-      'Francés fluido · Inglés intermedio · Fluidez oral en fon, goun y mina',
-      'Francês fluente · Inglês intermediário · Fluência oral em fon, goun e mina',
-    ),
-  },
+  languageSkills,
 ]

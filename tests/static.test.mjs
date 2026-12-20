@@ -6,6 +6,12 @@ import routes from '../src/routes.json' with { type: 'json' }
 
 const labels = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
 const results = { fr: 'Mes résultats', en: 'My results', es: 'Mis resultados', pt: 'Meus resultados' }
+const languageSkills = {
+  fr: 'Français courant · Anglais intermédiaire',
+  en: 'Fluent French · Intermediate English',
+  es: 'Francés fluido · Inglés intermedio',
+  pt: 'Francês fluente · Inglês intermediário',
+}
 const privacy = { fr: 'Confidentialité', en: 'Privacy', es: 'Privacidad', pt: 'Privacidade' }
 const availability = { fr: 'télétravail', en: 'remote roles', es: 'en remoto', pt: 'trabalho remoto' }
 
@@ -33,6 +39,10 @@ for (const [fr, translations] of Object.entries(routes)) {
       for (const [, asset] of html.matchAll(/(?:href|src)="(\/[^"]+\.(?:jpg|svg|png|pdf|webp|xlsx|woff2))"/g))
         await access('dist' + asset)
       if (fr !== '/') assert.ok(!html.includes('<main class="home"'))
+      if (fr === '/' || fr === '/cv') {
+        assert.ok(html.includes(languageSkills[lang]))
+        assert.doesNotMatch(html, /\b(?:fon|goun|mina)\b/i)
+      }
       if (fr === '/') {
         const [intro, experience] = html.split('<section id="experience"')
         assert.doesNotMatch(intro, /julaya/i)
@@ -45,7 +55,14 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.ok(hero.includes(availability[lang]))
         assert.ok(!hero.includes('payment-results'))
         assert.ok(work.split('</h2>')[0].includes('>' + results[lang]))
-        for (const result of ['/work/routage-mobile-money', '/work/remboursements']) {
+        const cards = work.split('<div class="projects grid">')[1].split('<div class="other-projects">')[0]
+        assert.doesNotMatch(cards, /class="meta"/)
+        const summaries = [...cards.matchAll(/<h3>[^<]+<\/h3><p>([^<]+)<\/p>/g)].map((m) => m[1])
+        assert.equal(summaries.length, 4)
+        assert.match(summaries[0], /54 .+ 5 /)
+        assert.match(summaries[1], /3 .+ 1 /)
+        assert.match(summaries[3], /SIGMA/)
+        for (const result of ['/work/routage-mobile-money', '/work/remboursements', '/work/tarifs-virements', '/work/sigma']) {
           const link = 'href="' + localized(result) + '"'
           assert.ok(!hero.includes(link))
           assert.ok(work.includes(link))
