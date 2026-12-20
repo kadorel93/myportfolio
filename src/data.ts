@@ -10,10 +10,10 @@ export const profile = {
   ),
   role: t('Product Ops · Paiements', 'Product Ops · Payments', 'Product Ops · Pagos', 'Product Ops · Pagamentos'),
   intro: t(
-    'Je travaille en Product Ops à Cotonou. Depuis 2023, je croise les retours clients et les données de paiement pour aider mon équipe à définir les priorités du produit.',
-    'I work in Product Ops in Cotonou. Since 2023, I’ve used customer feedback and payment data to help my team decide what to improve next.',
-    'Trabajo en Product Ops en Cotonú. Desde 2023, combino los comentarios de los clientes con los datos de pago para ayudar a mi equipo a decidir qué mejorar primero.',
-    'Trabalho com Product Ops em Cotonou. Desde 2023, cruzo o feedback dos clientes com os dados de pagamento para ajudar minha equipe a definir as prioridades do produto.',
+    'Je travaille en Product Ops à Cotonou. Depuis 2023, je croise retours clients et données de paiement pour orienter les décisions produit et mesurer leur impact.',
+    'I work in Product Ops in Cotonou. Since 2023, I’ve used customer feedback and payment data to shape product decisions and measure their impact.',
+    'Trabajo en Product Ops en Cotonú. Desde 2023, uso los comentarios de los clientes y los datos de pago para orientar las decisiones de producto y medir su impacto.',
+    'Trabalho com Product Ops em Cotonou. Desde 2023, cruzo o feedback dos clientes com dados de pagamento para orientar decisões de produto e medir seu impacto.',
   ),
   summary: t(
     'Depuis 2023, je travaille sur les paiements B2B en Afrique de l’Ouest. Mon analyse de 54 préfixes sur 5 réseaux a aidé à corriger le routage au Bénin et au Togo. Sur l’un de ces marchés, notre équipe a ramené le délai médian de remboursement de 3 jours à 1 jour entre 2025 et les neuf premiers mois de 2026.',

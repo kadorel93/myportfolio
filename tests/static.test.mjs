@@ -5,6 +5,7 @@ import { access, readFile } from 'node:fs/promises'
 import routes from '../src/routes.json' with { type: 'json' }
 
 const labels = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
+const introWordLimits = { fr: 29, en: 25, es: 29, pt: 28 }
 const results = { fr: 'Mes résultats', en: 'My results', es: 'Mis resultados', pt: 'Meus resultados' }
 const languageSkills = {
   fr: 'Français courant · Anglais intermédiaire',
@@ -77,10 +78,11 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.match(hero, /Product Ops · /)
         const pitch = hero.split('class="intro">')[1].split('</p>')[0]
         assert.match(pitch, /Product Ops.*Coton(ou|ú).*2023/)
-        assert.ok(pitch.trim().split(/\s+/).length <= 35, 'Keep the introduction concise')
+        assert.ok(pitch.trim().split(/\s+/).length <= introWordLimits[lang], 'Keep the introduction concise')
         assert.match(pitch, /retours clients|customer feedback|comentarios de los clientes|feedback dos clientes/i)
         assert.match(pitch, /données de paiement|payment data|datos de pago|dados de pagamento/i)
-        assert.match(pitch, /priorités du produit|decide what to improve|decidir qué mejorar|prioridades do produto/i)
+        assert.match(pitch, /orienter les décisions produit|shape product decisions|orientar las decisiones de producto|orientar decisões de produto/i)
+        assert.match(pitch, /mesurer leur impact|measure their impact|medir su impacto|medir seu impacto/i)
         assert.doesNotMatch(pitch, /investor|fonds|venture studio|companies you back|portefeuille/i)
         assert.doesNotMatch(html, /role-list|Target roles|Postes visés/)
         assert.doesNotMatch(hero, /support|soporte|suporte/i)
