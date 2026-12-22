@@ -76,6 +76,18 @@ button {
   height: 22px;
   background: var(--muted);
   mask: center/contain no-repeat;
+  transition: background-color 0.2s ease;
+}
+/* Show each tool in its brand color on hover. Touch screens keep the monochrome marks. */
+@media (hover: hover) {
+  .tool-list li:hover {
+    background-color: var(--brand, var(--ink));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-list li {
+    transition: none;
+  }
 }
 
 /* Static HTML remains usable until React replaces it, even if the bundle fails. */

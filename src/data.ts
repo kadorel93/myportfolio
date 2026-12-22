@@ -143,16 +143,17 @@ export const education = [
     description: '',
   },
 ]
+// Brand colors shown on hover. Notion and Forest Admin keep the text color.
 export const tools = [
-  ['jira', 'Jira'],
-  ['notion', 'Notion'],
-  ['intercom', 'Intercom'],
-  ['hubspot', 'HubSpot'],
-  ['odoo', 'Odoo'],
-  ['forest-admin', 'Forest Admin'],
-  ['google-sheets', 'Google Sheets'],
-  ['excel', 'Microsoft Excel'],
-  ['slack', 'Slack'],
+  ['jira', 'Jira', '#0052CC'],
+  ['notion', 'Notion', ''],
+  ['intercom', 'Intercom', '#1F8DED'],
+  ['hubspot', 'HubSpot', '#FF7A59'],
+  ['odoo', 'Odoo', '#714B67'],
+  ['forest-admin', 'Forest Admin', ''],
+  ['google-sheets', 'Google Sheets', '#34A853'],
+  ['excel', 'Microsoft Excel', '#217346'],
+  ['slack', 'Slack', '#4A154B'],
 ] as const
 
 export const languageSkills = {
