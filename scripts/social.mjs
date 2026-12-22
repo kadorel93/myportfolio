@@ -46,8 +46,10 @@ try {
   for (const [lang, [title]] of Object.entries(meta['/'])) {
     // Home title format: "Name | Role, Detail".
     const [name, heading = ''] = title.split(' | ')
-    const [role, ...rest] = heading.split(', ')
-    const detail = rest.join(', ')
+    // The blue line shows the field, the line under it the current role.
+    const parts = heading.split(', ')
+    const role = parts.pop()
+    const detail = parts.join(', ')
     if (!role || !detail) throw Error('Expected name | role, detail in home page metadata')
     const sizes = await page.evaluate(
       async ({ name, lang, role, detail }) => {
