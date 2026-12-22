@@ -37,8 +37,8 @@ export const experience = [
     dates: t('Depuis nov. 2025', 'Nov 2025 to present'),
     bullets: [
       t(
-        'Suivi des remboursements avec MTN, Moov et Celtiis, et rapprochement de chaque confirmation avec un crédit, avec la Finance. Au Bénin, le délai médian est passé de 3 jours en 2025 à 1 jour sur les neuf premiers mois de 2026.',
-        'Followed refunds with MTN, Moov and Celtiis and matched each confirmation to a credit with Finance. The median refund time in Benin fell from 3 days in 2025 to 1 day in the first nine months of 2026.',
+        'Suivi des remboursements avec MTN, Moov et Celtiis, et rapprochement de chaque confirmation avec un crédit, avec la Finance.',
+        'Followed refunds with MTN, Moov and Celtiis and matched each confirmation to a credit with Finance.',
       ),
       t(
         'Cartographie des préfixes par réseau, pour corriger les règles qui envoyaient des paiements vers le mauvais opérateur.',
@@ -49,12 +49,12 @@ export const experience = [
         'Compared bank transfer and mobile money fees, proposed new rates in a contract amendment and corrected fees from its effective date.',
       ),
       t(
-        'Test du simulateur de frais PI-SPI sur 3 marchés et correction d’une erreur d’estimation annuelle avant le lancement.',
-        'Tested the PI-SPI fee simulator in 3 markets and caught an error in the annual estimate before launch.',
+        'Test du simulateur de frais PI-SPI et correction d’une erreur d’estimation annuelle avant le lancement.',
+        'Tested the PI-SPI fee simulator and caught an error in the annual estimate before launch.',
       ),
       t(
-        '13 tickets Jira rédigés en 2026, dont celui qui affiche l’heure de chaque validation sur les reçus de paiement.',
-        'Wrote 13 Jira tickets in 2026, including the fix that shows a timestamp for each payment approval on receipts.',
+        'Rédaction de tickets Jira, dont celui qui affiche l’heure de chaque validation sur les reçus de paiement.',
+        'Wrote Jira tickets, including the fix that shows a timestamp for each payment approval on receipts.',
       ),
     ],
   },

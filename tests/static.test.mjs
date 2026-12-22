@@ -84,7 +84,8 @@ for (const [fr, translations] of Object.entries(routes)) {
         const summaries = [...cards.matchAll(/<h3>[^<]+<\/h3><p>([^<]+)<\/p>/g)].map((m) => m[1])
         assert.equal(summaries.length, 4)
         assert.match(summaries[0], /54 .+ 5 /)
-        assert.match(summaries[1], /(Benin|Bénin).+3 .+ 1 /)
+        assert.match(summaries[1], /MTN.*Moov.*Celtiis/)
+        assert.doesNotMatch(html, /3 (jours|days)|13 (tickets|Jira)|3 (marchés|markets)/)
         assert.match(summaries[3], /SIGMA/)
         for (const result of ['/work/routage-mobile-money', '/work/remboursements', '/work/tarifs-virements', '/work/sigma']) {
           const link = 'href="' + localized(result) + '"'

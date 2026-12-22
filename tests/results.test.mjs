@@ -25,7 +25,7 @@ for (const lang of ['en', 'fr']) {
       }
       if (key.endsWith('/remboursements')) {
         assert.match(summary, /MTN.*Moov.*Celtiis/)
-        assert.match(summary, /3 .+ 1 .*2025.*2026/)
+        assert.doesNotMatch(html, /3 (jours|days)|médian|median/i)
       }
       if (key.endsWith('/tarifs-virements')) {
         assert.match(summary, /avenant|amendment/)

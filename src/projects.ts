@@ -112,8 +112,8 @@ export const featured = [
     image: 'refunds',
     href: '/work/remboursements',
     alt: t(
-      'Délai médian de remboursement au Bénin. Trois jours en 2025 et un jour de janvier à septembre 2026.',
-      'Median refund time in Benin. Three days in 2025 and one day from January to September 2026.',
+      'Illustration du suivi d’un remboursement, de la demande à l’opérateur jusqu’au crédit sur le compte de l’entreprise.',
+      'Illustration of a refund tracked from the provider request to the credit in the business account.',
     ),
     title: t(
       'Rembourser les entreprises plus vite',
@@ -126,14 +126,14 @@ export const featured = [
       'A business considers a refund done when the money is back in its account. I followed each case with MTN, Moov and Celtiis and checked every credit with Finance.',
     ),
     metric: t(
-      'De 3 jours à 1 jour',
-      'From 3 days to 1 day',
+      'Chaque crédit vérifié',
+      'Every credit checked',
       'De 3 días a 1 día',
       'De 3 dias para 1 dia',
     ),
     outcome: t(
-      'Au Bénin, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour entre janvier et septembre 2026.',
-      'The median refund time in Benin fell from 3 days in 2025 to 1 day between January and September 2026.',
+      'Une entreprise n’apprenait que son argent était revenu qu’après la vérification du crédit sur son compte.',
+      'A business heard its money was back only once the credit showed in its account.',
     ),
     analysisTitle: t(
       'Suivre chaque remboursement en attente',
@@ -223,12 +223,12 @@ export const otherProjects = [
       'PI-SPI is the instant payment system of the Central Bank of West African States. Before Julaya’s PI-SPI campaign, I tested the fee estimates businesses would see in its simulator.',
     ),
     metric: t(
-      '1 erreur de calcul trouvée avant le lancement',
-      '1 calculation error caught before launch',
+      'Erreur de calcul trouvée avant le lancement',
+      'Calculation error caught before launch',
     ),
     outcome: t(
-      'J’ai testé des scénarios sur 3 marchés et trouvé une erreur dans l’estimation annuelle. L’équipe l’a corrigée avant que les entreprises ne la voient.',
-      'I tested scenarios in 3 markets and found an error in the annual estimate. The team fixed it before businesses saw it.',
+      'J’ai testé plusieurs scénarios et trouvé une erreur dans l’estimation annuelle. L’équipe l’a corrigée avant que les entreprises ne la voient.',
+      'I tested several scenarios and found an error in the annual estimate. The team fixed it before businesses saw it.',
     ),
     analysisTitle: t(
       'Vérifier une année de frais',
@@ -287,8 +287,8 @@ export const otherProjects = [
       'From ticket to fix',
     ),
     deliverable: t(
-      'J’ai décrit l’écart dans un ticket Jira, l’un des 13 que j’ai rédigés en 2026. Après le correctif, chaque validation affiche sa propre date et sa propre heure.',
-      'I described the gap in a Jira ticket, one of 13 I wrote in 2026. After the fix, each approval showed its own date and time.',
+      'J’ai décrit l’écart dans un ticket Jira. Après le correctif, chaque validation affiche sa propre date et sa propre heure.',
+      'I described the gap in a Jira ticket. After the fix, each approval showed its own date and time.',
     ),
   },
   {

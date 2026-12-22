@@ -162,8 +162,8 @@ const highlights = [
     project: refundsCase,
     title: refundsCase.title,
     summary: t(
-      'Au Bénin, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour entre janvier et septembre 2026.',
-      'The median refund time in Benin fell from 3 days in 2025 to 1 day between January and September 2026.',
+      'J’ai suivi chaque remboursement avec MTN, Moov et Celtiis, et vérifié chaque crédit avec la Finance avant de prévenir l’entreprise.',
+      'I followed each refund with MTN, Moov and Celtiis and checked every credit with Finance before telling the business.',
     ),
   },
   {
@@ -237,7 +237,7 @@ function SelectedWork() {
                 [
                   simulator.href,
                   t('Simulateur PI-SPI', 'PI-SPI fee simulator'),
-                  t('Testé sur 3 marchés avant le lancement', 'Tested in 3 markets before launch'),
+                  t('Testé avant le lancement', 'Tested before launch'),
                 ],
                 [
                   receipt.href + '#spec',
