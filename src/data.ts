@@ -11,8 +11,8 @@ export const profile = {
     'I am Country Support Lead at Julaya, a B2B payments company in Benin and Togo. I run support for both markets on my own. I use customer cases and payment data to show product and operations teams what to fix, then I measure the result.',
   ),
   summary: t(
-    'Depuis 2023, je gère le support des paiements B2B au Bénin et au Togo. Du 1er janvier au 7 décembre 2026, j’ai clôturé 400 conversations sur Intercom en 1 h 25 en moyenne, et les 40 avis reçus étaient positifs. Ma cartographie de 54 préfixes sur 5 réseaux a permis à l’équipe technique de corriger le routage Mobile Money dans les deux pays.',
-    'Since 2023, I have handled B2B payments support in Benin and Togo. From January 1 to December 7, 2026, I closed 400 Intercom conversations in 1 h 25 min on average, and all 40 ratings were positive. My map of 54 phone prefixes across 5 networks helped engineering fix mobile money routing in both countries.',
+    'Depuis 2023, je gère le support des paiements B2B au Bénin et au Togo. Ma cartographie de 54 préfixes sur 5 réseaux a permis à l’équipe technique de corriger le routage Mobile Money dans les deux pays.',
+    'Since 2023, I have handled B2B payments support in Benin and Togo. My map of 54 phone prefixes across 5 networks helped engineering fix mobile money routing in both countries.',
   ),
   description: t(
     'Je pars de ce que les clients signalent et je le vérifie dans les données de transaction. Avec l’équipe, je décide quoi corriger en premier, puis je mesure ce qui a changé pour les clients.',

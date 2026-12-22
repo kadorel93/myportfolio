@@ -325,20 +325,6 @@ function Entry({
         </span>
         <div className="meta">
           {dates && <p>{dates}</p>}
-          {item === currentRole && (
-            <p
-              className="accent role-result"
-              title={t(
-                'Intercom · Du 1er janvier au 7 décembre 2026',
-                'Intercom · January 1 to December 7, 2026',
-              )}
-            >
-              {t(
-                '400 conversations clôturées en 2026, en 1 h 25 en moyenne',
-                '400 conversations closed in 2026, 1 h 25 min on average',
-              )}
-            </p>
-          )}
         </div>
       </div>
       <div className="entry-body">{children}</div>

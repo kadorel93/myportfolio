@@ -91,7 +91,7 @@ for (const [fr, translations] of Object.entries(routes)) {
           assert.ok(!hero.includes(link))
           assert.ok(work.includes(link))
         }
-        assert.match(experience, /400 conversations/)
+        assert.doesNotMatch(html, /400 conversations|1 h 25|40 (avis|ratings)/)
         const example = localized('/work/validation-recus')
         assert.ok(html.includes('href="' + example + '#spec"'))
       }
@@ -99,7 +99,8 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.ok(html.includes('<span>' + results[lang] + '</span>'))
         assert.match(html, /class="resume-mobility">Cotonou/)
         const summary = html.split('class="resume-summary">')[1].split('</p>')[0]
-        assert.match(summary, /2023.*400 .+1 h 25.+40 .+54 .+5 /)
+        assert.match(summary, /2023.*54 .+5 /)
+        assert.doesNotMatch(html, /400 |1 h 25|40 (avis|ratings)/)
         assert.match(html, /class="resume-title">(Country Support Lead|Responsable Pays Support), Julaya/)
         assert.doesNotMatch(html, /class="resume-collaboration"/)
         assert.doesNotMatch(html, /Save as PDF|Enregistrer en PDF/)
