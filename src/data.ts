@@ -68,8 +68,8 @@ export const experience = [
     dates: t('Févr. 2023 à oct. 2025', 'Feb 2023 to Oct 2025'),
     bullets: [
       t(
-        'Onboarding de 110 des 122 comptes entreprises ouverts au Bénin et au Togo depuis janvier 2024, et formation des équipes clientes.',
-        'Onboarded 110 of the 122 business accounts opened in Benin and Togo since January 2024, and trained client teams.',
+        'Onboarding des nouveaux comptes entreprises au Bénin et au Togo, et formation des équipes clientes.',
+        'Onboarded new business accounts in Benin and Togo and trained client teams.',
       ),
       t(
         'Cartographie du traitement des demandes dans HubSpot pour préparer le passage à Intercom.',

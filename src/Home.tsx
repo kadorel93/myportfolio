@@ -368,8 +368,8 @@ function Journey() {
                   </h3>
                   <p className="secondary body-copy">
                     {t(
-                      'J’ai fait l’onboarding de 110 des 122 comptes entreprises ouverts au Bénin et au Togo depuis janvier 2024, et préparé le passage de HubSpot à Intercom.',
-                      'I onboarded 110 of the 122 business accounts opened in Benin and Togo since January 2024 and prepared the move from HubSpot to Intercom.',
+                      'J’ai fait l’onboarding des nouveaux comptes entreprises au Bénin et au Togo, et préparé le passage de HubSpot à Intercom.',
+                      'I onboarded new business accounts in Benin and Togo and prepared the move from HubSpot to Intercom.',
                     )}
                   </p>
                   <p className="secondary body-copy">

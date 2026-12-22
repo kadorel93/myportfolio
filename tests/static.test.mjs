@@ -66,7 +66,7 @@ for (const [fr, translations] of Object.entries(routes)) {
         assert.ok(html.includes(languageSkills[lang]))
         assert.doesNotMatch(html, /venture studio|fonds d’investissement|investment funds/i)
         assert.doesNotMatch(html, /\b(?:fon|goun|mina)\b/i)
-        assert.match(html, /110 .+122 /)
+        assert.doesNotMatch(html, /110 .+122 /)
       }
       if (fr === '/') {
         const [intro, experience] = html.split('<section id="experience"')

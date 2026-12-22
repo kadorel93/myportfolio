@@ -25,8 +25,8 @@ type Role = {
 }
 
 const highlights = {
-  fr: /(54 préfixes sur 5 réseaux|3 jours en 2025 à 1 jour|110 des 122 comptes|3 marchés|SIGMA)/g,
-  en: /(54 phone prefixes across 5 networks|3 days in 2025 to 1 day|110 of the 122 business accounts|3 markets|SIGMA)/g,
+  fr: /(54 préfixes sur 5 réseaux|3 jours en 2025 à 1 jour|3 marchés|SIGMA)/g,
+  en: /(54 phone prefixes across 5 networks|3 days in 2025 to 1 day|3 markets|SIGMA)/g,
 }
 
 function Highlight({ text }: { text: string }) {
