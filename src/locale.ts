@@ -1,23 +1,24 @@
 import routes from './routes.json'
 
-export const languages = ['fr', 'en', 'es', 'pt'] as const
+export const languages = ['fr', 'en'] as const
 export type Language = (typeof languages)[number]
 
 const pathname = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'
 // English owns the root. Existing unprefixed project and CV URLs stay French.
 const prefix = pathname.split('/')[1]
 export const lang: Language = pathname === '/' ? 'en' : languages.find((code) => prefix === code) ?? 'fr'
-export const t = (fr: string, en: string, es: string, pt: string) => ({ fr, en, es, pt })[lang]
+// Spanish and Portuguese were removed in December 2026. Old calls may still pass them; they are ignored.
+export const t = (fr: string, en: string, _es?: string, _pt?: string) => ({ fr, en })[lang]
 
-export const resultsLabel = t('Mes résultats', 'My results', 'Mis resultados', 'Meus resultados')
+export const resultsLabel = t('Résultats', 'Results')
 
 // Original French paths and anchors remain the internal keys.
 type PathMap = Record<string, Partial<Record<Language, string>>>
 const pagePaths: PathMap = routes
 const anchors: PathMap = {
-  outils: { en: 'tools', es: 'herramientas', pt: 'ferramentas' },
-  formation: { en: 'education', es: 'formacion', pt: 'formacao' },
-  competences: { en: 'skills', es: 'competencias', pt: 'competencias' },
+  outils: { en: 'tools' },
+  formation: { en: 'education' },
+  competences: { en: 'skills' },
 }
 
 function original(map: PathMap, value: string) {

@@ -431,21 +431,11 @@ export function Dashboard() {
     <main className="details-page dashboard">
       <div className="details-grid">
         <div className="dashboard-header">
-          <p className="details-label">
-            {t(
-              'Projet personnel · Données fictives',
-              'Personal project · Simulated data',
-              'Proyecto personal · Datos simulados',
-              'Projeto pessoal · Dados simulados',
-            )}
-          </p>
-          <h1>{t('Suivi des paiements', 'Payments dashboard', 'Panel de pagos', 'Painel de pagamentos')}</h1>
+          <h1>{t('Tableau de bord des paiements', 'Payments dashboard')}</h1>
           <p>
             {t(
-              'Deux marchés, trois réseaux et 28 jours de paiements simulés. Quel réseau explique la baisse du taux de réussite ?',
-              'Two markets, three networks and 28 days of simulated payments. Which network drove the drop in success rate?',
-              'Dos mercados, tres redes y 28 días de pagos simulados. ¿Qué red explica la caída de la tasa de éxito?',
-              'Dois mercados, três redes e 28 dias de pagamentos simulados. Qual rede explica a queda na taxa de sucesso?',
+              'Un projet personnel sur données fictives : deux marchés, trois réseaux et 28 jours de paiements. Quel réseau explique la baisse du taux de réussite ?',
+              'A personal project with simulated data: two markets, three networks and 28 days of payments. Which network caused the drop in success rate?',
             )}
           </p>
         </div>

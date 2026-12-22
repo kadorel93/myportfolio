@@ -13,8 +13,8 @@ const policies = [
   {
     heading: t('Messages', 'Messages', 'Mensajes', 'Mensagens'),
     text: t(
-      'Le formulaire de contact ouvre votre application de messagerie avec un brouillon prérempli. Le site ne conserve pas les informations saisies. Je reçois votre message et vos coordonnées uniquement si vous envoyez le courriel depuis votre messagerie.',
-      'The contact form opens a draft in your email app. This site doesn’t store the information you enter. I only receive your message and contact details if you send the email.',
+      'Le lien « M’écrire » ouvre votre application de messagerie. Le site ne collecte aucune donnée. Je reçois votre message uniquement si vous l’envoyez depuis votre messagerie.',
+      'The “Email me” link opens your email app. This site collects no data. I only receive your message if you send it from your email app.',
       'El formulario de contacto abre en tu aplicación de correo un borrador con los datos que has introducido. Este sitio no guarda esos datos. Solo recibo tu mensaje y tus datos de contacto si envías el correo.',
       'O formulário de contato abre um rascunho já preenchido no seu aplicativo de e-mail. O site não armazena os dados que você informa. Só recebo sua mensagem e seus dados de contato se você enviar o e-mail.',
     ),
@@ -31,15 +31,6 @@ const policies = [
       'If you choose a light or dark theme, this site saves your preference in your browser’s local storage. You can change your preference at any time or remove it by clearing the site’s data in your browser.',
       'Si eliges el tema claro u oscuro, este sitio guarda tu elección en el almacenamiento local de tu navegador. Puedes cambiarla en cualquier momento o eliminarla borrando los datos de este sitio en tu navegador.',
       'Se você escolher o tema claro ou escuro, o site salva essa preferência no armazenamento local do seu navegador. Você pode alterá-la a qualquer momento ou removê-la apagando os dados deste site no navegador.',
-    ),
-  },
-  {
-    heading: t('Météo à Cotonou', 'Weather in Cotonou', 'El tiempo en Cotonou', 'Tempo em Cotonou'),
-    text: t(
-      'Pour afficher la météo, votre navigateur contacte Open-Meteo avec les coordonnées fixes de Cotonou. Open-Meteo reçoit votre adresse IP. Le site ne demande pas votre position.',
-      'To display the weather, your browser contacts Open-Meteo using fixed coordinates for Cotonou. Open-Meteo receives your IP address. This site does not request your location.',
-      'Para mostrar el tiempo, tu navegador consulta Open-Meteo con las coordenadas fijas de Cotonou. Open-Meteo recibe tu dirección IP. Este sitio no solicita tu ubicación.',
-      'Para mostrar as condições do tempo, seu navegador consulta o Open-Meteo com as coordenadas fixas de Cotonou. O Open-Meteo recebe seu endereço IP. Este site não solicita sua localização.',
     ),
   },
   {
@@ -91,7 +82,6 @@ function CaseNote({ index }: { index: number }) {
         </motion.div>
       </header>
       <aside className="details-meta">
-        <p className="details-label">{resultsLabel}</p>
         <p>{item.role}</p>
         <p>{item.company}</p>
         {item.year && <p>{item.year}</p>}
@@ -119,7 +109,7 @@ function CaseNote({ index }: { index: number }) {
           <a className="try-case" href="#tests">
             {t(
               'Voir les cas de test',
-              'Explore test cases',
+              'Explore the test cases',
               'Ver los casos de prueba',
               'Ver os casos de teste',
             )}
@@ -137,14 +127,22 @@ function CaseNote({ index }: { index: number }) {
         )}
       </aside>
       <article className="details-article details-body">
+        {'contextTitle' in item && (
+          <motion.div {...reveal} className="details-text">
+            <h2>{item.contextTitle}</h2>
+            <p>{item.context}</p>
+          </motion.div>
+        )}
         <motion.div {...reveal} className="details-text">
           <h2>{item.analysisTitle}</h2>
           <p>{item.analysis}</p>
         </motion.div>
-        <motion.div {...reveal} className="details-text">
-          <h2>{item.resultTitle}</h2>
-          <p>{item.deliverable}</p>
-        </motion.div>
+        {item.resultTitle && (
+          <motion.div {...reveal} className="details-text">
+            <h2>{item.resultTitle}</h2>
+            <p>{item.deliverable}</p>
+          </motion.div>
+        )}
         <motion.figure {...reveal}>
           <div className="details-image">
             <img alt={item.alt} width={1600} height={1200} src={illustration(item.image)} />

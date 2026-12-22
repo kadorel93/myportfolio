@@ -1,4 +1,4 @@
-import { t, localize, illustration, canonicalPath, resultsLabel } from './locale'
+import { t, localize, illustration, resultsLabel } from './locale'
 import { Tools } from './Tools'
 import {
   flagship,
@@ -19,13 +19,13 @@ import {
   currentRole,
   onboardingRole,
   sigmaRole,
+  moovRole,
   education,
   skills,
 } from './data'
-import { AvailabilityDot, openContact } from './Nav'
+import { AvailabilityDot } from './Nav'
 import { DashboardPreview } from './DashboardPreview'
-import { CotonouCaption, Time } from './Cotonou'
-import { printResume } from './Resume'
+import { CotonouCaption } from './Cotonou'
 import './home.css'
 
 const appear = {
@@ -45,8 +45,6 @@ function LinkedIn() {
       aria-label={t(
         `Profil LinkedIn · ${profile.name} (nouvel onglet)`,
         `LinkedIn profile · ${profile.name} (opens in a new tab)`,
-        `Perfil de LinkedIn · ${profile.name} (nueva pestaña)`,
-        `Perfil do LinkedIn · ${profile.name} (nova aba)`,
       )}
     >
       <img src="/tools/linkedin.svg" width="17" height="17" alt="" /> LinkedIn
@@ -78,9 +76,7 @@ function PdfLink({ hero = false }: { hero?: boolean }) {
       download
       whileTap={{ scale: 0.97 }}
     >
-      {hero
-        ? t('Télécharger mon CV (PDF)', 'Download Resume', 'Descargar CV (PDF)', 'Baixar currículo (PDF)')
-        : t('CV PDF', 'Download Resume', 'CV en PDF', 'Currículo em PDF')}
+      {t('Télécharger mon CV (PDF)', 'Download resume (PDF)')}
     </motion.a>
   )
 }
@@ -103,9 +99,6 @@ function Hero() {
       </figure>
       <div className="hero-inner frame">
         <div className="hero-text flex flex-col items-start gap-[20px]">
-          <motion.p {...appear} className="profession">
-            {profile.role}
-          </motion.p>
           <h1 aria-label={profile.name}>
             {profile.name.split(' ').map((word, index) => (
               <span aria-hidden key={word}>
@@ -147,7 +140,7 @@ function Hero() {
               href={'mailto:' + profile.email}
               whileTap={{ scale: 0.97 }}
             >
-              {t('M’écrire', 'Email me', 'Escríbeme', 'Escreva-me')}
+              {t('M’écrire', 'Email me')}
             </motion.a>
           </motion.div>
         </div>
@@ -159,62 +152,34 @@ function Hero() {
 const highlights = [
   {
     project: flagship,
-    title: t(
-      'Fiabiliser les paiements Mobile Money',
-      'Making mobile money payments more reliable',
-      'Mejorar la fiabilidad de los pagos con dinero móvil',
-      'Tornar os pagamentos com dinheiro móvel mais confiáveis',
-    ),
+    title: flagship.title,
     summary: t(
-      'J’ai cartographié 54 préfixes sur 5 réseaux pour identifier les erreurs de routage. Ce travail a permis à l’équipe technique de déployer des correctifs au Bénin et au Togo.',
-      'I mapped 54 phone prefixes across 5 networks to pinpoint routing errors. The engineering team used that work to roll out fixes in Benin and Togo.',
-      'Elaboré un mapa de 54 prefijos telefónicos de 5 redes para detectar errores de enrutamiento. Con esa información, el equipo técnico pudo aplicar las correcciones en Benín y Togo.',
-      'Mapeei 54 prefixos telefônicos em 5 redes para identificar erros de roteamento. Com esse levantamento, a equipe técnica pôde implementar as correções no Benim e no Togo.',
+      'J’ai cartographié 54 préfixes sur 5 réseaux. L’équipe technique s’en est servie pour corriger le routage au Bénin et au Togo.',
+      'I mapped 54 phone prefixes across 5 networks. Engineering used the map to fix routing in Benin and Togo.',
     ),
   },
   {
     project: refundsCase,
-    title: t(
-      'Réduire les délais de remboursement',
-      'Reducing refund times',
-      'Reducir los plazos de reembolso',
-      'Reduzir os prazos de reembolso',
-    ),
+    title: refundsCase.title,
     summary: t(
-      'J’ai coordonné le suivi des remboursements avec les opérateurs et l’équipe Finance. Sur un marché, nous avons ramené le délai médian de 3 jours à 1 jour.',
-      'I coordinated refund tracking with payment providers and our finance team. In one market, we cut the median refund time from 3 days to 1 day.',
-      'Coordiné el seguimiento de los reembolsos con los operadores y el equipo de finanzas. En uno de nuestros mercados, redujimos la mediana del plazo de reembolso de 3 días a 1 día.',
-      'Coordenei o acompanhamento dos reembolsos com as operadoras e a equipe financeira. Em um dos nossos mercados, reduzimos o prazo mediano de reembolso de 3 dias para 1 dia.',
+      'Au Bénin, le délai médian de remboursement est passé de 3 jours en 2025 à 1 jour entre janvier et septembre 2026.',
+      'The median refund time in Benin fell from 3 days in 2025 to 1 day between January and September 2026.',
     ),
   },
   {
     project: pricingCase,
-    title: t(
-      'Repenser la tarification des virements',
-      'Rethinking bank transfer fees',
-      'Replantear las tarifas de las transferencias bancarias',
-      'Repensar as tarifas das transferências bancárias',
-    ),
+    title: pricingCase.title,
     summary: t(
-      'En comparant le coût des virements à celui du Mobile Money, j’ai initié une révision tarifaire, proposé de nouveaux taux et régularisé les frais facturés.',
-      'I compared what businesses paid for bank transfers and mobile money payments. I then initiated a pricing review, proposed new rates and adjusted the fees already charged.',
-      'Tras comparar el coste de las transferencias bancarias con el de los pagos con dinero móvil, inicié una revisión de las tarifas, propuse nuevas tasas y ajusté las comisiones cobradas.',
-      'Ao comparar o custo das transferências bancárias com o dos pagamentos com dinheiro móvel, iniciei uma revisão das tarifas, propus novas taxas e ajustei os valores cobrados.',
+      'J’ai comparé le coût d’un virement bancaire et d’un paiement Mobile Money, proposé de nouveaux taux dans un avenant, puis régularisé les frais facturés après sa date d’effet.',
+      'I compared what businesses paid for bank transfers and mobile money, proposed new rates in a contract amendment, then corrected fees charged after its effective date.',
     ),
   },
   {
     project: sigmaCase,
-    title: t(
-      'Faire évoluer une plateforme de microcrédit',
-      'Improving a microcredit platform',
-      'Mejorar una plataforma de microcréditos',
-      'Aprimorar uma plataforma de microcrédito',
-    ),
+    title: sigmaCase.title,
     summary: t(
-      'J’ai traduit les besoins métier en spécifications fonctionnelles et testé les évolutions de SIGMA avec les développeurs avant leur mise en production.',
-      'I turned business requirements into functional specifications and tested changes to SIGMA with the developers before release.',
-      'Traduje las necesidades del negocio en especificaciones funcionales y probé los cambios en SIGMA con los desarrolladores antes de su puesta en producción.',
-      'Traduzi as necessidades do negócio em especificações funcionais e testei as alterações no SIGMA com os desenvolvedores antes de colocá-las em produção.',
+      'J’ai rédigé les spécifications fonctionnelles et les cas de test de SIGMA, la plateforme du Fonds national de la microfinance du Bénin pour suivre les microcrédits.',
+      'I wrote the functional specifications and test cases for SIGMA, the platform Benin’s National Microfinance Fund uses to track microloans.',
     ),
   },
 ]
@@ -266,50 +231,23 @@ function SelectedWork() {
             ))}
           </div>
           <div className="other-projects">
-            <motion.h3 {...appear}>
-              {t(
-                'Autres réalisations & Prototype',
-                'More projects & prototype',
-                'Otros proyectos y prototipo',
-                'Outros projetos e protótipo',
-              )}
-            </motion.h3>
+            <motion.h3 {...appear}>{t('Autres projets', 'Other projects')}</motion.h3>
             <div className="other-grid grid">
               {[
                 [
                   simulator.href,
-                  t(
-                    'Simulateur PI-SPI',
-                    'PI-SPI fee simulator',
-                    'Simulador de comisiones PI-SPI',
-                    'Simulador de tarifas do PI-SPI',
-                  ),
-                  t('Tests fonctionnels', 'Functional testing', 'Pruebas funcionales', 'Testes funcionais'),
+                  t('Simulateur PI-SPI', 'PI-SPI fee simulator'),
+                  t('Testé sur 3 marchés avant le lancement', 'Tested in 3 markets before launch'),
                 ],
                 [
                   receipt.href + '#spec',
-                  t(
-                    'Spécification du reçu',
-                    'Receipt specification',
-                    'Especificación del recibo',
-                    'Especificação do comprovante',
-                  ),
-                  t(
-                    'Validation des paiements',
-                    'Payment approvals',
-                    'Aprobación de pagos',
-                    'Aprovação de pagamentos',
-                  ),
+                  t('Spécification du reçu de paiement', 'Payment receipt specification'),
+                  t('Une heure par validation', 'One timestamp per approval'),
                 ],
                 [
                   '/tableau-de-bord',
-                  t(
-                    'Tableau de bord interactif',
-                    'Interactive dashboard',
-                    'Panel interactivo',
-                    'Painel interativo',
-                  ),
-                  t('Données fictives', 'Simulated data', 'Datos ficticios', 'Dados fictícios'),
+                  t('Tableau de bord des paiements', 'Payments dashboard'),
+                  t('Données fictives', 'Simulated data'),
                 ],
               ].map(([href, label, description]) => (
                 <motion.a
@@ -332,10 +270,8 @@ function SelectedWork() {
           </div>
           <motion.p {...appear} className="project-note meta">
             {t(
-              'Chiffres à jour au quatrième trimestre 2026. Chaque projet précise la période de mesure.',
-              'Figures as of Q4 2026. Each project lists the measurement period.',
-              'Indicadores operativos al cierre del cuarto trimestre de 2026. Cada proyecto detalla el período de análisis.',
-              'Indicadores operacionais do quarto trimestre de 2026. Cada projeto informa o período de análise.',
+              'Chiffres à jour en décembre 2026. Chaque projet précise sa période de mesure.',
+              'Figures as of December 2026. Each project gives its own measurement period.',
             )}
           </motion.p>
         </div>
@@ -388,22 +324,18 @@ function Entry({
           )}
         </span>
         <div className="meta">
-          <p>{dates}</p>
+          {dates && <p>{dates}</p>}
           {item === currentRole && (
             <p
               className="accent role-result"
               title={t(
                 'Intercom · Du 1er janvier au 7 décembre 2026',
                 'Intercom · January 1 to December 7, 2026',
-                'Intercom · Del 1 de enero al 7 de diciembre de 2026',
-                'Intercom · De 1º de janeiro a 7 de dezembro de 2026',
               )}
             >
               {t(
-                'Résolution en 1 h 25 en moyenne',
-                '1 h 25 min average resolution time',
-                'Resolución media en 1 h 25 min',
-                'Resolução média em 1 h 25 min',
+                '400 conversations clôturées en 2026, en 1 h 25 en moyenne',
+                '400 conversations closed in 2026, 1 h 25 min on average',
               )}
             </p>
           )}
@@ -419,84 +351,71 @@ function Journey() {
     <section id="experience" className="block-section">
       <div className="frame ruled">
         <motion.h2 {...appear} className="section-title">
-          {t('Parcours', 'Experience', 'Experiencia', 'Experiência')}
+          {t('Parcours', 'Experience')}
         </motion.h2>
         <ol className="timeline">
           {experience.map((item) => {
             if (item === currentRole)
               return (
-                <Entry key={item.title} item={item} dates={flagship.year}>
+                <Entry key={item.title} item={item}>
                   <h3>
-                    {item.company} — {item.title}
+                    {item.title}, {item.company}
                   </h3>
                   <p className="secondary body-copy">
                     {t(
-                      'Support B2B en solo sur deux marchés · Liaison opérateurs/Finance · Référent technique ',
-                      'Solo B2B support in two markets · Operator and Finance liaison · Technical contact for ',
-                      'Responsable único del soporte B2B en dos mercados · Coordinación con operadores y finanzas · Referente técnico de ',
-                      'Responsável pelo suporte B2B em dois mercados · Coordenação com operadoras e equipe financeira · Referência técnica em ',
+                      'Je gère seul le support B2B du Bénin et du Togo. Je suis l’interlocuteur support des opérateurs Mobile Money et de la Finance, et le référent technique ',
+                      'I run B2B support for Benin and Togo on my own. I am the support contact for mobile money operators and Finance, and the technical contact for ',
                     )}
-                    <a
-                      href={localize(aliases.href)}
-                      aria-label={t(
-                        'PI-SPI · Gestion des alias',
-                        'PI-SPI · Managing aliases',
-                        'PI-SPI · Gestión de alias',
-                        'PI-SPI · Gestão de identificadores',
-                      )}
-                    >
-                      PI-SPI
-                    </a>
-                  </p>
-                  <a className="role-case" href={localize('/#work')}>
+                    <a href={localize(aliases.href)}>PI-SPI</a>
                     {t(
-                      'Voir mes résultats',
-                      'View my results',
-                      'Ver mis resultados',
-                      'Ver meus resultados',
+                      ', le système de paiement instantané de la BCEAO.',
+                      ', the instant payment system of the Central Bank of West African States (BCEAO).',
                     )}
-                  </a>
+                  </p>
                 </Entry>
               )
             if (item === onboardingRole)
               return (
-                <Entry
-                  key={item.title}
-                  item={item}
-                  dates={t(
-                    'Févr. 2023 – oct. 2025',
-                    'Feb 2023 – Oct 2025',
-                    'Feb. 2023 – oct. 2025',
-                    'Fev. 2023 – out. 2025',
-                  )}
-                >
+                <Entry key={item.title} item={item}>
                   <h3>
-                    {item.company} — {t(
-                      'SDR & Onboarder',
-                      'SDR & Onboarding',
-                      'SDR e incorporación de clientes',
-                      'SDR e integração de clientes',
-                    )}
+                    {item.title}, {item.company}
                   </h3>
                   <p className="secondary body-copy">
-                    <a href={localize(migration.href)}>
-                      {t('Migration du support', 'Support migration', 'Migración del soporte', 'Migração do suporte')}
-                    </a>
+                    {t(
+                      'J’ai fait l’onboarding de 110 des 122 comptes entreprises ouverts au Bénin et au Togo depuis janvier 2024, et préparé le passage de HubSpot à Intercom.',
+                      'I onboarded 110 of the 122 business accounts opened in Benin and Togo since January 2024 and prepared the move from HubSpot to Intercom.',
+                    )}
+                  </p>
+                  <p className="secondary body-copy">
+                    <a href={localize(migration.href)}>{t('Migration du support', 'Support migration')}</a>
                     {' · '}
-                    <a href={localize(callCosts.href)}>{t('Coûts d’appels', 'Call costs', 'Costes de llamadas', 'Custos das chamadas')}</a>
+                    <a href={localize(callCosts.href)}>{t('Coûts d’appels', 'Call costs')}</a>
                   </p>
                 </Entry>
               )
             if (item === sigmaRole)
               return (
                 <Entry key={item.title} item={item}>
-                  <h3>ADS — {item.title}</h3>
+                  <h3>
+                    {item.title}, {item.company}
+                  </h3>
+                  <p className="secondary body-copy">
+                    <a href={localize(sigmaCase.href)}>
+                      {t('SIGMA, suivi des microcrédits', 'SIGMA, microloan tracking')}
+                    </a>
+                  </p>
+                </Entry>
+              )
+            if (item === moovRole)
+              return (
+                <Entry key={item.title} item={item}>
+                  <h3>
+                    {item.title}, {item.company}
+                  </h3>
                   <p className="secondary body-copy">
                     {t(
-                      'SIGMA · Suivi des microcrédits',
-                      'SIGMA · Microloan tracking',
-                      'SIGMA · Seguimiento de microcréditos',
-                      'SIGMA · Acompanhamento de microcréditos',
+                      'Vente et dépannage de modems, clés internet et téléphones en agence.',
+                      'I sold and repaired modems, internet keys and phones in a retail branch.',
                     )}
                   </p>
                 </Entry>
@@ -504,7 +423,7 @@ function Journey() {
             return (
               <Entry key={item.title} item={item}>
                 <h3>
-                  {item.company} — {item.title}
+                  {item.title}, {item.company}
                 </h3>
               </Entry>
             )
@@ -513,7 +432,7 @@ function Journey() {
       </div>
       <div className="frame education ruled" id={t('formation', 'education', 'formacion', 'formacao')}>
         <motion.h2 {...appear} className="section-title">
-          {t('Formation', 'Education', 'Formación', 'Formação')}
+          {t('Formation', 'Education')}
         </motion.h2>
         <ol className="timeline">
           {education.map((item) => (
@@ -555,47 +474,31 @@ function SkillsAndContact() {
         </div>
         <div className="ruled index-grid" id="contact">
           <motion.h2 {...appear}>
-            {t(
-              'Travailler ensemble à distance',
-              'Working together remotely',
-              'Trabajar juntos a distancia',
-              'Trabalho em equipe a distância',
-            )}
+            {t('Travailler ensemble à distance', 'Working together remotely')}
           </motion.h2>
           <div className="flex flex-col gap-[24px]">
             <motion.p {...appear} className="body-copy remote-work">
-              {profile.collaboration}
-            </motion.p>
-            <motion.p {...appear} className="body-copy remote-work">
               {t(
-                'Je décris dans Jira le problème, le résultat attendu et les tests à effectuer. Même avec le décalage horaire, l’équipe peut avancer sans attendre une réunion.',
-                'I document the issue, expected behaviour and test cases in Jira. Teammates in other time zones can pick up the work without waiting for a meeting.',
-                'En Jira describo el problema, el resultado esperado y las pruebas necesarias. Así, el equipo puede avanzar desde cualquier zona horaria sin esperar a una reunión.',
-                'Registro no Jira o problema, o resultado esperado e os testes necessários. Mesmo em fusos horários diferentes, a equipe pode avançar sem esperar por uma reunião.',
-              )}
+                'Je décris chaque problème dans Jira avec son contexte, le résultat attendu et les cas de test. Un collègue dans un autre fuseau horaire peut s’y mettre sans attendre une réunion.',
+                'I write each issue in Jira with its context, the expected result and the test cases. A teammate in another time zone can start without waiting for a meeting.',
+              )}{' '}
               <a href={localize(receipt.href + '#spec')}>
-                {t(
-                  'Voir un exemple sur les reçus de paiement',
-                  'See a payment receipt example',
-                  'Ver un ejemplo de recibo de pago',
-                  'Ver um exemplo de comprovante de pagamento',
-                )}
+                {t('Voir une spécification de reçu', 'See a receipt specification')}
               </a>
             </motion.p>
             <motion.div {...appear} className="contact-row flex justify-between items-center">
               <div className="contact-info">
                 <Links />
-                <p className="meta">{profile.mobility}</p>
+                <p className="meta">{profile.mobility}, UTC+1</p>
               </div>
               <div className="contact-actions flex flex-wrap gap-[12px]">
-                <motion.button
+                <motion.a
                   className="pill"
-                  type="button"
-                  onClick={openContact}
+                  href={'mailto:' + profile.email}
                   whileTap={{ scale: 0.97 }}
                 >
-                  {t('Échanger avec moi', 'Get in touch', 'Hablemos', 'Fale comigo')}
-                </motion.button>
+                  {t('M’écrire', 'Email me')}
+                </motion.a>
                 <PdfLink />
               </div>
             </motion.div>
@@ -616,20 +519,12 @@ export function Footer() {
             <Links />
           </div>
           <div className="foot-nav flex flex-col items-end gap-[8px]">
-            {canonicalPath === '/' ? (
-              <a href={localize('/cv')}>{t('CV en ligne', 'View Resume', 'Ver CV', 'Ver currículo')}</a>
-            ) : (
-              <button className="flex items-center gap-[8px] py-[4px]" onClick={printResume}>
-                {t('Mon CV en PDF', 'Save Resume as PDF', 'Guardar CV en PDF', 'Salvar currículo em PDF')}
-
-              </button>
-            )}
-            <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy', 'Privacidad', 'Privacidade')}</a>
+            <a href={localize('/cv')}>{t('CV', 'Resume')}</a>
+            <a href={localize('/privacy')}>{t('Confidentialité', 'Privacy')}</a>
           </div>
         </div>
         <div className="foot-bottom meta flex items-center justify-between gap-[8px]">
           <p>© 2026 {profile.name}</p>
-          <Time />
         </div>
       </div>
     </footer>

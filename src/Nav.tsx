@@ -6,8 +6,8 @@ import './nav.css'
 
 const links = [
   [resultsLabel, '/#work'],
-  [t('Mon CV', 'My Resume', 'Mi CV', 'Currículo'), '/cv'],
-  [t('Contact', 'Contact', 'Contacto', 'Contato'), '/#contact'],
+  [t('CV', 'Resume'), '/cv'],
+  [t('Contact', 'Contact'), '/#contact'],
 ]
 
 function initialTheme() {
@@ -61,7 +61,7 @@ export function AvailabilityDot() {
   return <span className="availability-dot" aria-hidden="true" />
 }
 
-const languageNames = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' }
+const languageNames = { fr: 'Français', en: 'English' }
 
 function LanguageMenu({ hash, query, onOpen }: { hash: string; query: string; onOpen: () => void }) {
   const menu = useRef<HTMLDetailsElement>(null)

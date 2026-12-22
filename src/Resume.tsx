@@ -25,10 +25,8 @@ type Role = {
 }
 
 const highlights = {
-  fr: /(54 préfixes sur 5 réseaux|3 jours à 1 jour|MTN, Moov et Celtiis|de nouveaux taux|PI-SPI sur 3 marchés|SIGMA)/g,
-  en: /(54 phone prefixes across 5 networks|3 days to 1 day|MTN, Moov and Celtiis|new rates|PI-SPI fee simulator across 3 markets|SIGMA)/g,
-  es: /(54 prefijos de 5 redes|3 días a 1 día|MTN, Moov y Celtiis|nuevas tarifas|PI-SPI en 3 mercados|SIGMA)/g,
-  pt: /(54 prefixos de 5 redes|3 dias para 1 dia|MTN, a Moov e a Celtiis|novas taxas|PI-SPI em 3 mercados|SIGMA)/g,
+  fr: /(400 conversations|1 h 25|54 préfixes sur 5 réseaux|3 jours en 2025 à 1 jour|110 des 122 comptes|3 marchés|SIGMA)/g,
+  en: /(400 Intercom conversations|1 h 25 min|54 phone prefixes across 5 networks|3 days in 2025 to 1 day|110 of the 122 business accounts|3 markets|SIGMA)/g,
 }
 
 function Highlight({ text }: { text: string }) {
@@ -80,23 +78,13 @@ function Paper() {
         <div className="resume-contact resume-meta resume-cases">
           <span>{resultsLabel}</span>
           <a href={caseURL(flagship.href)}>
-            {t(
-              'Routage Mobile Money',
-              'Mobile money routing',
-              'Enrutamiento de dinero móvil',
-              'Roteamento de dinheiro móvel',
-            )}
+            {t('Routage Mobile Money', 'Mobile money routing')}
           </a>
           <a href={caseURL(refundsCase.href)}>
-            {t('Remboursements', 'Refunds', 'Reembolsos', 'Reembolsos')}
+            {t('Remboursements', 'Refunds')}
           </a>
           <a href={caseURL(pricingCase.href)}>
-            {t(
-              'Tarifs de virement',
-              'Transfer fees',
-              'Comisiones por transferencia',
-              'Tarifas de transferência',
-            )}
+            {t('Frais de virement', 'Transfer fees')}
           </a>
           <a href={caseURL(sigmaCase.href)}>SIGMA</a>
         </div>
@@ -104,80 +92,35 @@ function Paper() {
 
       <section>
         <h2>
-          {t(
-            'Expériences sélectionnées',
-            'Selected experience',
-            'Experiencia destacada',
-            'Experiência em destaque',
-          )}
+          {t('Expérience', 'Experience')}
         </h2>
         {selectedExperience.map((job) => (
           <RoleRow key={job.title} role={job} />
         ))}
         <p className="resume-earlier">
-          <strong>
-            {t(
-              'Expérience commerciale',
-              'Sales experience',
-              'Experiencia comercial',
-              'Experiência comercial',
-            )}
-          </strong> · {afroRole.company} (
-          {afroRole.dates}) · {moovRole.company} ({moovRole.dates})
+          <strong>{t('Avant', 'Earlier')}</strong> · {afroRole.title}, {afroRole.company} · {moovRole.title},{' '}
+          {moovRole.company}, {moovRole.dates}
         </p>
-      </section>
-
-      <section className="resume-collaboration">
-        <h2>
-          {t(
-            'Travailler ensemble',
-            'Working together',
-            'Cómo podemos colaborar',
-            'Como podemos trabalhar juntos',
-          )}
-        </h2>
-        <p className="resume-contribution">{profile.collaboration}</p>
       </section>
 
       <section className="resume-demo">
-        <h2>
-          {t(
-            'Analyse des paiements · Projet personnel',
-            'Payment analysis · Personal project',
-            'Análisis de pagos · Proyecto personal',
-            'Análise de pagamentos · Projeto pessoal',
-          )}
-        </h2>
+        <h2>{t('Projet personnel', 'Personal project')}</h2>
         <p>
-          <a href={caseURL('/tableau-de-bord')}>
-            {t(
-              'Tableau de bord interactif',
-              'Interactive dashboard',
-              'Panel interactivo',
-              'Painel interativo',
-            )}
-          </a>
+          <a href={caseURL('/tableau-de-bord')}>{t('Tableau de bord des paiements', 'Payments dashboard')}</a>
           {' · '}
-          {t('Données fictives', 'Simulated data', 'Datos simulados', 'Dados simulados')}
+          {t('Données fictives', 'Simulated data')}
         </p>
         <p>
           {t(
-            'Je compare les taux de réussite par marché et par réseau pour déterminer quel incident traiter en priorité.',
-            'I compare success rates across markets and networks to decide which incident to investigate first.',
-            'Comparo las tasas de éxito por mercado y por red para decidir qué incidente investigar primero.',
-            'Comparo as taxas de sucesso por mercado e por rede para decidir qual incidente investigar primeiro.',
+            'Je compare les taux de réussite par marché et par réseau pour choisir quel incident examiner en premier.',
+            'I compare success rates by market and network to choose which incident to investigate first.',
           )}
         </p>
       </section>
 
       <section>
         <h2>
-          {t(
-            'Formation et perfectionnement',
-            'Education and training',
-            'Formación académica y profesional',
-            'Formação acadêmica e profissional',
-          )}
+          {t('Formation', 'Education')}
         </h2>
         {education.map((degree) => (
           <RoleRow
@@ -189,16 +132,11 @@ function Paper() {
 
       <section className="resume-skills">
         <h2>
-          {t(
-            'Compétences et langues',
-            'Skills and languages',
-            'Competencias e idiomas',
-            'Competências e idiomas',
-          )}
+          {t('Compétences et langues', 'Skills and languages')}
         </h2>
         <p className="resume-expertise">{skills[0].text}</p>
         <div className="resume-tools">
-          <strong>{t('Outils', 'Tools', 'Herramientas', 'Ferramentas')}</strong>
+          <strong>{t('Outils', 'Tools')}</strong>
           <Tools />
         </div>
         <p>
@@ -257,35 +195,17 @@ export function ResumePage() {
     <main className="resume-page">
       <div className="resume-intro">
         <div className="resume-grid">
-          <p className="resume-label">{t('CV', 'Resume', 'CV', 'Currículo')}</p>
+          <p className="resume-label" aria-hidden="true" />
           <div>
             <motion.p {...reveal} className="resume-description">
               {profile.description}
             </motion.p>
             <motion.div {...reveal} className="resume-actions">
-              <button type="button" onClick={printResume}>
-                {t(
-                  'Enregistrer en PDF',
-                  'Save as PDF',
-                  'Guardar como PDF',
-                  'Salvar como PDF',
-                )}
-              </button>
               <a href={profile.pdf} download>
-                {t(
-                  'Télécharger mon CV',
-                  'Download Resume',
-                  'Descargar mi CV',
-                  'Baixar currículo',
-                )}
+                {t('Télécharger mon CV (PDF)', 'Download resume (PDF)')}
               </a>
               <a href={localize('/')}>
-                {t(
-                  'Retour au site',
-                  'Back to portfolio',
-                  'Volver al portafolio',
-                  'Voltar ao portfólio',
-                )}
+                {t('Retour au portfolio', 'Back to portfolio')}
               </a>
             </motion.div>
           </div>

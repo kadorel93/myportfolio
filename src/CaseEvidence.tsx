@@ -352,10 +352,8 @@ export function ReceiptTicket() {
     <section id="spec" className="evidence receipt-spec" aria-labelledby="ticket-title">
       <p className="details-label">
         {t(
-          'Spécification fonctionnelle reconstituée',
-          'Reconstructed functional specification',
-          'Especificación funcional reconstruida',
-          'Especificação funcional reconstituída',
+          'Spécification rédigée après le correctif',
+          'Specification, written after the fix',
         )}
       </p>
       <h2 id="ticket-title">

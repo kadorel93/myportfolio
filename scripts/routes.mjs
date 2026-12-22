@@ -22,8 +22,6 @@ for (const lang of Object.keys(metadata['/'])) {
 const portrait = {
   fr: 'Portrait en noir et blanc',
   en: 'Black and white portrait',
-  es: 'Retrato en blanco y negro',
-  pt: 'Retrato em preto e branco',
 }
 const encode = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
@@ -74,8 +72,7 @@ for (const [fr, translations] of Object.entries(routes)) {
     const html = template
       .replace('<div id="root"></div>', () => `<div id="root"><div class="static-page">${markup}</div></div>`)
       .replace('<html lang="en">', `<html lang="${lang}">`)
-      // Keep the short homepage tab title in every language.
-      .replace(/<title>.*?<\/title>/, (current) => (fr === '/' ? current : `<title>${title}</title>`))
+      .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
       .replace(
         /<meta\s+name="description"[^>]*>/,
         () => `<meta name="description" content="${description}" />`,
