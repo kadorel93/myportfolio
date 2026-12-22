@@ -44,9 +44,11 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, offline: true })
   await page.setContent(template)
   for (const [lang, [title]] of Object.entries(meta['/'])) {
-    const [name, heading] = title.split(' — ')
-    const [role, detail] = heading.split(' | ')
-    if (!role || !detail) throw Error('Expected name — role | detail in home page metadata')
+    // Home title format: "Name | Role, Detail".
+    const [name, heading = ''] = title.split(' | ')
+    const [role, ...rest] = heading.split(', ')
+    const detail = rest.join(', ')
+    if (!role || !detail) throw Error('Expected name | role, detail in home page metadata')
     const sizes = await page.evaluate(
       async ({ name, lang, role, detail }) => {
         document.documentElement.lang = lang
