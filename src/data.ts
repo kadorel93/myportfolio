@@ -89,14 +89,21 @@ export const experience = [
     title: t('Commercial', 'Sales Representative'),
     company: 'Afro Intelligence',
     logo: 'afrointelligence.png',
-    dates: '',
+    dates: t('2021 à 2022', '2021 to 2022'),
+    bullets: [],
+  },
+  {
+    title: t('Téléconseiller', 'Customer Service Advisor'),
+    company: 'VIPP Interstis',
+    logo: null,
+    dates: t('2020 à 2021', '2020 to 2021'),
     bullets: [],
   },
   {
     title: t('Analyste fonctionnel', 'Functional Analyst'),
     company: 'ADS (ex-ASMA)',
     logo: null,
-    dates: '',
+    dates: t('2017 à 2020', '2017 to 2020'),
     bullets: [
       t(
         'Spécifications fonctionnelles et cas de test pour SIGMA, la plateforme de suivi des microcrédits du Fonds national de la microfinance du Bénin.',
@@ -112,7 +119,7 @@ export const experience = [
     bullets: [],
   },
 ]
-export const [currentRole, onboardingRole, afroRole, sigmaRole, moovRole] = experience
+export const [currentRole, onboardingRole, afroRole, vippRole, sigmaRole, moovRole] = experience
 export const selectedExperience = [currentRole, onboardingRole, sigmaRole]
 
 export const education = [

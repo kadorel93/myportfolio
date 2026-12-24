@@ -3,7 +3,7 @@ import { Tools } from './Tools'
 import { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { education, selectedExperience, afroRole, moovRole, profile, skills, languageSkills, tools } from './data'
+import { education, selectedExperience, afroRole, vippRole, moovRole, profile, skills, languageSkills, tools } from './data'
 import { flagship, refundsCase, pricingCase, sigmaCase } from './projects'
 import './resume.css'
 
@@ -98,8 +98,13 @@ function Paper() {
           <RoleRow key={job.title} role={job} />
         ))}
         <p className="resume-earlier">
-          <strong>{t('Avant', 'Earlier')}</strong> · {afroRole.title}, {afroRole.company} · {moovRole.title},{' '}
-          {moovRole.company}, {moovRole.dates}
+          <strong>{t('Avant', 'Earlier')}</strong>
+          {[afroRole, vippRole, moovRole].map((role) => (
+            <span key={role.company}>
+              {' · '}
+              {role.title}, {role.company}, {role.dates}
+            </span>
+          ))}
         </p>
       </section>
 
