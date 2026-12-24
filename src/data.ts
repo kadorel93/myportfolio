@@ -3,16 +3,16 @@ import { t } from './locale'
 export const profile = {
   name: 'Adonis Kpatindé',
   cvTitle: t(
-    'Responsable Pays Support, Julaya · Product Ops et opérations de paiement',
-    'Country Support Lead, Julaya · Product Ops and payment operations',
+    'Customer Success et opérations de paiement · Responsable Pays Support, Julaya',
+    'Customer Success and payment operations · Country Support Lead, Julaya',
   ),
   intro: t(
     'Je suis Responsable Pays Support chez Julaya, société de paiements B2B au Bénin et au Togo. Je gère seul le support des deux marchés. Je m’appuie sur les cas clients et les données de paiement pour montrer aux équipes produit et opérations ce qu’il faut corriger, puis je mesure le résultat.',
     'I am Country Support Lead at Julaya, a B2B payments company in Benin and Togo. I run support for both markets on my own. I use customer cases and payment data to show product and operations teams what to fix, then I measure the result.',
   ),
   summary: t(
-    'Depuis 2023, je gère le support des paiements B2B au Bénin et au Togo. Ma cartographie de 54 préfixes sur 5 réseaux a permis à l’équipe technique de corriger le routage Mobile Money dans les deux pays.',
-    'Since 2023, I have handled B2B payments support in Benin and Togo. My map of 54 phone prefixes across 5 networks helped engineering fix mobile money routing in both countries.',
+    'Depuis 2023, je suis les entreprises clientes de Julaya au Bénin et au Togo, de l’onboarding aux incidents de paiement du quotidien. Je suis l’usage et la satisfaction de chaque compte pour repérer les clients à risque, et je fais corriger leurs problèmes avec les équipes produit et technique. Ma cartographie de 54 préfixes sur 5 réseaux a permis à l’équipe technique de corriger le routage Mobile Money dans les deux pays.',
+    'Since 2023, I have looked after Julaya’s business clients in Benin and Togo, from onboarding to daily payment issues. I track each account’s usage and satisfaction to spot clients at risk, and I get their problems fixed with product and engineering. My map of 54 phone prefixes across 5 networks helped engineering fix mobile money routing in both countries.',
   ),
   description: t(
     'Je pars de ce que les clients signalent et je le vérifie dans les données de transaction. Avec l’équipe, je décide quoi corriger en premier, puis je mesure ce qui a changé pour les clients.',
@@ -37,8 +37,12 @@ export const experience = [
     dates: t('Depuis nov. 2025', 'Nov 2025 to present'),
     bullets: [
       t(
-        'Suivi des remboursements avec MTN, Moov et Celtiis, et rapprochement de chaque confirmation avec un crédit, avec la Finance.',
-        'Followed refunds with MTN, Moov and Celtiis and matched each confirmation to a credit with Finance.',
+        'Pilotage du portefeuille clients du Bénin et du Togo avec un score de santé (usage, volumes, satisfaction, tickets) et des appels réguliers, pour repérer tôt les comptes à risque.',
+        'Run the client portfolio for Benin and Togo with a health score (usage, volumes, satisfaction, tickets) and regular client calls, to spot accounts at risk early.',
+      ),
+      t(
+        'Suivi des remboursements avec MTN, Moov et Celtiis, et rapprochement de chaque confirmation avec un crédit, avec la Finance. Les entreprises récupèrent désormais leur argent plus vite.',
+        'Followed refunds with MTN, Moov and Celtiis and matched each confirmation to a credit with Finance. Businesses now get their money back faster.',
       ),
       t(
         'Cartographie des préfixes par réseau, pour corriger les règles qui envoyaient des paiements vers le mauvais opérateur.',
@@ -68,8 +72,8 @@ export const experience = [
     dates: t('Févr. 2023 à oct. 2025', 'Feb 2023 to Oct 2025'),
     bullets: [
       t(
-        'Onboarding des nouveaux comptes entreprises au Bénin et au Togo, et formation des équipes clientes.',
-        'Onboarded new business accounts in Benin and Togo and trained client teams.',
+        'Onboarding de la plupart des comptes entreprises ouverts au Bénin et au Togo depuis 2024, et formation des équipes clientes à la plateforme.',
+        'Onboarded most of the business accounts opened in Benin and Togo since 2024 and trained client teams on the platform.',
       ),
       t(
         'Cartographie du traitement des demandes dans HubSpot pour préparer le passage à Intercom.',

@@ -102,7 +102,7 @@ for (const [fr, translations] of Object.entries(routes)) {
         const summary = html.split('class="resume-summary">')[1].split('</p>')[0]
         assert.match(summary, /2023.*54 .+5 /)
         assert.doesNotMatch(html, /400 |1 h 25|40 (avis|ratings)/)
-        assert.match(html, /class="resume-title">(Country Support Lead|Responsable Pays Support), Julaya/)
+        assert.match(html, /class="resume-title">Customer Success.*(Country Support Lead|Responsable Pays Support), Julaya/)
         assert.doesNotMatch(html, /class="resume-collaboration"/)
         assert.doesNotMatch(html, /Save as PDF|Enregistrer en PDF/)
         const experience = html.split('class="resume-row"')[1].split('</ul>')[0]
